@@ -1,0 +1,45 @@
+/* Two award collections share the same physical portrait deck. */
+.header { gap: 18px; }
+.award-switcher { position: relative; display: grid; grid-template-columns: 1fr 1fr; flex: none; padding: 5px; border: 1px solid #cbd9e9; border-radius: 30px; background: #edf3f9c9; box-shadow: inset 0 1px 5px #fff8, 0 10px 28px -24px #234a85; }
+.award-switch-indicator { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 24px; background: #204e8b; box-shadow: 0 4px 12px #204e8b25; transition: transform .65s var(--ease); pointer-events: none; }
+body[data-award="excellent"] .award-switch-indicator { transform: translateX(100%); }
+.award-switcher button { position: relative; padding: 10px 17px; border-radius: 24px; color: #6e829c; font: 500 14px/1.2 "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 1px; white-space: nowrap; transition: color .4s; }
+.award-switcher button[aria-pressed="true"] { color: white; }
+.award-switcher small { margin-left: 10px; opacity: .65; font: 400 12px "Helvetica Neue", sans-serif; letter-spacing: 0; }
+.slide-nav { max-height: min(60dvh, 570px); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding: 8px 2px; overscroll-behavior: contain; touch-action: pan-y; }
+.slide-nav::-webkit-scrollbar { display: none; }
+.slide-dot { flex: none; height: 23px; }
+.full-story-paragraph { text-align: justify; }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .brand-divider, .project-title { display: none; }
+  .award-switcher button { padding: 10px 13px; font-size: 13px; }
+  .header-actions { gap: 14px; }
+}
+@media (max-width: 760px) {
+  .header { height: 112px; align-items: flex-start; padding-top: 13px; }
+  .header-actions { padding-top: 3px; }
+  .award-switcher { position: absolute; left: 8%; right: 8%; top: 67px; padding: 4px; }
+  .award-switch-indicator { top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); }
+  .award-switcher button { padding: 8px 10px; font-size: 13px; letter-spacing: .5px; }
+  .award-switcher small { font-size: 11px; }
+  .visual { top: calc(124px + var(--preview-height) + var(--preview-gap)); height: 23dvh; }
+  .copy-stage { top: 124px; }
+  .bio { grid-template-rows: calc(23dvh + 76px) minmax(0, 1fr) 20px; }
+  .identity { top: 0; }
+  .slide-nav { top: calc(124px + 12dvh); max-height: 23dvh; right: 4px; }
+  .slide-dot { height: 18px; width: 25px; }
+  .slide-status { left: auto; right: 8%; top: calc(124px + 23dvh + 44px); bottom: auto; gap: 5px; font-size: 16px; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .header { height: 62px; align-items: center; padding-top: 0; }
+  .award-switcher { position: relative; inset: auto; }
+  .brand-divider, .project-title { display: none; }
+  .award-switcher button { padding: 8px; font-size: 12px; }
+  .award-switcher small { margin-left: 5px; }
+  .visual { top: 27%; height: 43%; }
+  .copy-stage { top: 17%; }
+  .bio { display: flex; }
+  .identity { position: static; }
+  .slide-nav { top: 48%; max-height: 52dvh; }
+  .slide-status { top: auto; left: 6%; right: auto; bottom: 14%; }
+}

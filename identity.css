@@ -1,0 +1,111 @@
+/* Fudan identity and presentation rhythm. Official source artwork is preserved. */
+.brand { gap: 22px; animation: identity-enter 1.1s var(--ease) backwards; }
+.fudan-logo { display: flex; align-items: center; gap: 14px; mix-blend-mode: multiply; flex: none; }
+.fudan-emblem { width: 56px; height: 56px; display: block; }
+.fudan-wordmark { width: 112px; height: 56px; display: block; }
+.brand-divider { width: 1px; height: 34px; background: #bacbe3; }
+.project-title { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 26px; letter-spacing: 5px; line-height: 1.15; color: #234a85; white-space: nowrap; }
+.project-title > span { display: block; margin-top: 7px; font-family: "Helvetica Neue", sans-serif; font-size: 8px; font-weight: 400; letter-spacing: 1.7px; color: #7b8fa9; }
+.header-note { font-size: 13px; letter-spacing: 3px; color: #768ba7; }
+
+.university-watermark { position: absolute; right: 13.5%; top: 8.5%; width: clamp(220px, 23vw, 365px); aspect-ratio: 1; opacity: .065; mix-blend-mode: multiply; transform: translate3d(calc(var(--pointer-x) * -.35), calc(var(--pointer-y) * -.35), 0); transition: transform 1.8s var(--ease); animation: seal-enter 2s var(--ease) .3s backwards; }
+.seal-visual { position: absolute; inset: 0; }
+.seal-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.seal-halo { position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(ellipse, #5a96f45c 0%, #87b1f427 40%, transparent 68%); animation: seal-halo-breathe 11s ease-in-out infinite alternate; }
+.campus-tower { opacity: .41; }
+.campus-caption { top: 18.2%; right: 8.5%; }
+.campus-english { font-size: 11px; letter-spacing: .22em; }
+.campus-location { color: #667fa2; }
+.description { color: #556d89; }
+.light-ribbon { position: absolute; width: 76vw; height: 52vh; right: -30vw; bottom: -15vh; border-radius: 50%; background: radial-gradient(ellipse, #b4d3fd36, transparent 65%); transform: rotate(-28deg); animation: ribbon-breathe 16s ease-in-out infinite alternate; }
+.card-color { background-size: 145% 145%; animation: card-light 12s ease-in-out infinite alternate; }
+.card-sheen::after { content: ""; position: absolute; inset: -40% -100%; background: linear-gradient(110deg, transparent 43%, #ffffff0d 49%, #ffffff18 50%, #ffffff0d 51%, transparent 57%); transform: translateX(-35%); animation: card-sheen-pass 13s ease-in-out infinite; }
+
+.thought { display: none; }
+.university-motto { position: absolute; z-index: 6; left: 49.5%; right: 10%; bottom: 12.8%; animation: motto-enter 1.5s var(--ease) .5s backwards; }
+.motto-label { display: flex; align-items: center; gap: 9px; font-size: 10px; letter-spacing: 3px; color: #8b9cb2; margin-bottom: 12px; }
+.motto-label > span { width: 14px; height: 1px; background: #cc1a1a; opacity: .7; }
+.university-motto p { display: flex; align-items: baseline; margin: 0; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 19px; line-height: 1.5; letter-spacing: 2px; white-space: nowrap; }
+.motto-half { position: relative; color: #91a5c1; transition: color .9s ease; }
+.motto-half::after { content: ""; position: absolute; left: 0; right: 2px; bottom: -4px; height: 1px; background: #c94343; opacity: 0; transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease), opacity .9s ease; }
+.motto-half.is-emphasized { color: #28589e; }
+.motto-half.is-emphasized::after { opacity: .55; transform: scaleX(1); }
+.motto-punctuation { color: #91a5c1; }
+
+@keyframes identity-enter { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes seal-enter { from { opacity: 0; } to { opacity: .065; } }
+@keyframes seal-halo-breathe { from { opacity: .25; transform: scale(.94); } to { opacity: .9; transform: scale(1.07); } }
+@keyframes ribbon-breathe { from { opacity: .35; transform: translate3d(0, 0, 0) rotate(-28deg); } to { opacity: .85; transform: translate3d(-5vw, -4vh, 0) rotate(-22deg); } }
+@keyframes card-light { from { background-position: 8% 10%; } to { background-position: 80% 90%; } }
+@keyframes card-sheen-pass { 0%, 15% { transform: translateX(-35%); opacity: 0; } 25% { opacity: 1; } 55%, 100% { transform: translateX(35%); opacity: 0; } }
+@keyframes motto-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (min-width: 1800px) {
+  .university-motto { left: 48%; right: 14%; }
+  .university-watermark { right: 17%; }
+  .campus-caption { right: 12.2%; }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .brand { gap: 15px; }
+  .fudan-emblem { width: 48px; height: 48px; }
+  .fudan-wordmark { width: 96px; height: 48px; }
+  .project-title { font-size: 23px; }
+  .university-motto { left: 48%; bottom: 13%; }
+  .university-motto p { font-size: 17px; letter-spacing: 1.5px; }
+  .campus-caption { right: 10%; }
+}
+@media (max-height: 790px) and (min-width: 761px) {
+  .fudan-emblem { width: 48px; height: 48px; }
+  .fudan-wordmark { width: 96px; height: 48px; }
+  .university-motto { bottom: 13.7%; }
+  .motto-label { margin-bottom: 8px; }
+  .university-motto p { font-size: 17px; }
+}
+@media (max-width: 760px) {
+  .brand { gap: 0; }
+  .fudan-logo { gap: 10px; }
+  .fudan-emblem { width: 42px; height: 42px; }
+  .fudan-wordmark { width: 84px; height: 42px; }
+  .brand-divider, .project-title { display: none; }
+  .university-watermark { width: 37vw; min-width: 116px; right: 3%; top: 17%; opacity: .075; }
+  .campus-tower { opacity: .48; }
+  .campus-caption { top: 14%; right: 7.5%; }
+  .campus-english { font-size: 9px; letter-spacing: .13em; }
+  .expertise { display: none; }
+  .university-motto { left: 10%; right: 12%; bottom: 87px; }
+  .motto-label { display: none; }
+  .university-motto p { font-size: 15px; letter-spacing: 1.3px; }
+  .motto-half::after { bottom: -2px; }
+  .light-ribbon { width: 120vw; height: 70vh; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .university-motto { bottom: 77px; }
+  .campus-caption { top: 14%; right: 6%; }
+  .campus-english { font-size: 8px; }
+}
+@media (max-width: 350px) {
+  .fudan-logo { gap: 9px; }
+  .fudan-emblem { width: 36px; height: 36px; }
+  .fudan-wordmark { width: 72px; height: 36px; }
+  .header-actions { gap: 14px; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .eyebrow { display: none; }
+  .university-motto { bottom: 77px; }
+  .university-motto p { font-size: 14px; letter-spacing: 1px; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .fudan-emblem { width: 36px; height: 36px; }
+  .fudan-wordmark { width: 72px; height: 36px; }
+  .fudan-logo { gap: 9px; }
+  .project-title { font-size: 20px; }
+  .project-title > span { display: none; }
+  .university-motto { left: 42%; right: 10%; bottom: 12%; }
+  .motto-label { display: none; }
+  .university-motto p { font-size: 14px; letter-spacing: 1px; }
+  .university-watermark { top: 14%; width: 24vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand, .university-motto, .university-watermark { animation: none; transform: none; }
+  .card-color, .card-sheen::after, .seal-halo, .light-ribbon { animation: none; }
+}

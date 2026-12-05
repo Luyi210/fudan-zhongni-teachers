@@ -1,0 +1,59 @@
+/* Keep the portrait exhibition free of decorative captions. */
+.full-story-paragraph { padding-left: 0; }
+.full-story-paragraph::before { content: none; }
+.reading-status { justify-content: flex-end; height: 10px; margin-top: 12px; }
+.preview-copy { right: 18px; display: block; }
+.preview-copy strong { display: block; }
+.footer { align-items: center; }
+.music-player { display: flex; align-items: center; gap: 14px; color: #3c6097; }
+.music-toggle { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 14px; border: 1px solid #b5c9e26e; border-radius: 24px; background: #ffffff65; color: #5e799e; transition: background .3s, color .3s, border-color .3s; }
+.music-toggle:hover, .music-toggle.is-playing { color: #1d4d95; background: #e5eefba8; border-color: #8caad16e; }
+.music-toggle[aria-busy="true"] { opacity: .7; }
+.music-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.music-label { font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+.music-label-short { display: none; }
+.music-bars { display: flex; align-items: center; gap: 2px; height: 15px; margin-left: 2px; }
+.music-bars i { display: block; width: 2px; height: 4px; border-radius: 2px; background: currentColor; }
+.music-bars i:nth-child(2) { height: 8px; }
+.music-bars i:nth-child(3) { height: 5px; }
+.is-playing .music-bars i { animation: music-pulse .85s ease-in-out infinite alternate; }
+.is-playing .music-bars i:nth-child(2) { animation-delay: -.5s; }
+.is-playing .music-bars i:nth-child(3) { animation-delay: -.2s; }
+.is-muted .music-bars { opacity: .3; }
+.music-volume { display: flex; align-items: center; gap: 8px; }
+.music-volume > svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; opacity: .65; }
+.music-volume input { --volume-level: 28%; appearance: none; -webkit-appearance: none; width: 86px; height: 24px; margin: 0; border: 0; border-radius: 3px; outline: none; background: transparent; cursor: pointer; }
+.music-volume input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #698cbd var(--volume-level), #ccdaeb var(--volume-level)); }
+.music-volume input::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #698cbd var(--volume-level), #ccdaeb var(--volume-level)); }
+.music-volume input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 10px; height: 10px; margin-top: -3.5px; border: 2px solid #f7faff; border-radius: 50%; background: #476fa8; box-shadow: 0 0 0 1px #99b2d5; }
+.music-volume input::-moz-range-thumb { width: 7px; height: 7px; border: 2px solid #f7faff; border-radius: 50%; background: #476fa8; }
+.music-volume input:focus-visible { outline: 2px solid #7298cc; outline-offset: 7px; }
+@keyframes music-pulse { from { transform: scaleY(.7); } to { transform: scaleY(2); } }
+@media (max-width: 760px) {
+  .bio { grid-template-rows: 35dvh minmax(0, 1fr) 4px; }
+  .full-story-paragraph { padding-left: 0; }
+  .reading-status { height: 4px; margin: 0; align-self: center; }
+  .preview-copy { right: 12px; }
+  .footer { align-items: flex-start; }
+  .music-player { flex: none; gap: 6px; margin-top: 1px; }
+  .music-toggle { flex: none; min-height: 35px; padding: 6px 7px; gap: 6px; }
+  .music-icon { width: 15px; height: 15px; }
+  .music-label, .music-bars { display: none; }
+  .music-label-short { display: inline; font-size: 13px; white-space: nowrap; }
+  .music-volume { flex: none; gap: 5px; margin-top: 1px; }
+  .music-volume > svg { width: 12px; height: 12px; }
+  .music-volume input { width: 46px; flex: none; }
+  .next-control { flex: none; }
+  .next-label { white-space: nowrap; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .bio { display: flex; }
+  .reading-status { margin-top: 7px; align-self: auto; }
+  .music-toggle { min-height: 32px; padding: 5px 10px; }
+  .music-label { font-size: 12px; }
+  .music-bars { display: none; }
+  .music-volume input { width: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-bars i { animation: none !important; }
+}

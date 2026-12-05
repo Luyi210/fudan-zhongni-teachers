@@ -1,0 +1,47 @@
+.directory-toggle svg, #directory-close svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.directory-label-short { display: none; }
+.teacher-directory { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(540px, 92vw); max-width: none; height: 100dvh; max-height: 100dvh; padding: 30px 26px max(26px, env(safe-area-inset-bottom)); border: 0; border-left: 1px solid #d2dfef; border-radius: 24px 0 0 24px; background: linear-gradient(145deg, #ffffff, #f2f7fd); color: #25476f; box-shadow: -20px 0 80px #10284e2b; overflow: hidden; touch-action: auto; }
+.teacher-directory[open] { display: flex; flex-direction: column; animation: directory-enter .45s cubic-bezier(.22,.72,.17,1) both; }
+.teacher-directory::backdrop { background: #142c4c35; backdrop-filter: blur(3px); }
+.teacher-directory.is-closing { pointer-events: none; }
+.teacher-directory.is-closing::backdrop { animation: directory-backdrop-out .3s ease both; }
+.directory-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex: none; }
+.directory-heading p { margin: 0 0 9px; font-size: 14px; letter-spacing: 2px; color: #738aa5; }
+.directory-heading h2 { margin: 0; font: 500 34px/1.3 "Songti SC", "SimSun", serif; letter-spacing: 4px; }
+#directory-close { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d4dfed; border-radius: 50%; color: #6b819d; }
+#directory-close:hover { background: #e4edf8; color: #254f89; }
+.directory-search { display: flex; align-items: center; gap: 16px; margin: 24px 0 8px; flex: none; }
+.directory-search input { min-width: 0; flex: 1; padding: 13px 16px; font: 16px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif; color: #2a4b76; background: #fff; border: 1px solid #ccd9e9; border-radius: 12px; outline-color: #5b83b5; }
+#directory-count { white-space: nowrap; font-size: 14px; color: #8092aa; }
+.directory-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #bdcede transparent; padding: 0 5px 4px 0; }
+.directory-section { margin: 22px 0 6px; }
+.directory-section h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; font-size: 18px; font-weight: 500; letter-spacing: 1px; }
+.directory-section h3 span { color: #a74750; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.directory-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+.directory-person { position: relative; min-height: 86px; display: flex; align-items: center; gap: 16px; padding: 14px 16px; text-align: left; border: 1px solid #dce5f0; border-radius: 12px; background: #ffffffbf; transition: background .2s, border-color .2s, transform .2s; }
+.directory-avatar { display: block; flex: 0 0 56px; width: 56px; height: 56px; border: 2px solid #fff; border-radius: 50%; background: #e8edf2; object-fit: cover; object-position: 50% 24%; box-shadow: 0 0 0 1px #cbd8e8, 0 3px 10px #234b7d13; }
+.directory-person-copy { display: block; min-width: 0; flex: 1; }
+.directory-person strong { display: block; color: #25476f; font: 500 21px/1.3 "Songti SC", "SimSun", serif; letter-spacing: 2px; }
+.directory-school { display: block; margin-top: 5px; font-size: 14px; line-height: 1.5; color: #7a8da5; overflow-wrap: anywhere; }
+.directory-person:hover { background: #e8f0fc; border-color: #a4bddb; transform: translateX(-2px); }
+.directory-person[aria-current="true"] { border-color: #b8717a; background: #fff8f8; }
+.directory-person[aria-current="true"] strong { color: #a33e4c; }
+.directory-person[aria-current="true"] .directory-avatar { box-shadow: 0 0 0 1px #c98c96, 0 3px 10px #8d32451a; }
+#directory-empty { font-size: 16px; color: #8394a9; padding: 22px 8px; }
+@keyframes directory-enter { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes directory-backdrop-out { to { opacity: 0; } }
+@media (min-width: 761px) and (max-width: 1000px) { .autoplay-control > span:last-child { display: none; } .header-actions { gap: 12px; } }
+@media (max-width: 760px) {
+  .directory-label { display: none; }
+  .directory-label-short { display: inline; }
+  .header-actions { gap: 13px; }
+  .teacher-directory { width: min(460px, 94vw); height: 100dvh; max-height: 100dvh; border-radius: 18px 0 0 18px; padding: 23px 18px max(22px, env(safe-area-inset-bottom)); }
+  .directory-heading h2 { font-size: 28px; }
+  .directory-heading p { font-size: 13px; letter-spacing: 1px; }
+  .directory-search { gap: 10px; margin-top: 20px; }
+  .directory-person { padding: 14px 12px; gap: 12px; }
+  .directory-avatar { flex-basis: 48px; width: 48px; height: 48px; }
+  .directory-person strong { font-size: 20px; letter-spacing: 1px; }
+}
+@media (max-width: 400px) { .autoplay-control > span:last-child { display: none; } }
+@media (max-width: 350px) { .directory-label-short { display: none; } .header-actions { gap: 12px; } }

@@ -1,0 +1,189 @@
+/* Editorial typography for the supplied award stories. */
+.project-title > span { letter-spacing: 1.2px; font-size: 9px; }
+.copy-stage { left: 48.5%; right: 9%; top: 17.2%; }
+.campus-caption { top: 13.1%; right: 9%; display: flex; align-items: baseline; gap: 12px; }
+.campus-caption .campus-location { margin-top: 0; font-size: 10px; }
+.connection { left: 38%; right: 54%; top: 36%; }
+.eyebrow { margin-bottom: 15px; font-size: 11px; letter-spacing: 2px; color: #947240; }
+.eyebrow .tiny-rule { background: #b18b50; width: 25px; height: 1px; }
+.award-order { margin-left: auto; color: #94a5bd; font: 10px "Helvetica Neue", sans-serif; letter-spacing: 2px; }
+.identity { justify-content: space-between; gap: 18px; margin-bottom: 18px; min-height: 0; }
+.teacher-identity { min-width: 0; }
+.identity h2 { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 42px; line-height: 1.15; font-weight: 600; letter-spacing: 4px; color: #193b68; }
+.teacher-school { display: block; margin-top: 7px; font-size: 14px; letter-spacing: 1px; color: #74879f; }
+.career-badge { flex: none; color: #ac3b3e; padding: 0 0 0 20px; border-left: 1px solid #bdcedd; text-align: right; }
+.career-badge small { display: block; font-size: 10px; color: #95797c; letter-spacing: 2px; margin-bottom: 3px; }
+.career-badge b { font: 400 38px/.95 "Helvetica Neue", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+.career-badge i { font-style: normal; font-size: 12px; margin-left: 5px; }
+.bio h1 { font-size: clamp(30px, 2.6vw, 42px); line-height: 1.24; margin-bottom: 15px; letter-spacing: -.02em; }
+.feature-line { position: relative; margin: 0 0 16px; padding: 2px 0 2px 14px; border-left: 2px solid #b77d775e; }
+.feature-line > span { display: block; margin-bottom: 5px; color: #9b8585; font-size: 10px; letter-spacing: 1px; }
+.feature-line p { margin: 0; font: 19px/1.5 "Songti SC", "STSong", "SimSun", serif; color: #5b6e88; }
+.impact-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 13px 0 12px; border-top: 1px solid #b6c9e173; border-bottom: 1px solid #b6c9e173; margin-bottom: 15px; }
+.impact-item + .impact-item { border-left: 1px solid #c6d4e78c; padding-left: 22px; }
+.metric-value { color: #a84446; font-size: 13px; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.metric-value strong { font: 400 35px/1.1 "Helvetica Neue", sans-serif; letter-spacing: -.5px; }
+.metric-value small { font-size: 12px; margin-left: 5px; color: #987a80; }
+.metric-words strong { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 27px; letter-spacing: 1px; color: #325b92; }
+.impact-item p { font-size: 11px; line-height: 1.6; margin: 7px 0 0; letter-spacing: .03em; color: #7c8ea6; max-width: 25em; }
+.description { max-width: none; font-size: 15px; line-height: 1.85; color: #5b708d; letter-spacing: .02em; }
+.story-highlight { background: transparent; color: #245b9f; font-weight: 600; padding: 0; }
+.number-emphasis { color: #a74749; }
+.read-story { display: inline-flex; align-items: center; gap: 24px; padding: 9px 0 4px; margin-top: 9px; border-bottom: 1px solid #9db6d8; font-size: 12px; letter-spacing: 1px; color: #2e5c9b; transition: gap .3s, color .3s; }
+.read-story:hover { gap: 33px; color: #ab3b3f; }
+.read-story > span { font-size: 20px; line-height: 16px; }
+.university-motto { bottom: 102px; }
+.motto-label { display: none; }
+.university-motto p { font-size: 16px; }
+.slide-status { bottom: 15.5%; }
+
+/* Reading takes place in a separate layer; the teacher deck remains one screen. */
+body:has(.story-dialog[open]) { touch-action: auto; }
+.story-dialog { width: min(880px, calc(100vw - 48px)); height: min(86dvh, 920px); max-height: none; padding: 0; border: 1px solid #ffffffb3; border-radius: 26px; color: #234162; background: #fafcff; overflow: hidden; box-shadow: 0 35px 100px #102c5f40; }
+.story-dialog[open] { display: flex; flex-direction: column; animation: story-open .4s var(--ease) backwards; }
+.story-dialog::backdrop { background: #102d575c; backdrop-filter: blur(10px); animation: story-veil .3s ease backwards; }
+.story-close { position: absolute; top: 17px; right: 22px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 7px 2px 8px 12px; color: #6d819c; font-size: 12px; }
+.story-close span { font-size: 27px; line-height: 20px; font-weight: 200; }
+.story-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-color: #bacce2 transparent; scrollbar-width: thin; padding: 46px 54px 32px; }
+.story-scroll:focus-visible { outline: 2px solid #b7cce7; outline-offset: -4px; }
+.story-award { margin: 0 0 18px; color: #9b7a44; font-size: 11px; letter-spacing: 3px; }
+.story-award > span { margin-left: 20px; color: #9aaac0; font: 10px "Helvetica Neue", sans-serif; letter-spacing: 2px; }
+.story-heading h2 { margin: 0 0 11px; font: 600 43px/1.2 "Songti SC", "STSong", "SimSun", serif; letter-spacing: 5px; }
+.story-school { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: #7b8ca3; }
+.story-school > span { padding-left: 16px; border-left: 1px solid #cad7e6; color: #ab4c50; }
+.story-feature { margin: 28px 0 22px; border-left: 2px solid #af4e4e; padding-left: 18px; }
+.story-feature > span { color: #9e8684; font-size: 11px; letter-spacing: 1px; }
+.story-feature p { margin: 8px 0 0; font: 25px/1.5 "Songti SC", "STSong", "SimSun", serif; color: #285993; }
+.story-article .impact-metrics { margin-bottom: 27px; padding: 17px 0; }
+.story-body { counter-reset: paragraph; }
+.story-paragraph { position: relative; padding-left: 33px; font-size: 17px; line-height: 2; letter-spacing: .03em; color: #526a87; margin: 0 0 21px; }
+.story-paragraph::before { content: attr(data-paragraph); position: absolute; top: 9px; left: 0; font: 10px "Helvetica Neue", sans-serif; color: #a2b2c8; letter-spacing: 1px; }
+.story-navigation { flex: none; min-height: 61px; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 0 35px; border-top: 1px solid #dce5f1; background: #f1f6fdd9; }
+.story-navigation button { padding: 14px 0; font-size: 12px; color: #3c6198; }
+.story-navigation button:disabled { opacity: .35; }
+.story-navigation > span { color: #99a9bd; font: 11px "Helvetica Neue", sans-serif; letter-spacing: 2px; }
+@keyframes story-open { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes story-veil { from { opacity: 0; } to { opacity: 1; } }
+
+@media (min-width: 1800px) {
+  .copy-stage { left: 48%; right: 13%; }
+  .bio h1 { font-size: 42px; }
+  .description { font-size: 17px; }
+}
+@media (max-height: 790px) and (min-width: 761px) {
+  .campus-caption { display: none; }
+  .copy-stage { top: 16.5%; }
+  .eyebrow { margin-bottom: 10px; font-size: 10px; }
+  .identity { margin-bottom: 12px; }
+  .identity h2 { font-size: 36px; }
+  .teacher-school { margin-top: 5px; font-size: 13px; }
+  .career-badge b { font-size: 33px; }
+  .bio h1 { font-size: 31px; margin-bottom: 12px; }
+  .feature-line { display: none; }
+  .impact-metrics { padding: 10px 0; margin-bottom: 12px; }
+  .metric-value strong { font-size: 30px; }
+  .metric-words strong { font-size: 24px; }
+  .description { font-size: 15px; line-height: 1.75; }
+  .read-story { margin-top: 7px; }
+  .university-motto { bottom: 88px; }
+  .university-motto p { font-size: 15px; }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .copy-stage { left: 47.5%; right: 10%; }
+  .identity h2 { font-size: 35px; }
+  .bio h1 { font-size: 29px; }
+  .feature-line { display: none; }
+  .impact-metrics { gap: 14px; }
+  .impact-item + .impact-item { padding-left: 14px; }
+  .description { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .campus-caption { display: block; top: 14%; right: 7.5%; }
+  .campus-caption .campus-location { margin-top: 7px; font-size: 10px; }
+  .connection { left: 57%; right: 13%; top: 38%; }
+  .copy-stage { left: 10%; right: 12%; top: 52%; }
+  .eyebrow, .feature-line { display: none; }
+  .identity { margin-bottom: 9px; gap: 12px; }
+  .identity h2 { font-size: 30px; letter-spacing: 3px; }
+  .teacher-school { margin-top: 5px; font-size: 12px; letter-spacing: .5px; }
+  .career-badge { padding-left: 12px; }
+  .career-badge small { font-size: 8px; letter-spacing: .5px; margin-bottom: 4px; }
+  .career-badge b { font-size: 29px; }
+  .career-badge i { font-size: 10px; margin-left: 3px; }
+  .bio h1 { font-size: clamp(23px, 6.3vw, 33px); line-height: 1.22; margin-bottom: 10px; }
+  .impact-metrics { gap: 13px; padding: 9px 0; margin-bottom: 9px; }
+  .impact-item + .impact-item { padding-left: 13px; }
+  .metric-value { font-size: 10px; }
+  .metric-value strong { font-size: 27px; }
+  .metric-value small { font-size: 10px; margin-left: 3px; }
+  .metric-words strong { font-size: 21px; letter-spacing: 0; }
+  .impact-item p { font-size: 10px; line-height: 1.45; margin-top: 5px; }
+  .description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 1.75; letter-spacing: .01em; }
+  .read-story { margin-top: 6px; padding-top: 6px; font-size: 11px; gap: 20px; }
+  .university-motto { left: auto; right: 18.5%; top: 22%; bottom: auto; }
+  .university-motto p { display: block; writing-mode: vertical-rl; text-orientation: upright; font-size: 12px; letter-spacing: 3px; line-height: 1.8; }
+  .motto-half { display: block; }
+  .motto-punctuation { display: none; }
+  .award-footer { font-size: 10px; }
+  .story-dialog { width: calc(100vw - 20px); height: calc(100dvh - 28px); border-radius: 20px; }
+  .story-scroll { padding: 34px 23px 22px; }
+  .story-close { right: 16px; top: 12px; font-size: 11px; }
+  .story-close span { font-size: 25px; }
+  .story-award { font-size: 10px; letter-spacing: 1px; margin-bottom: 16px; }
+  .story-award > span { margin-left: 10px; font-size: 9px; }
+  .story-heading h2 { font-size: 35px; }
+  .story-school { font-size: 12px; gap: 8px; }
+  .story-school > span { padding-left: 8px; }
+  .story-feature { margin: 24px 0 18px; padding-left: 13px; }
+  .story-feature p { font-size: 22px; }
+  .story-article .impact-metrics { padding: 12px 0; margin-bottom: 24px; }
+  .story-paragraph { padding-left: 24px; font-size: 16px; line-height: 1.95; margin-bottom: 18px; }
+  .story-navigation { min-height: 55px; padding: 0 20px; gap: 9px; }
+  .story-navigation button { font-size: 11px; }
+  .story-navigation > span { font-size: 10px; letter-spacing: 1px; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .copy-stage { top: 48.5%; }
+  .identity h2 { font-size: 28px; }
+  .bio h1 { font-size: 23px; }
+  .description { display: none; }
+  .connection { top: 35%; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .copy-stage { top: 48.5%; }
+  .identity { margin-bottom: 6px; gap: 10px; }
+  .identity h2 { font-size: 25px; }
+  .teacher-school { margin-top: 3px; font-size: 11px; }
+  .career-badge b { font-size: 26px; }
+  .bio h1 { font-size: 20px; line-height: 1.2; margin-bottom: 7px; }
+  .impact-metrics { padding: 6px 0; margin-bottom: 2px; gap: 10px; }
+  .impact-item + .impact-item { padding-left: 10px; }
+  .metric-value strong { font-size: 22px; }
+  .metric-words strong { font-size: 18px; }
+  .impact-item p { font-size: 9px; line-height: 1.3; margin-top: 4px; }
+  .description { display: none; }
+  .read-story { margin-top: 2px; padding-top: 5px; font-size: 10px; }
+  .connection { top: 34%; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .campus-caption { display: none; }
+  .copy-stage { left: 40%; right: 10%; top: 18%; }
+  .eyebrow, .feature-line, .description { display: none; }
+  .identity { margin-bottom: 7px; }
+  .identity h2 { font-size: 26px; }
+  .teacher-school { font-size: 11px; margin-top: 3px; }
+  .career-badge b { font-size: 27px; }
+  .career-badge small { font-size: 8px; }
+  .bio h1 { font-size: 23px; margin-bottom: 8px; }
+  .impact-metrics { padding: 7px 0; margin-bottom: 0; }
+  .metric-value strong { font-size: 24px; }
+  .metric-words strong { font-size: 21px; }
+  .impact-item p { font-size: 10px; margin-top: 4px; }
+  .read-story { margin-top: 2px; font-size: 10px; padding-top: 5px; }
+  .university-motto { left: 40%; right: 10%; top: auto; bottom: 55px; }
+  .university-motto p { display: flex; writing-mode: horizontal-tb; font-size: 13px; letter-spacing: 1px; }
+  .motto-half, .motto-punctuation { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-dialog[open], .story-dialog::backdrop { animation: none; }
+}
