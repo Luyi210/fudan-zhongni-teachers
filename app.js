@@ -41,7 +41,8 @@
   const mottoHalves = [...document.querySelectorAll('.motto-half')];
   document.querySelector('.total-count').textContent = String(bios.length).padStart(2, '0');
   const ease = 'cubic-bezier(.2,.75,.2,1)';
-  const state = { award: 'distinguished', positions: { distinguished: 0, excellent: 0 }, pendingAward: null, pendingTeacher: null, index: 0, busy: true, playing: false, interacted: false, timer: null, progress: null, readingFrame: null };
+  const state = { award: 'distinguished', positions: { distinguished: 0, excellent: 0 }, pendingAward: null, pendingTeacher: null, index: 0, busy: true, playing: false, interacted: false, timer: null, progress: null };
+  let storyFitCache = new WeakMap();
   const visual = document.querySelector('.visual');
   let geometry;
   let liveAnimations = [];
@@ -197,6 +198,7 @@
     dots = allDots.filter(el => !el.hidden);
     readingPanes = bios.map(el => el.querySelector('.full-story'));
     teacherNames = bios.map(el => el.dataset.name);
+    fitStory(readingPanes[state.index]);
     readingPanes[state.index].scrollTop = 0;
     portraits.forEach((el, i) => el.classList.toggle('is-current', i === state.index));
     dots.forEach((el, i) => {
@@ -296,8 +298,36 @@
     bio.querySelector('.reading-progress').setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
     bio.querySelector('.reading-progress i').style.transform = `scaleX(${fraction})`;
   }
-  function layoutReading() { updateReading(readingPanes[state.index]); }
+  function fitStory(pane) {
+    if (!pane || !pane.clientWidth || !pane.clientHeight) return;
+    const maximum = innerWidth <= 760 ? 18 : innerWidth >= 1800 ? 22 : 20;
+    const key = `${pane.clientWidth}:${pane.clientHeight}:${maximum}`;
+    if (storyFitCache.get(pane) === key) return;
+    // Measure at the final layout size before text entry animations begin.
+    // Cache each slide so animation frames never run the sizing search.
+    const apply = size => pane.style.setProperty('--story-font', `${size}px`);
+    const fits = () => pane.scrollHeight <= pane.clientHeight && pane.scrollWidth <= pane.clientWidth;
+    let low = 9, high = maximum;
+    apply(high);
+    if (!fits()) {
+      for (let i = 0; i < 9; i++) {
+        const middle = (low + high) / 2;
+        apply(middle);
+        if (fits()) low = middle; else high = middle;
+      }
+      apply(Math.floor(low * 10) / 10);
+    }
+    pane.scrollTop = 0;
+    storyFitCache.set(pane, key);
+  }
+  function layoutReading() {
+    fitStory(readingPanes[state.index]);
+    updateReading(readingPanes[state.index]);
+  }
   new ResizeObserver(layoutReading).observe(document.querySelector('.copy-stage'));
+  window.addEventListener('resize', layoutReading, { passive: true });
+  window.visualViewport?.addEventListener('resize', layoutReading, { passive: true });
+  document.fonts?.ready.then(() => { storyFitCache = new WeakMap(); layoutReading(); });
   allReadingPanes.forEach(pane => {
     pane.addEventListener('scroll', () => updateReading(pane), { passive: true });
     const pauseReading = () => { state.interacted = true; setPlaying(false); };
@@ -311,8 +341,6 @@
     state.timer = null;
     state.progress?.cancel();
     state.progress = null;
-    cancelAnimationFrame(state.readingFrame);
-    state.readingFrame = null;
   }
 
   function startClock() {
@@ -322,19 +350,6 @@
     const duration = Math.max(22000, Math.min(55000, pane.textContent.trim().length * 120));
     state.progress = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration, easing: 'linear', fill: 'both' });
     state.timer = setTimeout(() => changeSlide(1, false), duration);
-    if (!reduceMotion.matches && pane.scrollHeight > pane.clientHeight + 1) {
-      const startTop = pane.scrollTop;
-      let start;
-      const read = now => {
-        start ??= now;
-        const fraction = Math.max(0, Math.min((now - start - 4000) / (duration - 8000), 1));
-        const maximum = Math.max(0, pane.scrollHeight - pane.clientHeight);
-        pane.scrollTop = startTop + Math.max(0, maximum - startTop) * fraction;
-        if (fraction < 1) state.readingFrame = requestAnimationFrame(read);
-        else state.readingFrame = null;
-      };
-      state.readingFrame = requestAnimationFrame(read);
-    }
   }
 
   function setPlaying(playing) {
@@ -413,6 +428,7 @@
       });
       inBio.style.visibility = 'visible';
       inBio.inert = true;
+      fitStory(readingPanes[target]);
       readingPanes[target].scrollTop = 0;
       stage.dataset.teacher = String(target);
       document.querySelector('.campus-scene').dataset.scene = String(target % 2);
@@ -536,7 +552,7 @@
   let wheelSum = 0;
   let consumed = false;
   window.addEventListener('wheel', event => {
-    if (directory.open || event.target.closest('.full-story, .music-player, .slide-nav, .award-switcher')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher')) return;
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
     const now = performance.now();
@@ -553,7 +569,7 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
-    if (directory.open || event.target.closest('.full-story, .music-player, .award-switcher')) return;
+    if (directory.open || event.target.closest('.music-player, .award-switcher')) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
     if (event.key === ' ' && event.target.closest('button')) return;
     if (['ArrowDown', 'PageDown', ' ', 'ArrowRight'].includes(event.key)) { event.preventDefault(); changeSlide(1); }
@@ -564,7 +580,7 @@
 
   let pointerStart = null;
   window.addEventListener('pointerdown', event => {
-    if (directory.open || event.target.closest('.full-story, .music-player, .slide-nav, .award-switcher')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher')) return;
     if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('button')) pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   });
   window.addEventListener('pointerup', event => {
@@ -660,6 +676,7 @@
     if (!state.interacted) setPlaying(!reduceMotion.matches);
     else startClock();
   }
+  layoutReading();
   reveal();
   const warmOtherAward = () => { const first = allCards.find(card => card.dataset.award === 'excellent'); void preparePortrait(first?.querySelector('.portrait')); };
   if ('requestIdleCallback' in window) requestIdleCallback(warmOtherAward, { timeout: 1800 });

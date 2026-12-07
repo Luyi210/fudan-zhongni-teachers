@@ -1,5 +1,5 @@
 {
-  "release": "20261207-four-section-copy-r10",
+  "release": "20261207-fit-stories-r11",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "8a9aed8d21c2f9432baf3040dca40b6dc206a8ae81d3faa6f9545b02027cd600",
+  "index_sha256": "8b607e7be59b8059c7418beb4f9138e63685b6bafe37a9da353be187afb718a8",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -59,14 +59,25 @@
     ]
   },
   "typography": {
-    "uniform_body_px": {
+    "alignment": "start",
+    "red_highlights_preserved": true,
+    "original_paragraphs_preserved": 132,
+    "mode": "Fit each complete profile to its available width and height before entry",
+    "maximum_body_px": {
       "desktop": 20,
       "large_screen": 22,
       "mobile": 18
     },
-    "alignment": "start",
-    "red_highlights_preserved": true,
-    "original_paragraphs_preserved": 132
+    "observed_33_profile_range_px": {
+      "1280x720": [
+        17.2,
+        20
+      ],
+      "390x844": [
+        14,
+        16.9
+      ]
+    }
   },
   "fixes": [
     "One-click resume after native/system music pause",
@@ -88,5 +99,8 @@
     "课堂实践",
     "发展成效",
     "育人之答"
-  ]
+  ],
+  "body_scrollbars": false,
+  "complete_sections_per_teacher": 4,
+  "auto_reading_scroll": false
 }
