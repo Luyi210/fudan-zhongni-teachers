@@ -1,0 +1,85 @@
+/* Keep the exact candidate title and ordering note readable at every width. */
+:root { --candidate-header-height: 112px; }
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-areas: "brand actions" "brand awards";
+  column-gap: 24px;
+  row-gap: 4px;
+  height: var(--candidate-header-height);
+  padding-block: 10px;
+  align-content: center;
+  align-items: center;
+}
+.header .brand { grid-area: brand; min-width: 0; gap: 16px; }
+.header .brand-divider { display: block; flex: none; }
+.header .project-title {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  max-inline-size: 640px;
+  white-space: normal;
+  font: 600 clamp(18px, 1.55vw, 27px)/1.48 "Songti SC", "STSong", "SimSun", serif;
+  letter-spacing: .04em;
+  color: #234a75;
+  text-wrap: pretty;
+}
+.header .project-title > span { display: inline-block; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; white-space: nowrap; }
+.header .header-actions { grid-area: actions; justify-self: end; padding-top: 0; }
+.header .award-switcher { grid-area: awards; position: relative; inset: auto; justify-self: end; }
+.copy-stage { top: max(15%, calc(var(--candidate-header-height) + 12px)); }
+.identity-block { flex: none; padding-bottom: 15px; margin-bottom: 17px; border-bottom: 1px solid #bfcfe14d; }
+.identity-block .identity { padding-bottom: 0; margin-bottom: 10px; border: 0; }
+.candidate-order-note { margin: 0; color: #566c83; font: 400 13px/1.7 "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: .015em; overflow-wrap: break-word; text-wrap: balance; }
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "title title title" "logo awards actions";
+    grid-template-rows: minmax(0, 1fr) 44px;
+    column-gap: 6px;
+    row-gap: 4px;
+    padding-block: 9px;
+  }
+  .header .brand { display: contents; }
+  .header .fudan-logo { grid-area: logo; gap: 0; }
+  .header .fudan-emblem { width: 32px; height: 32px; }
+  .header .fudan-wordmark, .header .brand-divider { display: none; }
+  .header .project-title { grid-area: title; max-inline-size: none; width: 100%; font-size: 15px; line-height: 1.4; letter-spacing: .025em; text-wrap: balance; }
+  .header .award-switcher { width: 100%; min-width: 0; justify-self: stretch; padding: 4px; }
+  .header .award-switcher button { min-width: 0; padding: 7px 3px; font-size: 11px; letter-spacing: 0; }
+  .header .award-switcher small { font-size: 10px; margin-left: 4px; }
+  .header .header-actions { gap: 4px; }
+  .header .header-actions button { min-width: 36px; min-height: 44px; }
+  .header .autoplay-control > span:last-child, .header .fullscreen-label { display: none; }
+  .copy-stage { top: calc(var(--candidate-header-height) + 12px); --candidate-preview-stack: 84px; }
+  .bio { grid-template-rows: calc(23dvh + var(--candidate-preview-stack) + 52px) minmax(0, 1fr) 4px; }
+  .identity-block { position: relative; grid-row: 1; height: 100%; min-height: 0; padding: 0; margin: 0; border: 0; }
+  .identity-block .identity { margin: 0; }
+  .candidate-order-note { position: absolute; inset: auto 0 0; font-size: 12px; line-height: 1.55; letter-spacing: 0; }
+}
+@media (max-width: 380px) {
+  .header { padding-inline: 20px; column-gap: 4px; }
+  .header .fudan-emblem { width: 28px; height: 28px; }
+  .header .award-switcher small, .header .directory-label-short { display: none; }
+  .header .award-switcher button { font-size: 10.5px; }
+}
+@media (max-width: 760px) and (max-height: 740px) { .copy-stage { --candidate-preview-stack: 76px; } }
+@media (max-width: 760px) and (max-height: 600px) { .copy-stage { --candidate-preview-stack: 68px; } }
+@media (max-height: 490px) and (orientation: landscape) {
+  :root { --candidate-header-height: 86px; }
+  .header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "title title title" "logo awards actions"; grid-template-rows: minmax(0, 1fr) 40px; padding-block: 5px; gap: 3px 12px; }
+  .header .brand { display: contents; }
+  .header .fudan-logo { grid-area: logo; }
+  .header .fudan-emblem { width: 28px; height: 28px; }
+  .header .fudan-wordmark, .header .brand-divider { display: none; }
+  .header .project-title { grid-area: title; font-size: 16px; line-height: 1.35; max-inline-size: none; }
+  .header .award-switcher { width: auto; justify-self: center; }
+  .header .award-switcher button { padding: 6px 12px; font-size: 12px; }
+  .header .header-actions { gap: 10px; }
+  .header .autoplay-control > span:last-child, .header .fullscreen-label { display: none; }
+  .copy-stage { top: calc(var(--candidate-header-height) + 14px); }
+  .visual { top: calc(var(--candidate-header-height) + 32px); }
+  .identity-block { position: static; height: auto; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid #bfcfe14d; }
+  .identity-block .identity { position: static; margin-bottom: 6px; }
+  .candidate-order-note { position: static; font-size: 12px; line-height: 1.55; }
+}

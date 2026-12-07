@@ -1,5 +1,5 @@
 {
-  "release": "20261207-editorial-and-fixes-r7",
+  "release": "20261207-candidate-labels-r8",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "3c2e755d437808ca0f2f85565c50b4a48af69ceb53de26712a9d7cb71f9c95ec",
+  "index_sha256": "aee09513a441b7cfb2b2985b6c472c05e346800d8b09e3a2f02709fc1c660385",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -72,5 +72,11 @@
     "One-click resume after native/system music pause",
     "Clear music loading state after media errors",
     "Reduce directory and award-switch motion for reduced-motion preference"
-  ]
+  ],
+  "candidate_heading_counts": {
+    "distinguished": 8,
+    "excellent": 25
+  },
+  "candidate_order_notes": 33,
+  "removed_legacy_header_caption": true
 }

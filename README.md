@@ -1,9 +1,9 @@
-# 师者 · 复旦大学仲尼教育奖
+# Fudan Zhongni Education Award - Candidate Teaching Profiles
 
-网页：https://luyi210.github.io/fudan-zhongni-teachers/
+https://luyi210.github.io/fudan-zhongni-teachers/
 
-公开静态网页，从main分支根目录发布，老师无需登录即可查看。展示仲尼杰出教育奖8位、仲尼优秀教育奖25位，共33位教师。
+Current release: 20261207-candidate-labels-r8.
 
-当前版本：20261207-editorial-and-fixes-r7。统一姓名、院系、正文、红蓝重点及目录排版；正文左对齐、统一字号，保留112段完整事迹及已确认照片；保留照片扫光、立体接力和头像目录。修复音乐被系统暂停后需点两次恢复，以及出错时加载状态不清除的问题。
+The header displays the exact candidate title for the selected award (8 distinguished or 25 excellent candidates), without the old subtitle. All 33 profiles include the ordering note below their school information. The complete 112 story paragraphs and approved photos are preserved.
 
-检查包括33位逐一跳转、连续操作、跨奖项与位置记忆、键盘、滑动、正文阅读隔离、目录搜索与关闭、自动播放与后台暂停、图片超时、减少动态效果和音乐控制。此次浏览器预览不可用；逻辑通过DOM模拟检查，尚未完成真实浏览器布局复核。
+Verified title switching and directory navigation in a real browser, plus desktop, mobile, small-screen and landscape layouts at 1280x720, 390x844, 320x568 and 844x390. Static site served from the main branch root.
