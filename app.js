@@ -300,7 +300,7 @@
   }
   function fitStory(pane) {
     if (!pane || !pane.clientWidth || !pane.clientHeight) return;
-    const maximum = innerWidth <= 760 ? 18 : innerWidth >= 1800 ? 22 : 20;
+    const maximum = innerWidth <= 760 ? 20 : innerWidth >= 1800 ? 26 : 24;
     const key = `${pane.clientWidth}:${pane.clientHeight}:${maximum}`;
     if (storyFitCache.get(pane) === key) return;
     // Measure at the final layout size before text entry animations begin.

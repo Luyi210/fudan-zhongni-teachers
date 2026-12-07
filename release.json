@@ -1,5 +1,5 @@
 {
-  "release": "20261207-fit-stories-r11",
+  "release": "20261207-reading-layout-r12",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "8b607e7be59b8059c7418beb4f9138e63685b6bafe37a9da353be187afb718a8",
+  "index_sha256": "f8fcba472e2f177be802c94ade586b99c491f067f72093e68c7603a6581d6383",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -64,20 +64,33 @@
     "original_paragraphs_preserved": 132,
     "mode": "Fit each complete profile to its available width and height before entry",
     "maximum_body_px": {
-      "desktop": 20,
-      "large_screen": 22,
-      "mobile": 18
+      "desktop": 24,
+      "large_screen": 26,
+      "mobile": 20
     },
     "observed_33_profile_range_px": {
       "1280x720": [
-        17.2,
-        20
+        20.7,
+        23.9
       ],
       "390x844": [
-        14,
-        16.9
+        15.9,
+        18.9
       ]
-    }
+    },
+    "observed_heading_range_px": {
+      "1280x720": [
+        22.356,
+        25.812
+      ],
+      "390x844": [
+        17.49,
+        20.79
+      ]
+    },
+    "section_heading_weight": 700,
+    "section_heading_larger_than_body": true,
+    "layout": "Identity below the portrait; wider complete story column; distinct four-part headings"
   },
   "fixes": [
     "One-click resume after native/system music pause",
