@@ -2,15 +2,11 @@
 
 https://luyi210.github.io/fudan-zhongni-teachers/
 
-Current release: 20261207-reading-layout-r12.
-
-The identity and career block now sits below the portrait on desktop, giving the complete story a wider, taller reading column. The four section headings use a larger font than the body, 700 weight and a blue/red rule; compact phones retain bold, larger inline headings.
-
-All 33 profiles were checked at both 1280x720 and 390x844: the complete text fits without scrolling or clipping, and all four headings are larger than body text. Observed body sizes are 20.7–23.9px and 15.9–18.9px respectively; headings are 22.356–25.812px and 17.49–20.79px. Additional checks covered 320x568, 844x390, 837x955, 1024x768 and 1440x900, including a long school name.
+Current release: 20261207-fit-stories-r11.
 
 Each complete four-section profile now fits in one slide. Font size adapts to the current profile and viewport before entry, with cached sizing and resize/font-load updates. Body scrollbars, reading progress and automatic text scrolling are removed. Wheel, keyboard and touch gestures over the copy can navigate teachers.
 
-The preceding r11 release established non-scrolling copy. The r12 layout enlarges text while preserving all 132 source sections and approved portrait assets.
+All 33 profiles were checked in a real browser at 1280x720 and 390x844: all four sections fit without overflow or clipping. Observed body sizes were 17.2–20px on desktop and 14–16.9px on mobile. Additional checks covered 320x568, 844x390 and 1440x900. Compact phones use a smaller portrait area. The full 132 source sections and approved portrait assets are preserved.
 
 All 33 profiles now use the latest accepted revision of the supplied candidate copy. Each profile contains four complete sections: 育人之问, 课堂实践, 发展成效 and 育人之答 (132 sections in total), with separate labels and red emphasis. Deleted revisions and comments are excluded. Approved portraits and avatars are unchanged.
 
