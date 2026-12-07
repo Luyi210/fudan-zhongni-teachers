@@ -1,5 +1,5 @@
 {
-  "release": "20261207-candidate-labels-r8",
+  "release": "20261207-straight-previews-r9",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "aee09513a441b7cfb2b2985b6c472c05e346800d8b09e3a2f02709fc1c660385",
+  "index_sha256": "e57197b9a902d5115b052cc2c7f14cfe6adbfcea6f6057cc875fc6d7d65decde",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -78,5 +78,7 @@
     "excellent": 25
   },
   "candidate_order_notes": 33,
-  "removed_legacy_header_caption": true
+  "removed_legacy_header_caption": true,
+  "preview_card_rotation_degrees": 0,
+  "portrait_transition_rotation_degrees": 0
 }

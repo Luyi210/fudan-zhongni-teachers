@@ -75,13 +75,12 @@
   }
   function cardPose(slot) {
     const current = slot === 0;
-    const side = Math.sign(slot);
     const hidden = Math.abs(slot) > 1;
     const y = current ? 0 : slot < 0 ? -(geometry.preview + geometry.gap) - (hidden ? 80 : 0)
       : geometry.height + geometry.gap + (hidden ? 80 : 0);
     return {
-      transform: current ? 'translate3d(0,0,0) rotateX(0deg) rotateZ(0deg) scale(1)'
-        : `translate3d(${innerWidth <= 760 ? 4 : 12}px,${y}px,-65px) rotateX(${-side * 7}deg) rotateZ(${side * 1.6}deg) scale(.95)`,
+      transform: current ? 'translate3d(0,0,0) scale(1)'
+        : `translate3d(${innerWidth <= 760 ? 4 : 12}px,${y}px,-65px) scale(.95)`,
       height: `${current ? geometry.height : geometry.preview}px`,
       opacity: hidden ? 0 : current ? 1 : .9,
       borderRadius: `${current ? geometry.radius : innerWidth <= 760 ? 11 : 18}px`,
@@ -222,7 +221,7 @@
       const slot = slotFor(i, state.index);
       if (Math.abs(slot) > 1) return;
       const pose = cardPose(slot);
-      animate(card, [{ transform: 'translate3d(0,36px,-75px) rotateX(5deg) scale(.94)', opacity: 0 }, { transform: pose.transform, opacity: pose.opacity }], { duration: 760, delay: slot === 0 ? 0 : 90 });
+      animate(card, [{ transform: 'translate3d(0,36px,-75px) scale(.94)', opacity: 0 }, { transform: pose.transform, opacity: pose.opacity }], { duration: 760, delay: slot === 0 ? 0 : 90 });
     });
     enterText(bios[state.index], 1, animate);
     runCounters(bios[state.index]);
@@ -389,15 +388,15 @@
       cards[target].style.transformOrigin = '0 0';
       cards[target].style.zIndex = '7';
       animate(cards[target], [
-        { transform: `translate3d(12px,${previewY(direction)}px,-65px) rotateX(${-direction * 6}deg) scale(${scale})`, opacity: .35 },
-        { transform: 'translate3d(-3px,-3px,18px) rotateX(0deg) scale(1.008)', opacity: 1, offset: .84 },
+        { transform: `translate3d(12px,${previewY(direction)}px,-65px) scale(${scale})`, opacity: .35 },
+        { transform: 'translate3d(-3px,-3px,18px) scale(1.008)', opacity: 1, offset: .84 },
         { transform: cardPose(0).transform, opacity: 1 },
       ], { duration: 900 });
       if (outGhost) {
         outGhost.style.transformOrigin = '0 0'; outGhost.style.zIndex = '6';
         animate(outGhost, [
           { transform: cardPose(0).transform, opacity: 1 },
-          { transform: `translate3d(12px,${previewY(-direction)}px,-90px) rotateX(${direction * 7}deg) scale(${scale})`, opacity: 0 },
+          { transform: `translate3d(12px,${previewY(-direction)}px,-90px) scale(${scale})`, opacity: 0 },
         ], { duration: 780 });
       }
       if (previewGhost) {
@@ -640,7 +639,7 @@
         if (Math.abs(slot) > 1) return;
         const pose = cardPose(slot);
         animate(card, [
-          { opacity: 0, transform: `translate3d(0,${slot === 0 ? 46 : slot * 28}px,-90px) rotateX(9deg) rotateZ(-2deg) scale(.94)` },
+          { opacity: 0, transform: `translate3d(0,${slot === 0 ? 46 : slot * 28}px,-90px) scale(.94)` },
           { transform: pose.transform, opacity: pose.opacity },
         ], { duration: slot === 0 ? 900 : 720, delay: slot === 0 ? 0 : 160 });
       });
