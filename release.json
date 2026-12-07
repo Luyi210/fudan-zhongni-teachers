@@ -1,9 +1,9 @@
 {
-  "release": "20261207-straight-previews-r9",
+  "release": "20261207-four-section-copy-r10",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
-  "body_paragraphs": 112,
+  "body_paragraphs": 132,
   "card_transition_ms": 900,
   "animation_properties": [
     "transform",
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "e57197b9a902d5115b052cc2c7f14cfe6adbfcea6f6057cc875fc6d7d65decde",
+  "index_sha256": "8a9aed8d21c2f9432baf3040dca40b6dc206a8ae81d3faa6f9545b02027cd600",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -66,7 +66,7 @@
     },
     "alignment": "start",
     "red_highlights_preserved": true,
-    "original_paragraphs_preserved": 112
+    "original_paragraphs_preserved": 132
   },
   "fixes": [
     "One-click resume after native/system music pause",
@@ -80,5 +80,13 @@
   "candidate_order_notes": 33,
   "removed_legacy_header_caption": true,
   "preview_card_rotation_degrees": 0,
-  "portrait_transition_rotation_degrees": 0
+  "portrait_transition_rotation_degrees": 0,
+  "copy_source_sha256": "61481075e2a19a2b2cf7ca804b42f79068ac84c92c67dc5cfc13123b07d5edfc",
+  "copy_revision_policy": "accepted_final_text",
+  "copy_section_labels": [
+    "育人之问",
+    "课堂实践",
+    "发展成效",
+    "育人之答"
+  ]
 }

@@ -34,6 +34,17 @@
 }
 .full-story-paragraph:first-child { color: #344b65; }
 .full-story-paragraph:last-child { margin-bottom: 0; }
+.story-section-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #587496;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.story-label-divider { display: none; }
+.full-story-paragraph:last-child .story-section-label { color: #9e3945; }
 .full-story .story-highlight { color: #244f84; font-weight: 600; }
 .full-story .red-emphasis, .full-story .number-emphasis { color: #9e3945; font-size: inherit; }
 .preview-copy strong { font-family: "Songti SC", "STSong", "SimSun", serif; font-weight: 600; letter-spacing: .1em; }
