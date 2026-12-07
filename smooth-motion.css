@@ -5,7 +5,14 @@
 .portrait, .portrait[data-portrait] { will-change: auto; }
 .card-color { animation: none; }
 .card-sheen::after { animation: none; opacity: 0; }
-.portrait-card[data-slot="0"] .card-sheen::after { animation: portrait-light 10s ease-in-out infinite; }
+.portrait-card[data-slot="0"] .card-sheen { opacity: .9; }
+.portrait-card[data-slot="0"] .card-sheen::after {
+  inset: -24% -85%;
+  background: linear-gradient(112deg, transparent 39%, #ffffff0a 44%, #ffffff4d 49%, #ffffff29 52%, #ffffff08 59%, transparent 64%);
+  transform: translate3d(-58%, 0, 0);
+  animation: portrait-light 8.8s linear infinite;
+  will-change: transform, opacity;
+}
 .cards { animation: deck-float 7s ease-in-out infinite; }
 .portrait-card[data-slot="0"] .portrait { animation: portrait-depth 13s ease-in-out infinite alternate; transform-origin: 50% 35%; }
 .transition-ghost { pointer-events: none; }
@@ -22,7 +29,13 @@
 @keyframes deck-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
 @keyframes portrait-depth { from { transform: scale(1); } to { transform: scale(1.018); } }
 @keyframes portrait-halo { from { opacity: .45; transform: scale(.98); } to { opacity: .85; transform: scale(1.045); } }
-@keyframes portrait-light { 0%, 30% { transform: translateX(-35%); opacity: 0; } 43% { opacity: .8; } 68%, 100% { transform: translateX(35%); opacity: 0; } }
+@keyframes portrait-light {
+  0% { transform: translate3d(-58%, 0, 0); opacity: 0; }
+  5% { transform: translate3d(-44%, 0, 0); opacity: .8; }
+  13% { transform: translate3d(-12%, 0, 0); opacity: 1; }
+  22% { transform: translate3d(36%, 0, 0); opacity: .7; }
+  28%, 100% { transform: translate3d(58%, 0, 0); opacity: 0; }
+}
 @keyframes campus-light { from { transform: translate3d(-8%, 0, 0); opacity: .2; } to { transform: translate3d(8%, -3%, 0); opacity: .6; } }
 @media (max-width: 760px) { .ambient::after { display: none; } .cards { animation-duration: 9s; } .visual::before { opacity: .65; } }
 @media (prefers-reduced-motion: reduce) {

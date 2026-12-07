@@ -1,5 +1,5 @@
 {
-  "release": "20261207-smooth-relay-r5",
+  "release": "20261207-portrait-light-r6",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,5 +47,15 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "cf38c9ae2b11f917e3230b490a57e821d4c54347b19f8b941aee504c9e915324"
+  "index_sha256": "592facd6237becbf07e9956ee4e9d640b237c802f2f3a75f2e8792115b22e58d",
+  "portrait_light": {
+    "cycle_seconds": 8.8,
+    "sweep_seconds": 2.46,
+    "starts_after_reveal": true,
+    "main_portrait_only": true,
+    "animation_properties": [
+      "transform",
+      "opacity"
+    ]
+  }
 }

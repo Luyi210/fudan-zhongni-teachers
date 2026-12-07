@@ -611,6 +611,7 @@
 
   async function reveal() {
     stage.setAttribute('aria-busy', 'true');
+    document.body.classList.add('is-transitioning');
     await waitForPortrait(portraits[state.index]);
     decodeNeighbors();
     if (!reduceMotion.matches) {
@@ -638,6 +639,7 @@
     }
     state.busy = false;
     stage.setAttribute('aria-busy', 'false');
+    document.body.classList.remove('is-transitioning');
     layoutCards();
     layoutReading();
     updateNavigation();
