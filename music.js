@@ -130,11 +130,28 @@
   document.addEventListener('touchend', retryFromInteraction, { capture: true, passive: true });
   document.addEventListener('keydown', retryFromInteraction, true);
   audio.addEventListener('playing', () => { keepNormalSpeed(); if (wanted) sync(true); });
-  audio.addEventListener('pause', () => { if (audio.paused) { stopFade(); sync(false); } });
+  audio.addEventListener('pause', () => {
+    if (!audio.paused) return;
+    stopFade();
+    // Native/system pauses must also clear the pending play intent.
+    if (wanted) {
+      ++request;
+      wanted = false;
+      userPaused = true;
+      waitingForGesture = false;
+      player.dataset.musicState = 'paused';
+      status.textContent = '背景音乐已暂停';
+      button.removeAttribute('aria-busy');
+    }
+    sync(false);
+  });
   audio.addEventListener('error', () => {
+    ++request;
     wanted = false;
     waitingForGesture = false;
     stopFade();
+    audio.pause();
+    button.removeAttribute('aria-busy');
     sync(false);
     player.dataset.musicState = 'error';
     label.textContent = '重试音乐';

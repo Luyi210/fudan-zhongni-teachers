@@ -1,5 +1,5 @@
 {
-  "release": "20261207-portrait-light-r6",
+  "release": "20261207-editorial-and-fixes-r7",
   "date": "2026-12-07",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "592facd6237becbf07e9956ee4e9d640b237c802f2f3a75f2e8792115b22e58d",
+  "index_sha256": "3c2e755d437808ca0f2f85565c50b4a48af69ceb53de26712a9d7cb71f9c95ec",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -57,5 +57,20 @@
       "transform",
       "opacity"
     ]
-  }
+  },
+  "typography": {
+    "uniform_body_px": {
+      "desktop": 20,
+      "large_screen": 22,
+      "mobile": 18
+    },
+    "alignment": "start",
+    "red_highlights_preserved": true,
+    "original_paragraphs_preserved": 112
+  },
+  "fixes": [
+    "One-click resume after native/system music pause",
+    "Clear music loading state after media errors",
+    "Reduce directory and award-switch motion for reduced-motion preference"
+  ]
 }

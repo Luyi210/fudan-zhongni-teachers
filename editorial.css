@@ -1,0 +1,97 @@
+/* One consistent reading voice, with the teacher's name and years as anchors. */
+.teacher-identity h2 {
+  font-size: clamp(44px, 3.75vw, 60px);
+  line-height: 1.16;
+  letter-spacing: .12em;
+  font-weight: 600;
+  color: #1e3d63;
+}
+.identity {
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #bfcfe14d;
+}
+.teacher-school { margin-top: 12px; font-size: 18px; line-height: 1.6; letter-spacing: .055em; color: #566c83; }
+.career-badge { border-color: #d1dce9; background: linear-gradient(145deg, #ffffffeb, #f2f6fbd9); box-shadow: 0 12px 32px -26px #663b4b60; }
+.career-badge small { color: #7e6672; font-size: 13px; letter-spacing: .16em; }
+.career-badge b { color: #a23d47; font-variant-numeric: tabular-nums; font-weight: 300; }
+.career-badge i { color: #92515c; }
+.full-story { padding-top: 3px; padding-bottom: 9px; scrollbar-color: #a2b6ce transparent; }
+.full-story-paragraph {
+  max-width: 36em;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.94;
+  letter-spacing: .025em;
+  text-align: start;
+  line-break: strict;
+  word-break: normal;
+  color: #40536c;
+  margin-bottom: 1.05em;
+}
+.full-story-paragraph:first-child { color: #344b65; }
+.full-story-paragraph:last-child { margin-bottom: 0; }
+.full-story .story-highlight { color: #244f84; font-weight: 600; }
+.full-story .red-emphasis, .full-story .number-emphasis { color: #9e3945; font-size: inherit; }
+.preview-copy strong { font-family: "Songti SC", "STSong", "SimSun", serif; font-weight: 600; letter-spacing: .1em; }
+.header-actions button { min-height: 42px; letter-spacing: .04em; font-weight: 500; color: #526a87; }
+.award-switcher button { font-weight: 500; color: #536984; }
+.award-switcher button[aria-pressed="true"] { color: #fff; }
+.award-switcher small { opacity: 1; }
+.directory-heading p { color: #62768e; line-height: 1.6; }
+.directory-heading h2 { color: #24415f; letter-spacing: .14em; }
+.directory-section h3 { color: #344d69; }
+.directory-person strong { line-height: 1.4; letter-spacing: .1em; }
+.directory-school { font-size: 14px; line-height: 1.6; color: #61738a; letter-spacing: .025em; }
+#directory-count { color: #667b94; }
+.next-control { letter-spacing: .06em; color: #315781; }
+.music-label, .music-label-short { letter-spacing: .04em; }
+.slide-status { font-variant-numeric: tabular-nums; }
+.total-count { color: #677f9d; }
+.university-motto p { font-weight: 500; letter-spacing: .14em; }
+.university-motto .motto-half { color: #7288a4; }
+.university-motto .motto-half.is-emphasized { color: #365d91; }
+@media (min-width: 1800px) { .full-story-paragraph { font-size: 22px; } }
+@media (min-width: 761px) and (max-height: 790px) {
+  .identity { padding-bottom: 13px; margin-bottom: 14px; gap: 20px; }
+  .teacher-identity h2 { font-size: 46px; }
+  .teacher-school { margin-top: 9px; font-size: 17px; }
+  .full-story-paragraph { line-height: 1.86; }
+}
+@media (max-width: 760px) {
+  .identity { gap: 12px; padding-bottom: 0; border-bottom: 0; margin-bottom: 0; right: 18px; }
+  .teacher-identity h2 { font-size: 34px; letter-spacing: .08em; }
+  .teacher-school { font-size: 14px; margin-top: 8px; line-height: 1.55; letter-spacing: 0; }
+  .career-badge { padding: 9px 9px 10px; }
+  .career-badge small { font-size: 12px; letter-spacing: .08em; }
+  .career-badge b { font-size: clamp(48px, 15vw, 62px); min-width: 1.12em; }
+  .career-badge i { font-size: 15px; margin-left: 3px; }
+  .full-story { padding-top: 10px; border-top: 1px solid #c5d3e44d; }
+  .full-story-paragraph { font-size: 18px; line-height: 1.88; letter-spacing: .018em; margin-bottom: 1.1em; }
+  .header-actions { gap: 10px; }
+  .header-actions button { min-width: 36px; min-height: 42px; }
+  .directory-heading h2 { font-size: 28px; }
+  .directory-person strong { font-size: 20px; }
+  .directory-school { font-size: 14px; }
+}
+@media (max-width: 350px) {
+  .header { gap: 10px; }
+  .fullscreen-label { display: none; }
+  .teacher-identity h2 { font-size: 30px; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .identity { padding-bottom: 8px; margin-bottom: 9px; gap: 14px; border-bottom: 1px solid #bfcfe14d; }
+  .teacher-identity h2 { font-size: 32px; }
+  .teacher-school { font-size: 14px; margin-top: 6px; }
+  .career-badge b { font-size: 46px; }
+  .full-story { padding-top: 2px; border-top: 0; }
+  .full-story-paragraph { font-size: 18px; line-height: 1.8; }
+  .autoplay-control > span:last-child, .fullscreen-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teacher-directory[open], .teacher-directory.is-closing::backdrop { animation: none; }
+  .award-switch-indicator, .directory-person, .motto-half, .motto-half::after { transition: none; }
+}
