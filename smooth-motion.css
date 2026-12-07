@@ -1,0 +1,31 @@
+/* Keep motion on composited surfaces; portrait proportions and copy stay intact. */
+.portrait-card { will-change: auto; contain: layout style; }
+.portrait-card[data-slot="2"] { display: none; }
+.portrait-card:not([data-slot="2"]) { will-change: transform, opacity; }
+.portrait, .portrait[data-portrait] { will-change: auto; }
+.card-color { animation: none; }
+.card-sheen::after { animation: none; opacity: 0; }
+.portrait-card[data-slot="0"] .card-sheen::after { animation: portrait-light 10s ease-in-out infinite; }
+.cards { animation: deck-float 7s ease-in-out infinite; }
+.portrait-card[data-slot="0"] .portrait { animation: portrait-depth 13s ease-in-out infinite alternate; transform-origin: 50% 35%; }
+.transition-ghost { pointer-events: none; }
+.transition-ghost .portrait, .transition-ghost .card-sheen::after { animation: none !important; }
+.visual::before { content: ""; position: absolute; inset: -8% -9%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 20% 75%, #4c86cf19, transparent 65%), radial-gradient(ellipse at 90% 20%, #b9555a0d, transparent 55%); animation: portrait-halo 9s ease-in-out infinite alternate; }
+.light-ribbon { background: radial-gradient(ellipse, #91b9f844, transparent 66%); }
+.ambient::after { content: ""; position: absolute; inset: -15% -25%; pointer-events: none; background: linear-gradient(112deg, transparent 44%, #fff6 49%, transparent 55%); opacity: .4; animation: campus-light 19s ease-in-out infinite alternate; }
+.is-transitioning .cards, .is-transitioning .portrait, .is-transitioning .card-sheen::after { animation-play-state: paused !important; }
+.is-transitioning .glow, .is-transitioning .seal-halo { animation-play-state: paused; }
+.motion-sleep *, .motion-sleep *::before, .motion-sleep *::after { animation-play-state: paused !important; }
+.career-badge b { display: inline-block; min-width: 1.25em; }
+.directory-avatar { transition: transform .35s cubic-bezier(.2,.75,.2,1); }
+.directory-person:hover .directory-avatar { transform: scale(1.07); }
+@keyframes deck-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
+@keyframes portrait-depth { from { transform: scale(1); } to { transform: scale(1.018); } }
+@keyframes portrait-halo { from { opacity: .45; transform: scale(.98); } to { opacity: .85; transform: scale(1.045); } }
+@keyframes portrait-light { 0%, 30% { transform: translateX(-35%); opacity: 0; } 43% { opacity: .8; } 68%, 100% { transform: translateX(35%); opacity: 0; } }
+@keyframes campus-light { from { transform: translate3d(-8%, 0, 0); opacity: .2; } to { transform: translate3d(8%, -3%, 0); opacity: .6; } }
+@media (max-width: 760px) { .ambient::after { display: none; } .cards { animation-duration: 9s; } .visual::before { opacity: .65; } }
+@media (prefers-reduced-motion: reduce) {
+  .cards, .portrait-card[data-slot="0"] .portrait, .portrait-card[data-slot="0"] .card-sheen::after, .visual::before, .ambient::after { animation: none; }
+  .directory-avatar { transition: none; }
+}

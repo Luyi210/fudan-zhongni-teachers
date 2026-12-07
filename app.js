@@ -26,7 +26,7 @@
   let teacherNames = bios.map(bio => bio.dataset.name);
   const mottoHalves = [...document.querySelectorAll('.motto-half')];
   document.querySelector('.total-count').textContent = String(bios.length).padStart(2, '0');
-  const ease = 'cubic-bezier(.22,.72,.17,1)';
+  const ease = 'cubic-bezier(.2,.75,.2,1)';
   const state = { award: 'distinguished', positions: { distinguished: 0, excellent: 0 }, pendingAward: null, pendingTeacher: null, index: 0, busy: true, playing: false, interacted: false, timer: null, progress: null, readingFrame: null };
   const visual = document.querySelector('.visual');
   let geometry;
@@ -74,10 +74,10 @@
       boxShadow: current ? '7px 9px 0 -4px #164395, 0 26px 44px -24px #173f7666' : '0 8px 22px -13px #234c8d3b',
     };
   }
-  function layoutCards() {
+  function layoutCards(current = state.index) {
     readGeometry();
     cards.forEach((card, index) => {
-      const slot = slotFor(index, state.index);
+      const slot = slotFor(index, current);
       card.dataset.slot = String(slot);
       Object.assign(card.style, cardPose(slot), { zIndex: slot === 0 ? '5' : '2' });
       portraits[index].style.width = `${slot === 0 ? geometry.width : geometry.thumb}px`;
@@ -119,11 +119,30 @@
     }
     return false;
   }
-  async function decodeNeighbors() {
-    await Promise.all(portraits.filter((_, i) => Math.abs(slotFor(i, state.index)) <= 1).map(img => {
-      img.loading = 'eager';
-      return img.decode().catch(() => {});
-    }));
+  const decoded = new WeakMap();
+  function preparePortrait(img) {
+    if (!img) return Promise.resolve();
+    img.loading = 'eager';
+    if (!decoded.has(img)) decoded.set(img, img.decode().catch(() => {}));
+    return decoded.get(img);
+  }
+  async function waitForPortrait(img) {
+    let timer;
+    try { await Promise.race([preparePortrait(img), new Promise(resolve => { timer = setTimeout(resolve, 320); })]); }
+    finally { clearTimeout(timer); }
+  }
+  function decodeNeighbors() {
+    const neighbors = [0, 1, -1, 2].map(delta => portraits[wrap(state.index + delta)]);
+    neighbors.forEach(img => { void preparePortrait(img); });
+  }
+  function snapshotCard(card) {
+    const ghost = card.cloneNode(true);
+    ghost.classList.add('transition-ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.style.pointerEvents = 'none';
+    ghost.querySelector('.portrait').style.transform = getComputedStyle(card.querySelector('.portrait')).transform;
+    card.parentElement.append(ghost);
+    return ghost;
   }
   async function switchAward(award) {
     if (!awards[award]) return;
@@ -133,6 +152,9 @@
     if (award === state.award) return;
     state.busy = true;
     stage.setAttribute('aria-busy', 'true');
+    document.body.classList.add('is-transitioning');
+    const first = allCards.find(card => card.dataset.award === award && Number(card.dataset.card) === state.positions[award]);
+    await waitForPortrait(first?.querySelector('.portrait'));
     state.positions[state.award] = state.index;
     finishCounters();
     const surfaces = [visual, document.querySelector('.copy-stage')];
@@ -173,7 +195,7 @@
     document.querySelector('.campus-scene').dataset.scene = String(state.index % 2);
     layoutCards();
     updateNavigation();
-    await decodeNeighbors();
+    decodeNeighbors();
     fadeOut.forEach(a => a.cancel());
     const entering = [];
     const animate = (el, frames, options) => {
@@ -181,12 +203,12 @@
       entering.push(a);
     };
     liveAnimations = entering;
-    surfaces.forEach(el => animate(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 480 }));
+    surfaces.forEach(el => animate(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 }));
     cards.forEach((card, i) => {
       const slot = slotFor(i, state.index);
       if (Math.abs(slot) > 1) return;
       const pose = cardPose(slot);
-      animate(card, [{ ...pose, opacity: 0, transform: 'translate3d(0,28px,-75px) rotateX(7deg) scale(.95)' }, pose], { duration: 850, delay: slot === 0 ? 0 : 130 });
+      animate(card, [{ transform: 'translate3d(0,36px,-75px) rotateX(5deg) scale(.94)', opacity: 0 }, { transform: pose.transform, opacity: pose.opacity }], { duration: 760, delay: slot === 0 ? 0 : 90 });
     });
     enterText(bios[state.index], 1, animate);
     runCounters(bios[state.index]);
@@ -196,6 +218,7 @@
     liveAnimations = [];
     state.busy = false;
     stage.setAttribute('aria-busy', 'false');
+    document.body.classList.remove('is-transitioning');
     layoutCards();
     layoutReading();
     announcement.textContent = `已切换到${awards[award]}，共${bios.length}位，当前${teacherNames[state.index]}。`;
@@ -203,16 +226,16 @@
   }
   function textParts(bio) {
     return [
-      { element: bio.querySelector('.identity'), delay: 210, duration: 620, distance: '26px' },
-      ...[...bio.querySelectorAll('.full-story-paragraph')].map((element, i) => ({ element, delay: 430 + i * 165, duration: 720, distance: '32px', mask: true })),
-      { element: bio.querySelector('.reading-status'), delay: 850, duration: 450, distance: '12px' },
+      { element: bio.querySelector('.identity'), delay: 90, duration: 480, distance: '17px' },
+      ...[...bio.querySelectorAll('.full-story-paragraph')].map((element, i) => ({ element, delay: 190 + Math.min(i, 4) * 85, duration: 480, distance: '22px' })),
+      { element: bio.querySelector('.reading-status'), delay: 530, duration: 300, distance: '8px' },
     ];
   }
   function finishCounters() {
     clearTimeout(counterTimer);
     cancelAnimationFrame(counterFrame);
     counterTimer = counterFrame = null;
-    bios.forEach(bio => bio.querySelectorAll('[data-count]').forEach(el => { el.textContent = el.dataset.count; }));
+    bios.forEach(bio => bio.querySelectorAll('[data-count]').forEach(el => { if (el.textContent !== el.dataset.count) el.textContent = el.dataset.count; }));
   }
   function runCounters(bio) {
     finishCounters();
@@ -230,24 +253,24 @@
         else counterFrame = null;
       };
       counterFrame = requestAnimationFrame(tick);
-    }, 430);
+      }, 190);
   }
   function enterText(bio, direction, animate, opening = false) {
-    textParts(bio).forEach(({ element, delay, duration, distance, mask }) => {
+    textParts(bio).forEach(({ element, delay, duration, distance }) => {
       animate(element, [
-        { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}${distance})`, ...(mask ? { clipPath: 'inset(0 0 100% 0)' } : {}) },
-        { opacity: 1, transform: 'translateY(0)', ...(mask ? { clipPath: 'inset(0 0 0% 0)' } : {}) },
+        { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}${distance})` },
+        { opacity: 1, transform: 'translateY(0)' },
       ], { duration, delay: delay + (opening ? 80 : 0) });
     });
     animate(bio.querySelector('.career-badge'), [
       { opacity: 0, transform: 'translateY(16px) scale(.86)' },
       { opacity: 1, transform: 'translateY(-3px) scale(1.035)', offset: .72 },
       { opacity: 1, transform: 'translateY(0) scale(1)' },
-    ], { duration: 920, delay: 250 });
+    ], { duration: 680, delay: 140 });
     animate(bio.querySelector('.identity h2'), [
       { opacity: 0, transform: 'translateX(18px)' },
       { opacity: 1, transform: 'translateX(0)' },
-    ], { duration: 780, delay: 200 });
+    ], { duration: 580, delay: 100 });
   }
   layoutCards();
   new ResizeObserver(() => { if (!state.busy) layoutCards(); }).observe(document.querySelector('.visual'));
@@ -260,7 +283,7 @@
     bio.querySelector('.reading-progress').setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
     bio.querySelector('.reading-progress i').style.transform = `scaleX(${fraction})`;
   }
-  function layoutReading() { readingPanes.forEach(updateReading); }
+  function layoutReading() { updateReading(readingPanes[state.index]); }
   new ResizeObserver(layoutReading).observe(document.querySelector('.copy-stage'));
   allReadingPanes.forEach(pane => {
     pane.addEventListener('scroll', () => updateReading(pane), { passive: true });
@@ -311,99 +334,123 @@
 
   async function changeSlide(direction, manual = true, requestedTarget = null) {
     if (manual) { state.interacted = true; setPlaying(false); }
-    if (state.busy) return;
+    if (state.busy) {
+      if (manual) {
+        const base = state.pendingTeacher?.award === state.award ? state.pendingTeacher.index : (state.targetIndex ?? state.index);
+        state.pendingTeacher = { award: state.award, index: requestedTarget ?? wrap(base + direction) };
+        state.pendingAward = null;
+      }
+      return;
+    }
     const previous = state.index;
-    const target = requestedTarget === null ? (previous + direction + bios.length) % bios.length : requestedTarget;
+    const target = requestedTarget === null ? wrap(previous + direction) : requestedTarget;
     if (!Number.isInteger(target) || target < 0 || target >= bios.length || target === previous) return;
     if (requestedTarget !== null) direction = wrap(target - previous) <= bios.length / 2 ? 1 : -1;
     state.busy = true;
+    state.targetIndex = target;
     stage.setAttribute('aria-busy', 'true');
     stopClock();
-    const outBio = bios[previous];
-    const inBio = bios[target];
-    const animations = [];
-    const reduced = reduceMotion.matches;
-    portraits[target].loading = 'eager';
-    await portraits[target].decode().catch(() => {});
+    // Keep the current teacher visible while a cold image starts loading.
+    await waitForPortrait(portraits[target]);
     readGeometry();
-    const animate = (el, keyframes, options) => {
-      const a = el.animate(keyframes, { fill: 'both', easing: ease, ...options, ...(reduced ? { duration: 1, delay: 0 } : {}) });
+    const outBio = bios[previous], inBio = bios[target];
+    const animations = [], ghosts = [];
+    const reduced = reduceMotion.matches;
+    const animate = (element, frames, options) => {
+      const a = element.animate(frames, { fill: 'both', easing: ease, ...options, ...(reduced ? { duration: 1, delay: 0 } : {}) });
       animations.push(a);
       return a;
     };
     liveAnimations = animations;
-
-    inBio.style.visibility = 'visible';
-    inBio.inert = true;
-    readingPanes[target].scrollTop = 0;
-    stage.dataset.teacher = String(target);
-    document.querySelector('.campus-scene').dataset.scene = String(target % 2);
-    mottoHalves.forEach((half, i) => half.classList.toggle('is-emphasized', i === target % mottoHalves.length));
-    textParts(outBio).forEach(({ element, distance }, i) => {
-      animate(element, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: `translateY(${direction > 0 ? '-' : ''}${distance})` }], { duration: 280, delay: Math.min(i * 18, 80) });
-    });
-    enterText(inBio, direction, animate);
-    runCounters(inBio);
-
-    cards.forEach((card, index) => {
-      const fromSlot = slotFor(index, previous);
-      const toSlot = slotFor(index, target);
-      if (Math.abs(fromSlot) > 1 && Math.abs(toSlot) > 1) return;
-      let from = cardPose(fromSlot);
-      let to = cardPose(toSlot);
-      if (index === target && Math.abs(fromSlot) > 1) from = cardPose(direction);
-      else if (Math.abs(fromSlot) > 1) from = cardPose(toSlot * 2);
-      if (Math.abs(toSlot) > 1) to = { ...cardPose(-direction * (index === previous ? 1 : 2)), opacity: 0 };
-      card.style.zIndex = index === target ? '7' : index === previous ? '6' : '2';
-      const frames = [from, to];
-      if (index === target && !reduced) frames.splice(1, 0, {
-        transform: `translate3d(-5px,${direction * geometry.height * .09}px,26px) rotateX(${-direction * 4}deg) rotateZ(${direction * .7}deg) scale(.99)`,
-        height: `${geometry.height * .88}px`, opacity: 1, borderRadius: `${geometry.radius}px`, offset: .68,
+    document.body.classList.add('is-transitioning');
+    try {
+      const outGhost = reduced ? null : snapshotCard(cards[previous]);
+      const previewGhost = !reduced && Math.abs(slotFor(target, previous)) === 1 ? snapshotCard(cards[target]) : null;
+      if (outGhost) ghosts.push(outGhost);
+      if (previewGhost) ghosts.push(previewGhost);
+      // Change geometry once, then move independent portrait surfaces using transforms.
+      layoutCards(target);
+      const scale = Math.min(geometry.thumb / geometry.width, .4) * .95;
+      const previewY = slot => slot < 0 ? -(geometry.preview + geometry.gap) : geometry.height + geometry.gap;
+      cards[target].style.transformOrigin = '0 0';
+      cards[target].style.zIndex = '7';
+      animate(cards[target], [
+        { transform: `translate3d(12px,${previewY(direction)}px,-65px) rotateX(${-direction * 6}deg) scale(${scale})`, opacity: .35 },
+        { transform: 'translate3d(-3px,-3px,18px) rotateX(0deg) scale(1.008)', opacity: 1, offset: .84 },
+        { transform: cardPose(0).transform, opacity: 1 },
+      ], { duration: 900 });
+      if (outGhost) {
+        outGhost.style.transformOrigin = '0 0'; outGhost.style.zIndex = '6';
+        animate(outGhost, [
+          { transform: cardPose(0).transform, opacity: 1 },
+          { transform: `translate3d(12px,${previewY(-direction)}px,-90px) rotateX(${direction * 7}deg) scale(${scale})`, opacity: 0 },
+        ], { duration: 780 });
+      }
+      if (previewGhost) {
+        previewGhost.style.zIndex = '8';
+        animate(previewGhost, [{ opacity: .9 }, { opacity: 0 }], { duration: 210 });
+      }
+      cards.forEach((card, index) => {
+        if (index === target || Math.abs(slotFor(index, target)) > 1) return;
+        const pose = cardPose(slotFor(index, target));
+        animate(card, [
+          { transform: pose.transform + ` translateY(${direction * 12}px)`, opacity: 0 },
+          { transform: pose.transform, opacity: pose.opacity },
+        ], { duration: 440, delay: 380 });
       });
-      animate(card, frames, { duration: 1180 });
-      animate(portraits[index], [
-        { width: `${fromSlot === 0 ? geometry.width : geometry.thumb}px` },
-        { width: `${toSlot === 0 ? geometry.width : geometry.thumb}px` },
-      ], { duration: 1180 });
-      card.querySelectorAll('.preview-copy').forEach(el => {
-        const start = fromSlot === 0 || Math.abs(fromSlot) > 1 ? 0 : 1;
-        const end = toSlot === 0 || Math.abs(toSlot) > 1 ? 0 : 1;
-        animate(el, [{ opacity: start }, { opacity: end }], { duration: index === target ? 180 : 430, delay: index === target ? 0 : 660 });
+      inBio.style.visibility = 'visible';
+      inBio.inert = true;
+      readingPanes[target].scrollTop = 0;
+      stage.dataset.teacher = String(target);
+      document.querySelector('.campus-scene').dataset.scene = String(target % 2);
+      mottoHalves.forEach((half, i) => half.classList.toggle('is-emphasized', i === target % mottoHalves.length));
+      textParts(outBio).forEach(({ element, distance }) => animate(element, [
+        { opacity: 1, transform: 'translateY(0)' },
+        { opacity: 0, transform: `translateY(${direction > 0 ? '-' : ''}${distance})` },
+      ], { duration: 180 }));
+      enterText(inBio, direction, animate);
+      runCounters(inBio);
+      animate(document.querySelector('.connection-line'), [
+        { transform: 'scaleX(.2)', opacity: .2 }, { transform: 'scaleX(1)', opacity: 1 },
+      ], { duration: 720, delay: 80 });
+      document.querySelectorAll('.connection-dots i').forEach((dot, i) => animate(dot, [
+        { transform: 'translateY(0)' }, { transform: `translateY(${-direction * 8}px)`, offset: .4 }, { transform: 'translateY(0)' },
+      ], { duration: 480, delay: 160 + i * 35 }));
+      animate(document.querySelector('.seal-visual'), [
+        { transform: `translateY(${direction * 10}px)`, opacity: .4 }, { transform: 'translateY(0)', opacity: 1 },
+      ], { duration: 900 });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-current', i === target);
+        if (i === target) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
       });
-    });
-    animate(document.querySelector('.connection-line'), [{ transform: 'scaleX(1)', opacity: .9, offset: 0 }, { transform: 'scaleX(.25)', opacity: .25, offset: .3 }, { transform: 'scaleX(1)', opacity: 1, offset: 1 }], { duration: 1000 });
-    document.querySelectorAll('.connection-dots i').forEach((dot, i) => {
-      animate(dot, [{ transform: 'translateY(0)', opacity: 1 }, { transform: `translateY(${-direction * 9}px)`, opacity: .35, offset: .4 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 650, delay: 250 + i * 55 });
-    });
-    animate(document.querySelector('.glow-two'), [{ opacity: .65 }, { opacity: 1, offset: .4 }, { opacity: .65 }], { duration: 1100 });
-    animate(document.querySelector('.campus-glaze'), [{ opacity: 1 }, { opacity: .76, offset: .45 }, { opacity: 1 }], { duration: 1300 });
-    animate(document.querySelector('.seal-visual'), [{ opacity: 1, transform: 'translateY(0)' }, { opacity: .45, transform: `translateY(${-direction * 10}px)`, offset: .4 }, { opacity: 1, transform: 'translateY(0)' }], { duration: 1300 });
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('is-current', i === target);
-      if (i === target) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
-    });
-
-    await settleAnimations(animations);
-    finishCounters();
-    bios.forEach((bio, i) => {
-      bio.classList.toggle('is-current', i === target);
-      bio.style.visibility = '';
-      bio.setAttribute('aria-hidden', String(i !== target));
-      bio.inert = i !== target;
-    });
-    portraits.forEach((portrait, i) => portrait.classList.toggle('is-current', i === target));
-    animations.forEach(a => a.cancel());
-    liveAnimations = [];
-    state.index = target;
-    state.positions[state.award] = target;
-    updateNavigation();
-    announcement.textContent = `${teacherNames[target]}，${inBio.querySelector('.teacher-school').textContent}，${inBio.querySelector('.career-badge').getAttribute('aria-label')}。第 ${target + 1} 位，共 ${bios.length} 位。`;
-    state.busy = false;
-    stage.setAttribute('aria-busy', 'false');
-    layoutCards();
-    layoutReading();
-    decodeNeighbors();
-    if (!flushPendingAward()) startClock();
+      await settleAnimations(animations);
+    } finally {
+      finishCounters();
+      bios.forEach((bio, i) => {
+        bio.classList.toggle('is-current', i === target);
+        bio.style.visibility = '';
+        bio.setAttribute('aria-hidden', String(i !== target));
+        bio.inert = i !== target;
+      });
+      portraits.forEach((portrait, i) => portrait.classList.toggle('is-current', i === target));
+      // Commit the final geometry before removing animation effects: no one-frame snap.
+      state.index = target;
+      state.positions[state.award] = target;
+      cards[target].style.transformOrigin = '';
+      layoutCards();
+      animations.forEach(a => a.cancel());
+      ghosts.forEach(ghost => ghost.remove());
+      liveAnimations = [];
+      state.targetIndex = null;
+      state.busy = false;
+      stage.setAttribute('aria-busy', 'false');
+      document.body.classList.remove('is-transitioning');
+      updateNavigation();
+      layoutReading();
+      decodeNeighbors();
+      announcement.textContent = `${teacherNames[target]}，${inBio.querySelector('.teacher-school').textContent}，第 ${target + 1} 位，共 ${bios.length} 位。`;
+      if (!flushPendingAward()) startClock();
+    }
   }
 
   next.addEventListener('click', () => changeSlide(1));
@@ -532,7 +579,7 @@
     fullscreen.setAttribute('aria-label', full ? '退出全屏展示' : '进入全屏展示');
     document.querySelector('.fullscreen-label').textContent = full ? '退出全屏' : '全屏';
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopClock(); else startClock(); });
+  document.addEventListener('visibilitychange', () => { document.body.classList.toggle('motion-sleep', document.hidden); if (document.hidden) stopClock(); else startClock(); });
   reduceMotion.addEventListener('change', () => {
     if (reduceMotion.matches) {
       setPlaying(false);
@@ -542,12 +589,21 @@
   });
 
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let pointerFrame = null;
+    let point;
     window.addEventListener('pointermove', event => {
-      if (reduceMotion.matches || state.busy) return;
-      document.documentElement.style.setProperty('--pointer-x', `${((event.clientX / innerWidth) - .5) * 5}px`);
-      document.documentElement.style.setProperty('--pointer-y', `${((event.clientY / innerHeight) - .5) * 4}px`);
+      if (reduceMotion.matches || state.busy || directory.open) return;
+      point = { x: event.clientX, y: event.clientY };
+      if (pointerFrame !== null) return;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = null;
+        document.documentElement.style.setProperty('--pointer-x', `${((point.x / innerWidth) - .5) * 8}px`);
+        document.documentElement.style.setProperty('--pointer-y', `${((point.y / innerHeight) - .5) * 6}px`);
+      });
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = null;
       document.documentElement.style.setProperty('--pointer-x', '0px');
       document.documentElement.style.setProperty('--pointer-y', '0px');
     });
@@ -555,7 +611,8 @@
 
   async function reveal() {
     stage.setAttribute('aria-busy', 'true');
-    await decodeNeighbors();
+    await waitForPortrait(portraits[state.index]);
+    decodeNeighbors();
     if (!reduceMotion.matches) {
       const opening = [];
       const animate = (element, frames, options) => {
@@ -568,9 +625,9 @@
         if (Math.abs(slot) > 1) return;
         const pose = cardPose(slot);
         animate(card, [
-          { ...pose, opacity: 0, transform: `translate3d(0,${slot === 0 ? 46 : slot * 28}px,-90px) rotateX(9deg) rotateZ(-2deg) scale(.94)` },
-          pose,
-        ], { duration: slot === 0 ? 1200 : 950, delay: slot === 0 ? 0 : 260 });
+          { opacity: 0, transform: `translate3d(0,${slot === 0 ? 46 : slot * 28}px,-90px) rotateX(9deg) rotateZ(-2deg) scale(.94)` },
+          { transform: pose.transform, opacity: pose.opacity },
+        ], { duration: slot === 0 ? 900 : 720, delay: slot === 0 ? 0 : 160 });
       });
       enterText(bios[0], 1, animate, true);
       runCounters(bios[0]);
@@ -589,4 +646,7 @@
     else startClock();
   }
   reveal();
+  const warmOtherAward = () => { const first = allCards.find(card => card.dataset.award === 'excellent'); void preparePortrait(first?.querySelector('.portrait')); };
+  if ('requestIdleCallback' in window) requestIdleCallback(warmOtherAward, { timeout: 1800 });
+  else setTimeout(warmOtherAward, 1300);
 })();
