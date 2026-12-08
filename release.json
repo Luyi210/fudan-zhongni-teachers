@@ -1,6 +1,6 @@
 {
-  "release": "20261207-fit-stories-r11",
-  "date": "2026-12-07",
+  "release": "20261208-unified-ink-r13",
+  "date": "2026-12-08",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "8b607e7be59b8059c7418beb4f9138e63685b6bafe37a9da353be187afb718a8",
+  "index_sha256": "ba81c53307ce96dc2a250ca0ea7712526bc573caeb16e08ec7bf6df439790ce8",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -60,7 +60,7 @@
   },
   "typography": {
     "alignment": "start",
-    "red_highlights_preserved": true,
+    "red_highlights_preserved": false,
     "original_paragraphs_preserved": 132,
     "mode": "Fit each complete profile to its available width and height before entry",
     "maximum_body_px": {
@@ -75,7 +75,24 @@
       ],
       "390x844": [
         14,
-        16.9
+        16.8
+      ]
+    },
+    "profile_text_color": "#344b65",
+    "section_heading_weight": 700,
+    "section_heading_scale": {
+      "desktop": 1.1,
+      "mobile": 1.12
+    },
+    "single_ink_profile_text": true,
+    "observed_heading_range_px": {
+      "1280x720": [
+        18.92,
+        22
+      ],
+      "390x844": [
+        15.68,
+        18.816
       ]
     }
   },
@@ -102,5 +119,6 @@
   ],
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
-  "auto_reading_scroll": false
+  "auto_reading_scroll": false,
+  "layout_base": "20261207-fit-stories-r11"
 }
