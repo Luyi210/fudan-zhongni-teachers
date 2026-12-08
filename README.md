@@ -2,11 +2,11 @@
 
 https://luyi210.github.io/fudan-zhongni-teachers/
 
-Current release: 20261208-kinetic-relay-r14.
+Current release: 20261208-clearer-relay-r15.
 
-A coordinated entry sequence now links the connector light (portrait-edge light on compact screens), photo push and settle, landing sweep and four headings entering 80ms apart. The sequence lasts about 1.1 seconds and runs on opening, teacher navigation and award changes. One-shot effects are removed after entry; reduced-motion preference omits the lights.
+A coordinated entry sequence links connector light (portrait-edge light on compact screens), photo push and settle, landing sweep and four headings entering 120ms apart. The sequence now lasts about 2.23 seconds, with a 1.6-second eased photo entry and a smaller settling overshoot. The broader, brighter light trail lasts 1.3 seconds; the wider landing sweep lasts 1.25 seconds. It runs on opening, teacher navigation and award changes. One-shot effects are removed after entry; reduced-motion preference omits the lights.
 
-All 12 non-animation stylesheets are byte-identical to r13, and static HTML differs only in script/style cache keys. A real-browser, same-window before/after comparison at 1280x720, 390x844, 320x568, 844x390 and 837x955 confirmed identical photo, identity and story geometry, font sizes and colors. The complete copy remains visible without a body scrollbar. Regression covers all 33 teachers, rapid/cross-award queues, directory, keyboard, touch, autoplay, background resume, cold images, staggered headings and effect cleanup. JavaScript keyframes use transform and opacity only.
+All 12 non-animation stylesheets remain byte-identical to r14 (and r13), and static HTML differs only in script/style cache keys. A real-browser, same-window before/after comparison at 1280x720, 390x844, 320x568, 844x390 and 837x955 confirmed identical photo, identity and story geometry, font sizes and colors. The complete copy remains visible without a body scrollbar. Regression covers all 33 teachers, rapid/cross-award queues, directory, keyboard, touch, autoplay, background resume, cold images, staggered headings and effect cleanup. JavaScript keyframes use transform and opacity only.
 
 The r13 layout is preserved. Teacher information, body copy, course/numeric emphasis and all four section labels use one ink color (#344b65). Labels retain their inline placement and use 700 weight at 1.1 times body size (1.12 on mobile). Navigation behavior is preserved.
 

@@ -1,10 +1,10 @@
 {
-  "release": "20261208-kinetic-relay-r14",
+  "release": "20261208-clearer-relay-r15",
   "date": "2026-12-08",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
-  "card_transition_ms": 900,
+  "card_transition_ms": 1600,
   "animation_properties": [
     "transform",
     "opacity"
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "1411608aba0b49ee958b54228f1943e562960d3228489383c6865bed955462b2",
+  "index_sha256": "b1aa3ebdb273a2ad3798a8ba21859a91b69fb0a02b168178fa95b6845cd71d69",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -121,28 +121,33 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261208-unified-ink-r13",
+  "layout_base": "20261208-kinetic-relay-r14",
   "linked_entry_sequence": {
-    "duration_ms": 1105,
-    "opening_ms": 1155,
-    "flow_delay_ms": 180,
-    "flow_duration_ms": 520,
+    "duration_ms": 2230,
+    "opening_ms": 2230,
+    "flow_delay_ms": 240,
+    "flow_duration_ms": 1300,
     "desktop_flow": "existing connector",
     "compact_flow": "portrait top edge",
-    "portrait_push_scale": 1.026,
+    "portrait_push_scale": 1.014,
     "portrait_rotation_degrees": 0,
-    "landing_sweep_delay_ms": 580,
-    "landing_sweep_ms": 500,
-    "first_heading_delay_ms": 450,
-    "heading_stagger_ms": 80,
-    "heading_duration_ms": 300,
-    "first_body_delay_ms": 525,
-    "body_duration_ms": 340,
+    "landing_sweep_delay_ms": 980,
+    "landing_sweep_ms": 1250,
+    "first_heading_delay_ms": 720,
+    "heading_stagger_ms": 120,
+    "heading_duration_ms": 420,
+    "first_body_delay_ms": 850,
+    "body_duration_ms": 500,
     "animation_properties": [
       "transform",
       "opacity"
     ],
     "reduced_motion_omits_lights": true,
-    "effects_cleaned_after_entry": true
+    "effects_cleaned_after_entry": true,
+    "flow_peak_opacity": 1,
+    "desktop_flow_height_px": 6,
+    "compact_flow_height_px": 5,
+    "portrait_easing": "cubic-bezier(.4,0,.2,1)",
+    "landing_sweep_peak_opacity": 0.95
   }
 }
