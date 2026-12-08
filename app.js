@@ -49,6 +49,62 @@
   const filmstripViewport = document.querySelector('#filmstrip-viewport');
   const filmstripTrack = document.querySelector('#filmstrip-track');
   const filmstripCompact = window.matchMedia('(max-width: 1100px), (max-height: 490px)');
+  const filmstripMotion = document.querySelector('#filmstrip-motion');
+  let filmFlow = null;
+  let filmFlowTimer = null;
+  let filmFlowDirection = 1;
+  let filmFlowHovered = false;
+  let filmFlowFocused = false;
+  let filmFlowTouching = false;
+  let filmFlowPaused = false;
+  filmstrip.dataset.moving = 'false';
+  function freezeFilmFlow() {
+    clearTimeout(filmFlowTimer);
+    filmFlowTimer = null;
+    if (!filmFlow) return;
+    // Transfer the compositor position to native scrolling without moving any photo.
+    const matrix = getComputedStyle(filmstripTrack).transform.match(/matrix(3d)?\(([^)]+)\)/);
+    const x = matrix ? parseFloat(matrix[2].split(',')[matrix[1] ? 12 : 4]) : 0;
+    const left = filmstripViewport.scrollLeft - x;
+    const animation = filmFlow;
+    filmFlow = null;
+    animation.cancel();
+    filmstripViewport.scrollLeft = Math.max(0, Math.min(left, filmstripViewport.scrollWidth - filmstripViewport.clientWidth));
+    filmstrip.dataset.moving = 'false';
+    updateFilmstripArrows();
+  }
+  function scheduleFilmFlow(delay = 1600) {
+    clearTimeout(filmFlowTimer);
+    if (reduceMotion.matches || document.hidden || directory.open || filmFlowPaused || filmFlowHovered || filmFlowFocused || filmFlowTouching || (filmstripCompact.matches && filmstrip.dataset.expanded !== 'true')) return;
+    filmFlowTimer = setTimeout(startFilmFlow, delay);
+  }
+  function startFilmFlow() {
+    filmFlowTimer = null;
+    if (state.busy) { scheduleFilmFlow(650); return; }
+    if (reduceMotion.matches || document.hidden || directory.open || filmFlowPaused || filmFlowHovered || filmFlowFocused || filmFlowTouching || (filmstripCompact.matches && filmstrip.dataset.expanded !== 'true')) return;
+    const max = filmstripViewport.scrollWidth - filmstripViewport.clientWidth;
+    if (max < 2 || !filmstripViewport.clientWidth || filmFlow) return;
+    const from = filmstripViewport.scrollLeft;
+    if (from >= max - 2) filmFlowDirection = -1;
+    else if (from <= 2) filmFlowDirection = 1;
+    const target = filmFlowDirection > 0 ? max : 0;
+    const animation = filmstripTrack.animate([
+      { transform: 'translate3d(0,0,0)' },
+      { transform: `translate3d(${from - target}px,0,0)` },
+    ], { duration: Math.max(7000, Math.abs(target - from) / 9 * 1000), easing: 'cubic-bezier(.25,.1,.25,1)', fill: 'both' });
+    filmFlow = animation;
+    filmstrip.dataset.moving = 'true';
+    animation.finished.then(() => {
+      if (filmFlow !== animation) return;
+      filmFlow = null;
+      animation.cancel();
+      filmstripViewport.scrollLeft = target;
+      filmstrip.dataset.moving = 'false';
+      updateFilmstripArrows();
+      filmFlowDirection *= -1;
+      scheduleFilmFlow(1800);
+    }, () => {});
+  }
   const filmstripPeople = directoryPeople.map(person => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'filmstrip-person';
@@ -66,10 +122,12 @@
     return button;
   });
   function scrollFilmstrip(left, smooth = true) {
+    freezeFilmFlow();
     const target = Math.max(0, Math.min(left, filmstripViewport.scrollWidth - filmstripViewport.clientWidth));
     if (filmstripViewport.scrollTo) filmstripViewport.scrollTo({ left: target, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
     else filmstripViewport.scrollLeft = target;
     updateFilmstripArrows();
+    scheduleFilmFlow(5000);
   }
   function centerFilmstrip(button, smooth = true) {
     if (!button || !filmstripViewport.clientWidth) return;
@@ -81,17 +139,23 @@
     document.querySelector('#filmstrip-next').disabled = scrollLeft + clientWidth >= scrollWidth - 2;
   }
   function setFilmstripOpen(open, returnFocus = false) {
+    freezeFilmFlow();
     filmstrip.dataset.expanded = String(open);
     filmstripToggle.setAttribute('aria-expanded', String(open));
     filmstripToggle.setAttribute('aria-label', `${open ? '收起' : '展开'}老师照片胶卷`);
     filmstripPanel.inert = filmstripCompact.matches && !open;
     if (open) {
       state.interacted = true; setPlaying(false);
-      requestAnimationFrame(() => centerFilmstrip(filmstripTrack.querySelector('[aria-current="true"]'), false));
+      requestAnimationFrame(() => {
+        centerFilmstrip(filmstripTrack.querySelector('[aria-current="true"]'), false);
+        scheduleFilmFlow(1800);
+      });
     }
     if (returnFocus) filmstripToggle.focus({ preventScroll: true });
+    if (open) scheduleFilmFlow(1800);
   }
   function updateFilmstrip() {
+    freezeFilmFlow();
     const visible = filmstripPeople.filter(button => button.dataset.filmAward === state.award);
     filmstripPeople.forEach(button => {
       button.hidden = button.dataset.filmAward !== state.award;
@@ -105,7 +169,41 @@
       return visible[i].querySelector('img').cloneNode(true);
     }));
     centerFilmstrip(visible[state.index]);
+    filmstripMotion.disabled = reduceMotion.matches;
+    scheduleFilmFlow(1800);
   }
+  filmstripMotion.addEventListener('click', () => {
+    freezeFilmFlow();
+    filmFlowPaused = !filmFlowPaused;
+    filmstripMotion.setAttribute('aria-pressed', String(filmFlowPaused));
+    filmstripMotion.setAttribute('aria-label', filmFlowPaused ? '继续照片流动' : '暂停照片流动');
+    filmstripMotion.title = filmFlowPaused ? '继续照片流动' : '暂停照片流动';
+    filmstripMotion.classList.toggle('is-paused', filmFlowPaused);
+    if (!filmFlowPaused) scheduleFilmFlow(500);
+  });
+  filmstrip.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    filmFlowHovered = true; freezeFilmFlow();
+  });
+  filmstrip.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    filmFlowHovered = false; scheduleFilmFlow(1800);
+  });
+  filmstrip.addEventListener('focusin', event => {
+    filmFlowFocused = Boolean(event.target.closest('.filmstrip-person'));
+    if (filmFlowFocused) freezeFilmFlow();
+  });
+  filmstrip.addEventListener('focusout', event => {
+    if (event.relatedTarget?.closest('.filmstrip-person')) return;
+    filmFlowFocused = false; scheduleFilmFlow(3500);
+  });
+  filmstrip.addEventListener('pointerdown', () => { filmFlowTouching = true; freezeFilmFlow(); });
+  const endFilmstripTouch = () => {
+    if (!filmFlowTouching) return;
+    filmFlowTouching = false; scheduleFilmFlow(5000);
+  };
+  window.addEventListener('pointerup', endFilmstripTouch, { passive: true });
+  window.addEventListener('pointercancel', endFilmstripTouch, { passive: true });
   filmstripToggle.addEventListener('click', () => setFilmstripOpen(filmstrip.dataset.expanded !== 'true'));
   document.querySelector('#filmstrip-close').addEventListener('click', () => setFilmstripOpen(false, true));
   filmstripPeople.forEach(button => button.addEventListener('click', () => {
@@ -144,7 +242,9 @@
     if (filmstrip.dataset.expanded === 'true' && !filmstrip.contains(event.target)) setFilmstripOpen(false);
   });
   filmstripCompact.addEventListener('change', () => { setFilmstripOpen(false); updateFilmstrip(); });
-  window.addEventListener('resize', () => { updateFilmstripArrows(); }, { passive: true });
+  window.addEventListener('resize', () => { freezeFilmFlow(); updateFilmstripArrows(); scheduleFilmFlow(1800); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { freezeFilmFlow(); if (!document.hidden) scheduleFilmFlow(1800); });
+  reduceMotion.addEventListener('change', () => { freezeFilmFlow(); filmstripMotion.disabled = reduceMotion.matches; scheduleFilmFlow(1800); });
   let storyFitCache = new WeakMap();
   const visual = document.querySelector('.visual');
   let geometry;
@@ -283,6 +383,7 @@
     setPlaying(false);
     if (state.busy) { state.pendingAward = award; return; }
     if (award === state.award) return;
+    freezeFilmFlow();
     state.busy = true;
     stage.setAttribute('aria-busy', 'true');
     document.body.classList.add('is-transitioning');
@@ -532,6 +633,7 @@
     const target = requestedTarget === null ? wrap(previous + direction) : requestedTarget;
     if (!Number.isInteger(target) || target < 0 || target >= bios.length || target === previous) return;
     if (requestedTarget !== null) direction = wrap(target - previous) <= bios.length / 2 ? 1 : -1;
+    freezeFilmFlow();
     state.busy = true;
     state.targetIndex = target;
     stage.setAttribute('aria-busy', 'true');
@@ -656,6 +758,7 @@
     document.querySelector('#directory-empty').hidden = matches > 0;
   }
   directoryToggle.addEventListener('click', () => {
+    freezeFilmFlow();
     state.interacted = true;
     setPlaying(false);
     directorySearch.value = '';
@@ -683,6 +786,7 @@
   directory.addEventListener('close', () => {
     directoryToggle.setAttribute('aria-expanded', 'false');
     directoryToggle.focus({ preventScroll: true });
+    scheduleFilmFlow(1800);
   });
   directory.addEventListener('click', event => {
     if (event.target !== directory) return;

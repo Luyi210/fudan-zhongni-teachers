@@ -1,5 +1,5 @@
 {
-  "release": "20261208-photo-filmstrip-r16",
+  "release": "20261208-flowing-filmstrip-r17",
   "date": "2026-12-08",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "6cf067efb423b6f22e2c0799a78ca31d7d1e22987d8a1ebbd316909e90ea61db",
+  "index_sha256": "495853e10017eaa7a5b237124d2dbc64a58b24f21fdb1c721c3aab0bae640c90",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -121,7 +121,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261208-clearer-relay-r15",
+  "layout_base": "20261208-photo-filmstrip-r16",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -162,6 +162,17 @@
     "click_to_teacher": true,
     "keyboard": true,
     "active_photo_follows_teacher": true,
-    "existing_profile_geometry_unchanged": true
+    "existing_profile_geometry_unchanged": true,
+    "automatic_drift": true,
+    "average_drift_px_per_second": 9,
+    "edge_fade": true,
+    "soft_selected_glow": true,
+    "pause_control": true,
+    "pause_on_hover_focus_touch": true,
+    "pause_when_hidden": true,
+    "reduced_motion_disables_drift": true,
+    "motion_properties": [
+      "transform"
+    ]
   }
 }
