@@ -49,6 +49,21 @@
   let counterFrame = null;
   let counterTimer = null;
   let directoryCloseAnimation = null;
+  function motionLayer(parent, className) {
+    const element = document.createElement('span');
+    element.className = className;
+    element.setAttribute('aria-hidden', 'true');
+    parent.append(element);
+    return element;
+  }
+  const connectionFlow = motionLayer(document.querySelector('.connection'), 'connection-flow');
+  const flowBeam = document.createElement('i');
+  connectionFlow.append(flowBeam);
+  allCards.forEach(card => {
+    motionLayer(card, 'portrait-flow');
+    motionLayer(card, 'arrival-glow');
+    motionLayer(card, 'arrival-sweep');
+  });
   async function settleAnimations(animations) {
     let timer;
     try {
@@ -223,9 +238,15 @@
       const slot = slotFor(i, state.index);
       if (Math.abs(slot) > 1) return;
       const pose = cardPose(slot);
-      animate(card, [{ transform: 'translate3d(0,36px,-75px) scale(.94)', opacity: 0 }, { transform: pose.transform, opacity: pose.opacity }], { duration: 760, delay: slot === 0 ? 0 : 90 });
+      const frames = slot === 0 ? [
+        { transform: 'translate3d(0,36px,-75px) scale(.94)', opacity: 0 },
+        { transform: 'translate3d(0,-4px,24px) scale(1.025)', opacity: 1, offset: .78 },
+        { transform: pose.transform, opacity: pose.opacity },
+      ] : [{ transform: 'translate3d(0,36px,-75px) scale(.94)', opacity: 0 }, { transform: pose.transform, opacity: pose.opacity }];
+      animate(card, frames, { duration: slot === 0 ? 900 : 760, delay: slot === 0 ? 0 : 90 });
     });
     enterText(bios[state.index], 1, animate);
+    animateArrival(cards[state.index], 1, animate);
     runCounters(bios[state.index]);
     await settleAnimations(entering);
     finishCounters();
@@ -271,11 +292,22 @@
       }, 190);
   }
   function enterText(bio, direction, animate, opening = false) {
-    textParts(bio).forEach(({ element, delay, duration, distance }) => {
-      animate(element, [
-        { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}${distance})` },
+    const offset = opening ? 50 : 0;
+    animate(bio.querySelector('.identity-block'), [
+      { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}17px)` },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 480, delay: 90 + offset });
+    bio.querySelectorAll('.full-story-paragraph').forEach((paragraph, index) => {
+      const beat = Math.min(index, 4) * 80 + offset;
+      animate(paragraph, [
+        { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}18px)` },
         { opacity: 1, transform: 'translateY(0)' },
-      ], { duration, delay: delay + (opening ? 80 : 0) });
+      ], { duration: 420, delay: 270 + beat });
+      // Inline labels retain their existing line boxes; only their opacity changes.
+      const label = paragraph.querySelector('.story-section-label');
+      const text = paragraph.querySelector('.story-section-text');
+      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 450 + beat });
+      if (text) animate(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 340, delay: 525 + beat });
     });
     animate(bio.querySelector('.career-badge'), [
       { opacity: 0, transform: 'translateY(16px) scale(.86)' },
@@ -286,6 +318,28 @@
       { opacity: 0, transform: 'translateX(18px)' },
       { opacity: 1, transform: 'translateX(0)' },
     ], { duration: 580, delay: 100 });
+  }
+  function animateArrival(card, direction, animate) {
+    if (reduceMotion.matches) return;
+    const compact = innerWidth <= 760 || innerHeight <= 490;
+    const beam = compact ? card.querySelector('.portrait-flow') : flowBeam;
+    const start = compact ? '-110%' : '-120%';
+    const end = compact ? '110%' : '430%';
+    animate(beam, [
+      { transform: `translate3d(${direction > 0 ? start : end},0,0)`, opacity: 0 },
+      { opacity: .95, offset: .24 },
+      { opacity: .8, offset: .75 },
+      { transform: `translate3d(${direction > 0 ? end : start},0,0)`, opacity: 0 },
+    ], { duration: 520, delay: 180, easing: 'cubic-bezier(.25,.65,.25,1)' });
+    animate(card.querySelector('.arrival-glow'), [
+      { opacity: 0 }, { opacity: .85, offset: .38 }, { opacity: 0 },
+    ], { duration: 440, delay: 570 });
+    animate(card.querySelector('.arrival-sweep'), [
+      { transform: 'translate3d(-58%,0,0)', opacity: 0 },
+      { opacity: .8, offset: .23 },
+      { opacity: .6, offset: .72 },
+      { transform: 'translate3d(58%,0,0)', opacity: 0 },
+    ], { duration: 500, delay: 580, easing: 'cubic-bezier(.2,.65,.3,1)' });
   }
   layoutCards();
   new ResizeObserver(() => { if (!state.busy) layoutCards(); }).observe(document.querySelector('.visual'));
@@ -404,7 +458,7 @@
       cards[target].style.zIndex = '7';
       animate(cards[target], [
         { transform: `translate3d(12px,${previewY(direction)}px,-65px) scale(${scale})`, opacity: .35 },
-        { transform: 'translate3d(-3px,-3px,18px) scale(1.008)', opacity: 1, offset: .84 },
+        { transform: 'translate3d(-4px,-5px,30px) scale(1.026)', opacity: 1, offset: .78 },
         { transform: cardPose(0).transform, opacity: 1 },
       ], { duration: 900 });
       if (outGhost) {
@@ -438,6 +492,7 @@
         { opacity: 0, transform: `translateY(${direction > 0 ? '-' : ''}${distance})` },
       ], { duration: 180 }));
       enterText(inBio, direction, animate);
+      animateArrival(cards[target], direction, animate);
       runCounters(inBio);
       animate(document.querySelector('.connection-line'), [
         { transform: 'scaleX(.2)', opacity: .2 }, { transform: 'scaleX(1)', opacity: 1 },
@@ -654,12 +709,15 @@
         const slot = slotFor(index, 0);
         if (Math.abs(slot) > 1) return;
         const pose = cardPose(slot);
-        animate(card, [
+        const frames = [
           { opacity: 0, transform: `translate3d(0,${slot === 0 ? 46 : slot * 28}px,-90px) scale(.94)` },
+          ...(slot === 0 ? [{ opacity: 1, transform: 'translate3d(0,-4px,24px) scale(1.025)', offset: .78 }] : []),
           { transform: pose.transform, opacity: pose.opacity },
-        ], { duration: slot === 0 ? 900 : 720, delay: slot === 0 ? 0 : 160 });
+        ];
+        animate(card, frames, { duration: slot === 0 ? 900 : 720, delay: slot === 0 ? 0 : 160 });
       });
       enterText(bios[0], 1, animate, true);
+      animateArrival(cards[0], 1, animate);
       runCounters(bios[0]);
       await settleAnimations(opening);
       finishCounters();

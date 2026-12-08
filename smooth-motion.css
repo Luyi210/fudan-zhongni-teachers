@@ -26,6 +26,15 @@
 .career-badge b { display: inline-block; min-width: 1.25em; }
 .directory-avatar { transition: transform .35s cubic-bezier(.2,.75,.2,1); }
 .directory-person:hover .directory-avatar { transform: scale(1.07); }
+/* One-shot transition light stays outside document flow and leaves no resting effect. */
+.connection-flow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+.connection-flow i { position: absolute; left: 0; top: calc(50% - 2px); width: 28%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, #76a9ec, #f8fcff, #8bbcf7, transparent); box-shadow: 0 0 10px #669be8a6; opacity: 0; }
+.portrait-flow, .arrival-glow, .arrival-sweep { position: absolute; pointer-events: none; opacity: 0; z-index: 5; }
+.portrait-flow { top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, transparent, #b8d5ff, #fff, #82aff3, transparent); }
+.arrival-glow { inset: 2px; border: 2px solid #d7eaffaa; border-radius: inherit; box-shadow: inset 0 0 28px #b6d7ff44; }
+.arrival-sweep { inset: -18% -85%; background: linear-gradient(112deg, transparent 42%, #ffffff0a 45%, #ffffff88 49.5%, #d5e7ff66 51.5%, transparent 60%); transform: translate3d(-58%,0,0); }
+.portrait-card[data-slot="0"] .card-sheen::after { animation-delay: 2.6s; }
+.transition-ghost .portrait-flow, .transition-ghost .arrival-glow, .transition-ghost .arrival-sweep { display: none; }
 @keyframes deck-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
 @keyframes portrait-depth { from { transform: scale(1); } to { transform: scale(1.018); } }
 @keyframes portrait-halo { from { opacity: .45; transform: scale(.98); } to { opacity: .85; transform: scale(1.045); } }
@@ -39,6 +48,7 @@
 @keyframes campus-light { from { transform: translate3d(-8%, 0, 0); opacity: .2; } to { transform: translate3d(8%, -3%, 0); opacity: .6; } }
 @media (max-width: 760px) { .ambient::after { display: none; } .cards { animation-duration: 9s; } .visual::before { opacity: .65; } }
 @media (prefers-reduced-motion: reduce) {
+  .connection-flow, .portrait-flow, .arrival-glow, .arrival-sweep { display: none; }
   .cards, .portrait-card[data-slot="0"] .portrait, .portrait-card[data-slot="0"] .card-sheen::after, .visual::before, .ambient::after { animation: none; }
   .directory-avatar { transition: none; }
 }
