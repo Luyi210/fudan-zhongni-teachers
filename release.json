@@ -1,5 +1,5 @@
 {
-  "release": "20261208-clearer-relay-r15",
+  "release": "20261208-photo-filmstrip-r16",
   "date": "2026-12-08",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "b1aa3ebdb273a2ad3798a8ba21859a91b69fb0a02b168178fa95b6845cd71d69",
+  "index_sha256": "6cf067efb423b6f22e2c0799a78ca31d7d1e22987d8a1ebbd316909e90ea61db",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -121,7 +121,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261208-kinetic-relay-r14",
+  "layout_base": "20261208-clearer-relay-r15",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -149,5 +149,19 @@
     "compact_flow_height_px": 5,
     "portrait_easing": "cubic-bezier(.4,0,.2,1)",
     "landing_sweep_peak_opacity": 0.95
+  },
+  "photo_filmstrip": {
+    "teachers": 33,
+    "groups": {
+      "distinguished": 8,
+      "excellent": 25
+    },
+    "desktop": "inline footer contact sheet",
+    "compact": "expandable photo tray",
+    "native_horizontal_touch": true,
+    "click_to_teacher": true,
+    "keyboard": true,
+    "active_photo_follows_teacher": true,
+    "existing_profile_geometry_unchanged": true
   }
 }

@@ -21,9 +21,10 @@
   <link rel="stylesheet" href="./editorial.css?v=19c33f6e863c">
   <link rel="stylesheet" href="./candidate.css?v=c9dd2783cfa2">
   <link rel="stylesheet" href="./fitted-story.css?v=c52e5fcbe4ed">
+  <link rel="stylesheet" href="./filmstrip.css?v=29457d7223b6">
   <link rel="preload" href="./assets/teachers/display/5ec60733f7b5.webp?v=3a3fafaa1e5e" as="image">
   <link rel="preload" href="./assets/teachers/display/4132f257bb28.webp?v=30824ea0520a" as="image">
-  <script src="./app.js?v=15e514c56af7" defer></script>
+  <script src="./app.js?v=a558b4316b99" defer></script>
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
 </head>
 <body data-award="distinguished">
@@ -557,6 +558,17 @@
       </label>
       <span id="music-status" class="sr-only" role="status" aria-live="polite"></span>
     </div>
+    <nav class="teacher-filmstrip" aria-label="老师照片胶卷" data-expanded="false">
+      <button id="filmstrip-toggle" class="filmstrip-toggle" type="button" aria-label="展开老师照片胶卷" aria-expanded="false" aria-controls="filmstrip-panel"><span class="filmstrip-peek" aria-hidden="true"></span><span class="filmstrip-toggle-label">照片胶卷</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></button>
+      <div id="filmstrip-panel" class="filmstrip-panel">
+        <div class="filmstrip-heading"><p><strong>照片胶卷</strong><span id="filmstrip-award">杰出教育奖 · 8位</span></p><button id="filmstrip-close" type="button" aria-label="收起老师照片胶卷"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+        <div class="filmstrip-frame">
+          <button class="filmstrip-arrow" id="filmstrip-prev" type="button" aria-label="向前浏览老师照片"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <div class="filmstrip-viewport" id="filmstrip-viewport"><div class="filmstrip-track" id="filmstrip-track"></div></div>
+          <button class="filmstrip-arrow" id="filmstrip-next" type="button" aria-label="向后浏览老师照片"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+        </div>
+      </div>
+    </nav>
     <button class="next-control" id="next" type="button"><span class="next-label">下一位老师</span><span class="next-symbol" aria-hidden="true"><i></i><i></i></span><span class="auto-progress" aria-hidden="true"></span></button>
   </footer>
   <dialog id="teacher-directory" class="teacher-directory" aria-labelledby="directory-title">

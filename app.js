@@ -43,6 +43,108 @@
   const ease = 'cubic-bezier(.2,.75,.2,1)';
   const entryEase = 'cubic-bezier(.4,0,.2,1)';
   const state = { award: 'distinguished', positions: { distinguished: 0, excellent: 0 }, pendingAward: null, pendingTeacher: null, index: 0, busy: true, playing: false, interacted: false, timer: null, progress: null };
+  const filmstrip = document.querySelector('.teacher-filmstrip');
+  const filmstripPanel = document.querySelector('#filmstrip-panel');
+  const filmstripToggle = document.querySelector('#filmstrip-toggle');
+  const filmstripViewport = document.querySelector('#filmstrip-viewport');
+  const filmstripTrack = document.querySelector('#filmstrip-track');
+  const filmstripCompact = window.matchMedia('(max-width: 1100px), (max-height: 490px)');
+  const filmstripPeople = directoryPeople.map(person => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'filmstrip-person';
+    button.dataset.filmAward = person.dataset.directoryAward;
+    button.dataset.filmIndex = person.dataset.directoryIndex;
+    const name = person.querySelector('strong').textContent;
+    button.setAttribute('aria-label', `查看${name}的教学名片`);
+    button.title = person.dataset.search;
+    const photo = document.createElement('span'); photo.className = 'filmstrip-photo';
+    const avatar = person.querySelector('img').cloneNode(true);
+    avatar.className = '';
+    photo.append(avatar);
+    const label = document.createElement('span'); label.textContent = name;
+    button.append(photo, label); filmstripTrack.append(button);
+    return button;
+  });
+  function scrollFilmstrip(left, smooth = true) {
+    const target = Math.max(0, Math.min(left, filmstripViewport.scrollWidth - filmstripViewport.clientWidth));
+    if (filmstripViewport.scrollTo) filmstripViewport.scrollTo({ left: target, behavior: smooth && !reduceMotion.matches ? 'smooth' : 'instant' });
+    else filmstripViewport.scrollLeft = target;
+    updateFilmstripArrows();
+  }
+  function centerFilmstrip(button, smooth = true) {
+    if (!button || !filmstripViewport.clientWidth) return;
+    scrollFilmstrip(button.offsetLeft + button.offsetWidth / 2 - filmstripViewport.clientWidth / 2, smooth);
+  }
+  function updateFilmstripArrows() {
+    const { scrollLeft, scrollWidth, clientWidth } = filmstripViewport;
+    document.querySelector('#filmstrip-prev').disabled = scrollLeft <= 2;
+    document.querySelector('#filmstrip-next').disabled = scrollLeft + clientWidth >= scrollWidth - 2;
+  }
+  function setFilmstripOpen(open, returnFocus = false) {
+    filmstrip.dataset.expanded = String(open);
+    filmstripToggle.setAttribute('aria-expanded', String(open));
+    filmstripToggle.setAttribute('aria-label', `${open ? '收起' : '展开'}老师照片胶卷`);
+    filmstripPanel.inert = filmstripCompact.matches && !open;
+    if (open) {
+      state.interacted = true; setPlaying(false);
+      requestAnimationFrame(() => centerFilmstrip(filmstripTrack.querySelector('[aria-current="true"]'), false));
+    }
+    if (returnFocus) filmstripToggle.focus({ preventScroll: true });
+  }
+  function updateFilmstrip() {
+    const visible = filmstripPeople.filter(button => button.dataset.filmAward === state.award);
+    filmstripPeople.forEach(button => {
+      button.hidden = button.dataset.filmAward !== state.award;
+      const active = !button.hidden && Number(button.dataset.filmIndex) === state.index;
+      if (active) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
+    });
+    document.querySelector('#filmstrip-award').textContent = `${state.award === 'distinguished' ? '杰出' : '优秀'}教育奖 · ${visible.length}位`;
+    const peek = document.querySelector('.filmstrip-peek');
+    peek.replaceChildren(...[-1, 0, 1].map(delta => {
+      const i = (state.index + delta + visible.length) % visible.length;
+      return visible[i].querySelector('img').cloneNode(true);
+    }));
+    centerFilmstrip(visible[state.index]);
+  }
+  filmstripToggle.addEventListener('click', () => setFilmstripOpen(filmstrip.dataset.expanded !== 'true'));
+  document.querySelector('#filmstrip-close').addEventListener('click', () => setFilmstripOpen(false, true));
+  filmstripPeople.forEach(button => button.addEventListener('click', () => {
+    const award = button.dataset.filmAward, index = Number(button.dataset.filmIndex);
+    setFilmstripOpen(false, filmstripCompact.matches);
+    state.interacted = true; setPlaying(false);
+    state.pendingTeacher = { award, index }; state.pendingAward = null;
+    if (!state.busy) flushPendingAward();
+  }));
+  for (const [id, direction] of [['filmstrip-prev', -1], ['filmstrip-next', 1]]) {
+    document.querySelector('#' + id).addEventListener('click', () => {
+      state.interacted = true; setPlaying(false);
+      scrollFilmstrip(filmstripViewport.scrollLeft + direction * filmstripViewport.clientWidth * .75);
+    });
+  }
+  filmstripViewport.addEventListener('scroll', updateFilmstripArrows, { passive: true });
+  filmstripViewport.addEventListener('wheel', event => {
+    if (event.ctrlKey) return;
+    event.preventDefault();
+    state.interacted = true; setPlaying(false);
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? filmstripViewport.clientWidth : 1;
+    scrollFilmstrip(filmstripViewport.scrollLeft + (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit, false);
+  }, { passive: false });
+  filmstrip.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && filmstrip.dataset.expanded === 'true') { event.preventDefault(); setFilmstripOpen(false, true); return; }
+    if (!event.target.matches('.filmstrip-person') || event.ctrlKey || event.metaKey || event.altKey) return;
+    const visible = filmstripPeople.filter(button => !button.hidden);
+    const current = visible.indexOf(event.target);
+    const targets = { ArrowLeft: Math.max(0, current - 1), ArrowRight: Math.min(visible.length - 1, current + 1), Home: 0, End: visible.length - 1 };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    const target = visible[targets[event.key]];
+    target.focus({ preventScroll: true }); centerFilmstrip(target);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (filmstrip.dataset.expanded === 'true' && !filmstrip.contains(event.target)) setFilmstripOpen(false);
+  });
+  filmstripCompact.addEventListener('change', () => { setFilmstripOpen(false); updateFilmstrip(); });
+  window.addEventListener('resize', () => { updateFilmstripArrows(); }, { passive: true });
   let storyFitCache = new WeakMap();
   const visual = document.querySelector('.visual');
   let geometry;
@@ -125,6 +227,7 @@
       const active = button.dataset.directoryAward === state.award && Number(button.dataset.directoryIndex) === state.index;
       if (active) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
     });
+    updateFilmstrip();
   }
   function flushPendingAward() {
     if (state.pendingTeacher) {
@@ -608,7 +711,7 @@
   let wheelSum = 0;
   let consumed = false;
   window.addEventListener('wheel', event => {
-    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
     const now = performance.now();
@@ -625,7 +728,7 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
-    if (directory.open || event.target.closest('.music-player, .award-switcher')) return;
+    if (directory.open || event.target.closest('.music-player, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
     if (event.key === ' ' && event.target.closest('button')) return;
     if (['ArrowDown', 'PageDown', ' ', 'ArrowRight'].includes(event.key)) { event.preventDefault(); changeSlide(1); }
@@ -636,7 +739,7 @@
 
   let pointerStart = null;
   window.addEventListener('pointerdown', event => {
-    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
     if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('button')) pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   });
   window.addEventListener('pointerup', event => {
@@ -735,6 +838,8 @@
     if (!state.interacted) setPlaying(!reduceMotion.matches);
     else startClock();
   }
+  setFilmstripOpen(false);
+  updateFilmstrip();
   layoutReading();
   reveal();
   const warmOtherAward = () => { const first = allCards.find(card => card.dataset.award === 'excellent'); void preparePortrait(first?.querySelector('.portrait')); };
