@@ -129,6 +129,11 @@
     updateFilmstripArrows();
     scheduleFilmFlow(5000);
   }
+  function scrollFilmstripBy(distance, smooth = true) {
+    // Resolve the visible animation offset before measuring a relative step.
+    freezeFilmFlow();
+    scrollFilmstrip(filmstripViewport.scrollLeft + distance, smooth);
+  }
   function centerFilmstrip(button, smooth = true) {
     if (!button || !filmstripViewport.clientWidth) return;
     scrollFilmstrip(button.offsetLeft + button.offsetWidth / 2 - filmstripViewport.clientWidth / 2, smooth);
@@ -216,7 +221,7 @@
   for (const [id, direction] of [['filmstrip-prev', -1], ['filmstrip-next', 1]]) {
     document.querySelector('#' + id).addEventListener('click', () => {
       state.interacted = true; setPlaying(false);
-      scrollFilmstrip(filmstripViewport.scrollLeft + direction * filmstripViewport.clientWidth * .75);
+      scrollFilmstripBy(direction * filmstripViewport.clientWidth * .75);
     });
   }
   filmstripViewport.addEventListener('scroll', updateFilmstripArrows, { passive: true });
@@ -225,7 +230,7 @@
     event.preventDefault();
     state.interacted = true; setPlaying(false);
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? filmstripViewport.clientWidth : 1;
-    scrollFilmstrip(filmstripViewport.scrollLeft + (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit, false);
+    scrollFilmstripBy((Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit, false);
   }, { passive: false });
   filmstrip.addEventListener('keydown', event => {
     if (event.key === 'Escape' && filmstrip.dataset.expanded === 'true') { event.preventDefault(); setFilmstripOpen(false, true); return; }
@@ -244,6 +249,15 @@
   filmstripCompact.addEventListener('change', () => { setFilmstripOpen(false); updateFilmstrip(); });
   window.addEventListener('resize', () => { freezeFilmFlow(); updateFilmstripArrows(); scheduleFilmFlow(1800); }, { passive: true });
   document.addEventListener('visibilitychange', () => { freezeFilmFlow(); if (!document.hidden) scheduleFilmFlow(1800); });
+  window.addEventListener('blur', () => {
+    filmFlowTouching = false;
+    filmFlowHovered = false;
+    freezeFilmFlow();
+  });
+  window.addEventListener('focus', () => {
+    filmFlowHovered = matchMedia('(hover: hover)').matches && filmstrip.matches(':hover');
+    scheduleFilmFlow(1800);
+  });
   reduceMotion.addEventListener('change', () => { freezeFilmFlow(); filmstripMotion.disabled = reduceMotion.matches; scheduleFilmFlow(1800); });
   let storyFitCache = new WeakMap();
   const visual = document.querySelector('.visual');
@@ -832,6 +846,9 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !directory.open && filmstrip.dataset.expanded === 'true') {
+      event.preventDefault(); setFilmstripOpen(false, true); return;
+    }
     if (directory.open || event.target.closest('.music-player, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
     if (event.key === ' ' && event.target.closest('button')) return;
@@ -855,6 +872,7 @@
     if (Math.abs(dy) > 42 && Math.abs(dy) > Math.abs(dx) * 1.25) changeSlide(dy < 0 ? 1 : -1);
   });
   window.addEventListener('pointercancel', () => { pointerStart = null; });
+  window.addEventListener('blur', () => { pointerStart = null; });
 
   const fullscreen = document.querySelector('#fullscreen');
   if (!document.fullscreenEnabled) fullscreen.hidden = true;
@@ -883,22 +901,36 @@
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     let pointerFrame = null;
     let point;
+    const pointerLayers = [visual, document.querySelector('.campus-scene'), document.querySelector('.university-watermark')];
+    let pointerX = '0.00px', pointerY = '0.00px';
+    const applyPointer = (x, y) => {
+      if (x === pointerX && y === pointerY) return;
+      pointerX = x; pointerY = y;
+      // Keep inherited custom-property changes away from all 132 text paragraphs.
+      pointerLayers.forEach(layer => {
+        layer.style.setProperty('--pointer-x', x);
+        layer.style.setProperty('--pointer-y', y);
+      });
+    };
+    const resetPointer = () => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = null; point = null;
+      applyPointer('0.00px', '0.00px');
+    };
     window.addEventListener('pointermove', event => {
-      if (reduceMotion.matches || state.busy || directory.open) return;
+      if (reduceMotion.matches || state.busy || directory.open || document.hidden) return;
       point = { x: event.clientX, y: event.clientY };
       if (pointerFrame !== null) return;
       pointerFrame = requestAnimationFrame(() => {
         pointerFrame = null;
-        document.documentElement.style.setProperty('--pointer-x', `${((point.x / innerWidth) - .5) * 8}px`);
-        document.documentElement.style.setProperty('--pointer-y', `${((point.y / innerHeight) - .5) * 6}px`);
+        if (!point || reduceMotion.matches || state.busy || directory.open || document.hidden) return;
+        applyPointer(`${((point.x / innerWidth - .5) * 8).toFixed(2)}px`, `${((point.y / innerHeight - .5) * 6).toFixed(2)}px`);
       });
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => {
-      cancelAnimationFrame(pointerFrame);
-      pointerFrame = null;
-      document.documentElement.style.setProperty('--pointer-x', '0px');
-      document.documentElement.style.setProperty('--pointer-y', '0px');
-    });
+    document.documentElement.addEventListener('pointerleave', resetPointer);
+    window.addEventListener('blur', resetPointer);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) resetPointer(); });
+    reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) resetPointer(); });
   }
 
   async function reveal() {
