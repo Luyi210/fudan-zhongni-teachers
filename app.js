@@ -12,16 +12,16 @@
   const directoryPeople = [...document.querySelectorAll('.directory-person')];
   const awards = { distinguished: '仲尼杰出教育奖', excellent: '仲尼优秀教育奖' };
   const displayTitles = {
-    distinguished: '仲尼杰出教育奖候选人展示（共8位）·教学名片',
-    excellent: '仲尼优秀教育奖候选人展示（共25位）·教学名片',
+    distinguished: '仲尼杰出教育奖院系提名候选人展示·教学名片',
+    excellent: '仲尼优秀教育奖院系提名候选人展示·教学名片',
   };
   function updateDisplayTitle(award) {
-    const [main, detail] = displayTitles[award].split('（');
+    const [main, detail] = displayTitles[award].split('·');
     const title = document.querySelector('#award-title');
     const mainSpan = document.createElement('span');
     mainSpan.className = 'candidate-title-main'; mainSpan.textContent = main;
     const detailSpan = document.createElement('span');
-    detailSpan.className = 'candidate-title-detail'; detailSpan.textContent = '（' + detail;
+    detailSpan.className = 'candidate-title-detail'; detailSpan.textContent = '·' + detail;
     title.replaceChildren(mainSpan, detailSpan);
     document.title = displayTitles[award];
   }

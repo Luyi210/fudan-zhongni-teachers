@@ -1,5 +1,5 @@
 {
-  "release": "20261209-stability-r18",
+  "release": "20261209-nomination-titles-r19",
   "date": "2026-12-09",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "d54bd47ccf8294a0973e8909b892fd4130628911206beebed7b326fcd08628b3",
+  "index_sha256": "59c3b9213a1d40ca1bc3a0fcf7a6df0ac8952701b15a0b3043342322d6e01a0f",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -121,7 +121,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261208-flowing-filmstrip-r17",
+  "layout_base": "20261209-stability-r18",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -180,5 +180,9 @@
     "Reset lost pointer state after leaving the browser",
     "Escape closes compact tray after focus leaves it",
     "Scope and deduplicate parallax updates to three visual layers"
-  ]
+  ],
+  "candidate_headings": {
+    "distinguished": "仲尼杰出教育奖院系提名候选人展示·教学名片",
+    "excellent": "仲尼优秀教育奖院系提名候选人展示·教学名片"
+  }
 }
