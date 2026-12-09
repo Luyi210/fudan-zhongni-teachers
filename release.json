@@ -1,5 +1,5 @@
 {
-  "release": "20261209-nomination-titles-r19",
+  "release": "20261209-progressive-photos-r20",
   "date": "2026-12-09",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "59c3b9213a1d40ca1bc3a0fcf7a6df0ac8952701b15a0b3043342322d6e01a0f",
+  "index_sha256": "cd3f31b96eb5c01058a10bd32cb7098008994c9bf78ef92b36b514db55faa09d",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -121,7 +121,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261209-stability-r18",
+  "layout_base": "20261209-nomination-titles-r19",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -184,5 +184,17 @@
   "candidate_headings": {
     "distinguished": "仲尼杰出教育奖院系提名候选人展示·教学名片",
     "excellent": "仲尼优秀教育奖院系提名候选人展示·教学名片"
+  },
+  "photo_delivery": {
+    "original_display_bytes": 6469032,
+    "fast_display_bytes": 2223984,
+    "preserved_approved_display_assets": 33,
+    "embedded_portrait_previews": 33,
+    "embedded_directory_avatars": 33,
+    "retry_failed_visible_photos_once": true,
+    "online_retries_current_photo": true,
+    "sequential_neighbors_after_current_ready": true,
+    "save_data_skips_prefetch": true,
+    "music_preload": "none"
   }
 }

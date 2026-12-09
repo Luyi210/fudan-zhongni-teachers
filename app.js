@@ -367,21 +367,89 @@
     return false;
   }
   const decoded = new WeakMap();
-  function preparePortrait(img) {
+  const portraitRequests = new WeakMap();
+  let neighborWarmTimer = null;
+  function preparePortrait(img, urgent = false) {
     if (!img) return Promise.resolve();
     img.loading = 'eager';
-    if (!decoded.has(img)) decoded.set(img, img.decode().catch(() => {}));
-    return decoded.get(img);
+    const full = img.dataset.fullSrc;
+    if (!full) {
+      if (!decoded.has(img)) decoded.set(img, img.decode().catch(() => {}));
+      return decoded.get(img);
+    }
+    if (img.dataset.photoReady === 'true') return Promise.resolve();
+    let request = portraitRequests.get(img);
+    if (request?.promise) {
+      if (urgent && request.loader) request.loader.fetchPriority = 'high';
+      return request.promise;
+    }
+    if (document.hidden || navigator.onLine === false) return Promise.resolve();
+    if (request?.failures >= 2 && Date.now() - request.lastFailure < 30000) return Promise.resolve();
+    request ??= { failures: 0, promise: null, timer: null, loader: null, lastFailure: 0 };
+    clearTimeout(request.timer);
+    const loader = new Image();
+    loader.decoding = 'async'; loader.fetchPriority = urgent ? 'high' : 'low';
+    request.loader = loader;
+    portraitRequests.set(img, request);
+    const retryUrl = request.failures ? full + (full.includes('?') ? '&' : '?') + 'retry=' + request.failures : full;
+    loader.src = retryUrl;
+    // Keep the embedded preview visible until a complete image is decoded.
+    const ready = typeof loader.decode === 'function' ? loader.decode() : new Promise((resolve, reject) => {
+      loader.onload = resolve; loader.onerror = reject;
+      if (loader.complete && loader.naturalWidth) resolve();
+    });
+    request.promise = ready.then(() => {
+      img.src = retryUrl;
+      img.dataset.photoReady = 'true';
+      request.failures = 0;
+      if (img === portraits[state.index]) queueNeighborWarm();
+    }).catch(() => {
+      request.failures++;
+      request.lastFailure = Date.now();
+      // Retry only visible cards, once; never spin through all 33 on a bad link.
+      const card = img.closest('.portrait-card');
+      if (request.failures < 2 && !card.hidden && card.dataset.slot !== '2' && !document.hidden) {
+        request.timer = setTimeout(() => { void preparePortrait(img, card.dataset.slot === '0'); }, 1600);
+      }
+    }).finally(() => { request.promise = null; request.loader = null; });
+    return request.promise;
   }
   async function waitForPortrait(img) {
     let timer;
-    try { await Promise.race([preparePortrait(img), new Promise(resolve => { timer = setTimeout(resolve, 320); })]); }
+    try { await Promise.race([preparePortrait(img, true), new Promise(resolve => { timer = setTimeout(resolve, 320); })]); }
     finally { clearTimeout(timer); }
   }
   function decodeNeighbors() {
-    const neighbors = [0, 1, -1, 2].map(delta => portraits[wrap(state.index + delta)]);
-    neighbors.forEach(img => { void preparePortrait(img); });
+    queueNeighborWarm();
   }
+  function queueNeighborWarm() {
+    clearTimeout(neighborWarmTimer);
+    const connection = navigator.connection;
+    if (document.hidden || navigator.onLine === false || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '')) return;
+    const current = portraits[state.index];
+    if (current.dataset.fullSrc && current.dataset.photoReady !== 'true') {
+      void preparePortrait(current, true);
+      return;
+    }
+    const award = state.award, index = state.index;
+    neighborWarmTimer = setTimeout(async () => {
+      // Sequential neighbors cannot compete with the first teacher for bandwidth.
+      for (const delta of [1, -1]) {
+        if (document.hidden || state.award !== award || state.index !== index) break;
+        await preparePortrait(portraits[wrap(index + delta)]);
+      }
+    }, 900);
+  }
+  window.addEventListener('online', () => {
+    const current = portraits[state.index];
+    const request = portraitRequests.get(current);
+    if (request) request.failures = 0;
+    void preparePortrait(current, true);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(neighborWarmTimer);
+    else { void preparePortrait(portraits[state.index], true); queueNeighborWarm(); }
+  });
   function snapshotCard(card) {
     const ghost = card.cloneNode(true);
     ghost.classList.add('transition-ghost');
@@ -978,7 +1046,4 @@
   updateFilmstrip();
   layoutReading();
   reveal();
-  const warmOtherAward = () => { const first = allCards.find(card => card.dataset.award === 'excellent'); void preparePortrait(first?.querySelector('.portrait')); };
-  if ('requestIdleCallback' in window) requestIdleCallback(warmOtherAward, { timeout: 1800 });
-  else setTimeout(warmOtherAward, 1300);
 })();
