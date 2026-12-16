@@ -1,0 +1,176 @@
+/* Keep sound and playback together, with the award switch directly below. */
+.header .header-actions {
+  gap: clamp(14px, 1.4vw, 24px);
+  white-space: nowrap;
+}
+.header-actions button { justify-content: center; gap: 7px; padding: 0; font-size: 14px; }
+.header-actions button[hidden] { display: none; }
+.header-actions .music-player { gap: 9px; }
+.header-actions .music-toggle {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 6px;
+}
+.header-actions .music-label { font-size: inherit; }
+.header-actions .music-bars { display: none; }
+.header-actions .music-volume { gap: 6px; }
+.header-actions .music-volume > svg { width: 15px; height: 15px; }
+.header-actions .music-volume input { width: clamp(60px, 5.5vw, 90px); height: 36px; }
+.header-actions .music-volume input:focus-visible { outline-offset: 1px; }
+.header-actions .action-divider { background: #89a5c966; }
+.header-actions .action-divider:has(+ [hidden]) { display: none; }
+.header .header-actions button:focus-visible,
+.teacher-pager button:focus-visible { outline: 2px solid #235690; outline-offset: 0; }
+
+/* The center column stays on the viewport axis as the number of portraits changes. */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr min(940px, calc(100% - 540px)) 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.footer .university-motto { position: static; justify-self: start; }
+.footer .university-motto p { font-size: clamp(14px, 1.14vw, 18px); }
+.footer .teacher-filmstrip { align-self: center; margin: 0; }
+.teacher-pager {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 4px;
+  color: #204e8b;
+  white-space: nowrap;
+}
+.teacher-pager .slide-status {
+  position: static;
+  justify-content: center;
+  gap: 5px;
+  color: #234a75;
+  font-size: 20px;
+}
+.teacher-pager .teacher-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .025em;
+  color: inherit;
+  transition: background-color .22s;
+}
+.teacher-step svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .25s var(--ease);
+}
+.teacher-step .auto-progress { left: 9px; right: 9px; width: auto; height: 2px; }
+@media (hover: hover) {
+  .teacher-step:hover { background-color: #fff9; }
+  #prev:hover svg { transform: translateX(-3px); }
+  #next:hover svg { transform: translateX(3px); }
+}
+.teacher-pager .teacher-step:active { background-color: #d4e3f7; }
+
+@media (max-width: 1200px) {
+  .header { column-gap: 12px; }
+  .header .header-actions { gap: 14px; }
+  .header-actions button { font-size: 13px; }
+  .header-actions .action-divider, .header .fullscreen-label { display: none; }
+  .header-actions .music-volume > svg { display: none; }
+}
+@media (max-width: 1100px), (max-height: 490px) {
+  .footer { grid-template-columns: 1fr auto 1fr; }
+}
+@media (max-width: 1020px), (max-height: 490px) {
+  .header .header-actions { gap: 0; }
+  .header .header-actions button { min-width: 44px; min-height: 44px; }
+  .header .music-volume input { width: 56px; height: 44px; margin-right: 7px; }
+  .header .music-player { gap: 0; margin: 0; }
+  .header .music-volume { margin: 0; }
+  .header .directory-label, .header .directory-label-short, .header .autoplay-control > span:last-child,
+  .header .music-label, .header .music-label-short { display: none; }
+  .header .music-icon { width: 18px; height: 18px; }
+  .header .music-toggle.is-playing::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: 11px;
+    width: 3px;
+    height: 7px;
+    border-inline: 2px solid currentColor;
+  }
+}
+@media (min-width: 761px) and (max-width: 850px) {
+  .header .brand { gap: 10px; }
+  .header .project-title { font-size: 16px; }
+  .header .award-switcher button { padding-inline: 10px; }
+  .footer .teacher-pager { gap: 0; }
+}
+@media (max-width: 760px), (max-height: 490px) and (orientation: landscape) {
+  .header {
+    grid-template-areas: "logo title title" "awards awards actions";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) 44px;
+    gap: 2px 7px;
+    padding-inline: clamp(8px, 3vw, 24px);
+    padding-block: 5px;
+  }
+  .header .project-title { font-size: clamp(12px, 3.75vw, 16px); }
+  .header .fudan-emblem { width: clamp(25px, 8vw, 35px); height: auto; }
+  .header .award-switcher { justify-self: start; width: min(100%, 275px); padding: 3px; }
+  .header .award-switch-indicator { inset: 3px auto 3px 3px; width: calc(50% - 3px); }
+  .header .award-switcher button { min-height: 34px; padding: 0 3px; font-size: clamp(10.5px, 2.8vw, 13px); }
+  .header .header-actions button { min-width: clamp(34px, 11vw, 44px); }
+  .header .music-volume { display: flex; }
+  .header .music-volume input { width: clamp(42px, 13vw, 82px); margin-right: 2px; }
+  .footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 0 clamp(8px, 3vw, 24px);
+    height: min(62px, max(48px, 8dvh));
+    padding-bottom: min(env(safe-area-inset-bottom), 10px);
+  }
+  .footer .teacher-filmstrip { justify-self: start; }
+  .footer .filmstrip-toggle { min-height: 44px; }
+  .teacher-pager .teacher-step { font-size: 14px; padding: 0 6px; gap: 4px; }
+  .teacher-pager .slide-status { min-width: 48px; font-size: 17px; gap: 4px; }
+  .teacher-pager .teacher-step svg { width: 17px; height: 17px; }
+}
+@media (max-width: 490px) {
+  .header .award-switcher small { display: none; }
+}
+@media (max-width: 350px) {
+  .header { padding-inline: 6px; gap: 2px; }
+  .header .award-switcher button { font-size: 10px; padding-inline: 0; }
+  .header .header-actions button { min-width: 34px; }
+  .teacher-pager { gap: 0; }
+  .teacher-pager .teacher-step { font-size: 13px; padding: 0 4px; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .header { padding-block: 0; }
+  .header .fudan-emblem { width: 26px; }
+  .header .award-switcher button { min-height: 32px; }
+  .footer { height: 48px; padding-bottom: 0; }
+}
+/* Leave space for both neighboring portraits between the header and photo ribbon. */
+@media (min-width: 761px) and (min-height: 491px) and (max-height: 650px) {
+  .visual { --preview-height: 42px; --preview-gap: 8px; --thumb-width: 46px; }
+  .preview-copy strong { font-size: 16px; }
+}
+@media (min-width: 761px) and (min-height: 491px) and (max-height: 565px) {
+  .visual { --preview-height: 30px; --preview-gap: 6px; --thumb-width: 34px; }
+  .preview-copy strong { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teacher-pager .teacher-step, .teacher-pager svg { transition: none; }
+  .teacher-pager .teacher-step:hover svg { transform: none; }
+}

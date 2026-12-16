@@ -547,13 +547,6 @@
     announcement.textContent = `已切换到${awards[award]}，共${bios.length}位，当前${teacherNames[state.index]}。`;
     if (!flushPendingAward()) startClock();
   }
-  function textParts(bio) {
-    return [
-      { element: bio.querySelector('.identity-block'), delay: 90, duration: 480, distance: '17px' },
-      ...[...bio.querySelectorAll('.full-story-paragraph')].map((element, i) => ({ element, delay: 190 + Math.min(i, 4) * 85, duration: 480, distance: '22px' })),
-      { element: bio.querySelector('.reading-status'), delay: 530, duration: 300, distance: '8px' },
-    ];
-  }
   function finishCounters() {
     clearTimeout(counterTimer);
     cancelAnimationFrame(counterFrame);
@@ -584,17 +577,24 @@
       { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}17px)` },
       { opacity: 1, transform: 'translateY(0)' },
     ], { duration: 650, delay: 120 + offset, easing: entryEase });
-    bio.querySelectorAll('.full-story-paragraph').forEach((paragraph, index) => {
-      const beat = Math.min(index, 4) * 120 + offset;
+    // Let the incoming sheet follow the portrait, then reveal one reading line at a time.
+    const sheet = bio.querySelector('.full-story');
+    const travel = innerWidth <= 760 ? 20 : 36;
+    animate(sheet, [
+      { opacity: 0, transform: `translate3d(0,${direction * travel}px,0) scale(.968)` },
+      { opacity: 1, transform: `translate3d(0,${-direction * 2}px,0) scale(1.003)`, offset: .82 },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 1080, delay: 250 + offset, easing: entryEase });
+    sheet.querySelectorAll('.full-story-paragraph').forEach((paragraph, index) => {
+      const beat = index * 120 + offset;
       animate(paragraph, [
-        { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}18px)` },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 580, delay: 360 + beat, easing: entryEase });
-      // Inline labels retain their existing line boxes; only their opacity changes.
+        { opacity: 0, transform: `translate3d(${direction * 22}px,0,0)` },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 760, delay: 410 + beat, easing: ease });
       const label = paragraph.querySelector('.story-section-label');
       const text = paragraph.querySelector('.story-section-text');
-      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 720 + beat, easing: 'ease-in-out' });
-      if (text) animate(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 850 + beat, easing: 'ease-in-out' });
+      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 440, delay: 480 + beat, easing: ease });
+      if (text) animate(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 620, delay: 640 + beat, easing: 'ease-in-out' });
     });
     animate(bio.querySelector('.career-badge'), [
       { opacity: 0, transform: 'translateY(16px) scale(.86)' },
@@ -642,21 +642,24 @@
   function fitStory(pane) {
     if (!pane || !pane.clientWidth || !pane.clientHeight) return;
     const maximum = innerWidth <= 760 ? 18 : innerWidth >= 1800 ? 22 : 20;
-    const key = `${pane.clientWidth}:${pane.clientHeight}:${maximum}`;
+    const key = `${innerWidth}:${innerHeight}:${pane.clientWidth}:${pane.clientHeight}:${maximum}`;
     if (storyFitCache.get(pane) === key) return;
     // Measure at the final layout size before text entry animations begin.
     // Cache each slide so animation frames never run the sizing search.
-    const apply = size => pane.style.setProperty('--story-font', `${size}px`);
-    const fits = () => pane.scrollHeight <= pane.clientHeight && pane.scrollWidth <= pane.clientWidth;
-    let low = 9, high = maximum;
+    // Search the actual tenths of a pixel we display. A fractional rounding step
+    // after the search can change CJK line breaks and clip the last line.
+    const apply = tenths => pane.style.setProperty('--story-font', `${tenths / 10}px`);
+    // Entry slides the rows horizontally, so only measure the wrapping height here.
+    const fits = () => pane.scrollHeight <= pane.clientHeight;
+    let low = 80, high = maximum * 10;
     apply(high);
     if (!fits()) {
-      for (let i = 0; i < 9; i++) {
-        const middle = (low + high) / 2;
+      while (low + 1 < high) {
+        const middle = Math.floor((low + high) / 2);
         apply(middle);
         if (fits()) low = middle; else high = middle;
       }
-      apply(Math.floor(low * 10) / 10);
+      apply(low);
     }
     pane.scrollTop = 0;
     storyFitCache.set(pane, key);
@@ -775,10 +778,10 @@
       stage.dataset.teacher = String(target);
       document.querySelector('.campus-scene').dataset.scene = String(target % 2);
       mottoHalves.forEach((half, i) => half.classList.toggle('is-emphasized', i === target % mottoHalves.length));
-      textParts(outBio).forEach(({ element, distance }) => animate(element, [
-        { opacity: 1, transform: 'translateY(0)' },
-        { opacity: 0, transform: `translateY(${direction > 0 ? '-' : ''}${distance})` },
-      ], { duration: 320 }));
+      animate(outBio, [
+        { opacity: 1, transform: 'none' },
+        { opacity: 0, transform: `translate3d(0,${-direction * 19}px,0) scale(.986)` },
+      ], { duration: 320 });
       enterText(inBio, direction, animate);
       animateArrival(cards[target], direction, animate);
       runCounters(inBio);
@@ -825,6 +828,7 @@
     }
   }
 
+  document.querySelector('#prev').addEventListener('click', () => changeSlide(-1));
   next.addEventListener('click', () => changeSlide(1));
   function filterDirectory() {
     const query = directorySearch.value.trim().toLocaleLowerCase();
@@ -1004,7 +1008,8 @@
   async function reveal() {
     stage.setAttribute('aria-busy', 'true');
     document.body.classList.add('is-transitioning');
-    await waitForPortrait(portraits[state.index]);
+    // Begin with the embedded preview while the sharp portrait decodes. This
+    // avoids showing the finished text briefly before its entrance starts.
     decodeNeighbors();
     if (!reduceMotion.matches) {
       const opening = [];

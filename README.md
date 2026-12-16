@@ -1,11 +1,9 @@
 # 复旦大学仲尼教育奖候选人展示
 
-公开访问：https://luyi210.github.io/fudan-zhongni-teachers/?v=progressive-photos-r20
+[浏览教学名片](https://luyi210.github.io/fudan-zhongni-teachers/?v=teaching-card-r21)
 
-当前版本：20261209-progressive-photos-r20。33位教师，杰出教育奖8位、优秀教育奖25位。
+20261216-teaching-card-r21 收录 33 位院系提名候选人，杰出教育奖 8 位、优秀教育奖 25 位。
 
-照片渐进加载：先显示内置预览，再换为清晰图片；展示图片总传输量由6.47MB降至2.22MB。失败保留预览并有限重试，网络恢复后重试当前照片；目录与照片带头像内置，邻居图片顺序预取。原始肖像文件保留。
+可用底部双向翻页按钮、方向键、鼠标滚轮或滑动切换老师，也可以从教师目录和底部胶卷点选。背景音乐、音量及自动播放位于右上方。照片渐进加载，事迹按四段依次展示。
 
-原有院系提名候选人标题、布局、配色、全文、音乐和动画保留。
-
-静态网页由GitHub Pages从main分支根目录发布。
+校标图形来自[复旦大学官方标识](https://www.fudan.edu.cn/fdbsxz/list.htm)。网页由 GitHub Pages 从 main 分支根目录发布。

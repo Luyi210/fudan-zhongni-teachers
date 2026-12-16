@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8">
   <link rel="preload" href="./assets/teachers/fast/5ec60733f7b5.webp?v=18cfebd1f470" as="image" fetchpriority="high">
-  <link rel="preload" href="./assets/teachers/fast/5ec60733f7b5.webp?v=18cfebd1f470" as="image" fetchpriority="high">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f7fc">
   <meta name="description" content="复旦大学仲尼教育奖教师风采，杰出教育奖8位、优秀教育奖25位。动态卡片呈现课堂与育人事迹。">
   <title>仲尼杰出教育奖院系提名候选人展示·教学名片</title>
-  <link rel="icon" href="./assets/fudan-seal.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/fudan-seal.svg?v=342bcdb0c3f2" type="image/svg+xml">
   <link rel="preload" href="./assets/fudan-guanghua.png" as="image">
   <link rel="stylesheet" href="./styles.css?v=3ed5a572224a">
   <link rel="stylesheet" href="./campus.css?v=e03bf3d76b70">
@@ -24,7 +23,9 @@
   <link rel="stylesheet" href="./candidate.css?v=c9dd2783cfa2">
   <link rel="stylesheet" href="./fitted-story.css?v=c52e5fcbe4ed">
   <link rel="stylesheet" href="./filmstrip.css?v=2ef82ed064ac">
-  <script src="./app.js?v=f7092299f39e" defer></script>
+  <link rel="stylesheet" href="./teaching-card.css?v=996ea2a2c75d">
+  <link rel="stylesheet" href="./controls.css?v=63295ca7a469">
+  <script src="./app.js?v=90745b452b96" defer></script>
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
 </head>
 <body data-award="distinguished">
@@ -36,7 +37,7 @@
     </div>
     <div class="university-watermark">
       <div class="seal-halo"></div>
-      <div class="seal-visual"><img src="./assets/fudan-seal.svg" width="180" height="180" alt="" draggable="false"></div>
+      <div class="seal-visual"><img src="./assets/fudan-seal.svg?v=342bcdb0c3f2" width="180" height="180" alt="" draggable="false"></div>
     </div>
     <div class="light-ribbon"></div>
     <div class="glow glow-one"></div><div class="glow glow-two"></div><div class="grain"></div>
@@ -44,8 +45,8 @@
   <header class="header">
     <div class="brand" aria-label="复旦大学仲尼教育奖候选人展示">
       <span class="fudan-logo" role="img" aria-label="复旦大学校徽与校名">
-        <img class="fudan-emblem" src="./assets/fudan-seal.svg" width="180" height="180" alt="">
-        <img class="fudan-wordmark" src="./assets/fudan-wordmark.svg" width="160" height="80" alt="">
+        <img class="fudan-emblem" src="./assets/fudan-seal.svg?v=342bcdb0c3f2" width="180" height="180" alt="">
+        <img class="fudan-wordmark" src="./assets/fudan-wordmark.svg?v=5aecc9e2727a" width="160" height="80" alt="">
       </span>
       <span class="brand-divider" aria-hidden="true"></span>
       <h1 class="project-title" id="award-title"><span class="candidate-title-main">仲尼杰出教育奖院系提名候选人展示</span><span class="candidate-title-detail">·教学名片</span></h1>
@@ -57,6 +58,18 @@
     </div>
     <div class="header-actions">
       <button id="directory-toggle" class="directory-toggle" type="button" aria-label="展开教师目录" aria-expanded="false" aria-controls="teacher-directory"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 5h3v3H4zM11 6.5h9M4 11h3v3H4zM11 12.5h9M4 17h3v3H4zM11 18.5h9"/></svg><span class="directory-label">教师目录</span><span class="directory-label-short" aria-hidden="true">目录</span></button>
+      <div class="music-player" role="group" aria-label="背景音乐控制">
+        <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">
+          <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
+          <span class="music-label">开启音乐</span><span class="music-label-short" aria-hidden="true">音乐</span>
+          <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <label class="music-volume" for="music-volume">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg>
+          <input id="music-volume" type="range" min="0" max="100" step="1" value="28" aria-label="背景音乐音量" aria-valuetext="28%" title="背景音乐音量">
+        </label>
+        <span id="music-status" class="sr-only" role="status" aria-live="polite"></span>
+      </div>
       <button class="autoplay-control" id="autoplay" type="button" aria-pressed="false" aria-label="开启自动播放">
         <span class="play-icon" aria-hidden="true"></span><span>自动播放</span>
       </button>
@@ -538,25 +551,12 @@
 <button type="button" class="slide-dot" data-go="23" data-award="excellent" data-name="郑耿锋" aria-label="切换到郑耿锋" title="郑耿锋" hidden><span></span></button>
 <button type="button" class="slide-dot" data-go="24" data-award="excellent" data-name="庄吓海" aria-label="切换到庄吓海" title="庄吓海" hidden><span></span></button>
     </nav>
-    <div class="slide-status"><span class="sr-only">当前序号</span><span id="slide-count">01</span><span class="count-separator">/</span><span class="total-count">08</span></div>
-    <div class="university-motto" aria-label="复旦大学校训：博学而笃志，切问而近思">
-      <div class="motto-label"><span aria-hidden="true"></span>复旦校训</div>
-      <p><span class="motto-half is-emphasized">博学而笃志</span><span class="motto-punctuation">，</span><span class="motto-half">切问而近思</span></p>
-    </div>
   </main>
 
   <footer class="footer">
-    <div class="music-player" role="group" aria-label="背景音乐控制">
-      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">
-        <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>
-        <span class="music-label">开启音乐</span><span class="music-label-short" aria-hidden="true">音乐</span>
-        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
-      <label class="music-volume" for="music-volume">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></svg>
-        <input id="music-volume" type="range" min="0" max="100" step="1" value="28" aria-label="背景音乐音量" aria-valuetext="28%" title="背景音乐音量">
-      </label>
-      <span id="music-status" class="sr-only" role="status" aria-live="polite"></span>
+    <div class="university-motto" aria-label="复旦大学校训：博学而笃志，切问而近思">
+      <div class="motto-label"><span aria-hidden="true"></span>复旦校训</div>
+      <p><span class="motto-half is-emphasized">博学而笃志</span><span class="motto-punctuation">，</span><span class="motto-half">切问而近思</span></p>
     </div>
     <nav class="teacher-filmstrip" aria-label="老师照片胶卷" data-expanded="false">
       <button id="filmstrip-toggle" class="filmstrip-toggle" type="button" aria-label="展开老师照片胶卷" aria-expanded="false" aria-controls="filmstrip-panel"><span class="filmstrip-peek" aria-hidden="true"></span><span class="filmstrip-toggle-label">照片胶卷</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg></button>
@@ -570,7 +570,16 @@
         </div>
       </div>
     </nav>
-    <button class="next-control" id="next" type="button"><span class="next-label">下一位老师</span><span class="next-symbol" aria-hidden="true"><i></i><i></i></span><span class="auto-progress" aria-hidden="true"></span></button>
+    <nav class="teacher-pager" aria-label="切换老师">
+      <button class="teacher-step" id="prev" type="button" aria-label="上一位老师" aria-controls="stage">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>上一位</span>
+      </button>
+      <div class="slide-status"><span class="sr-only">当前序号</span><span id="slide-count">01</span><span class="count-separator">/</span><span class="total-count">08</span></div>
+      <button class="teacher-step next-control" id="next" type="button" aria-label="下一位老师" aria-controls="stage">
+        <span>下一位</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        <span class="auto-progress" aria-hidden="true"></span>
+      </button>
+    </nav>
   </footer>
   <dialog id="teacher-directory" class="teacher-directory" aria-labelledby="directory-title">
     <div class="directory-heading"><div><p>复旦大学仲尼教育奖</p><h2 id="directory-title">教师目录</h2></div><button type="button" id="directory-close" aria-label="收起教师目录"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>

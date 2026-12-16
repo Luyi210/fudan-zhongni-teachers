@@ -1,6 +1,6 @@
 {
-  "release": "20261209-progressive-photos-r20",
-  "date": "2026-12-09",
+  "release": "20261216-teaching-card-r21",
+  "date": "2026-12-16",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "cd3f31b96eb5c01058a10bd32cb7098008994c9bf78ef92b36b514db55faa09d",
+  "index_sha256": "7ba3fd2de0cccfad410066ce14d725b8c3e9abc65338f069b7ed91c5e727d56a",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -72,11 +72,19 @@
     "observed_33_profile_range_px": {
       "1280x720": [
         17.2,
+        19.7
+      ],
+      "1435x722": [
+        17.7,
+        20
+      ],
+      "1440x900": [
+        19.4,
         20
       ],
       "390x844": [
-        14,
-        16.8
+        14.3,
+        16.7
       ]
     },
     "profile_text_color": "#344b65",
@@ -89,11 +97,19 @@
     "observed_heading_range_px": {
       "1280x720": [
         18.92,
+        21.67
+      ],
+      "1435x722": [
+        19.47,
+        22
+      ],
+      "1440x900": [
+        21.34,
         22
       ],
       "390x844": [
-        15.68,
-        18.816
+        16.016,
+        18.704
       ]
     }
   },
@@ -121,7 +137,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261209-nomination-titles-r19",
+  "layout_base": "20261209-progressive-photos-r20",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -133,11 +149,11 @@
     "portrait_rotation_degrees": 0,
     "landing_sweep_delay_ms": 980,
     "landing_sweep_ms": 1250,
-    "first_heading_delay_ms": 720,
+    "first_heading_delay_ms": 480,
     "heading_stagger_ms": 120,
-    "heading_duration_ms": 420,
-    "first_body_delay_ms": 850,
-    "body_duration_ms": 500,
+    "heading_duration_ms": 440,
+    "first_body_delay_ms": 640,
+    "body_duration_ms": 620,
     "animation_properties": [
       "transform",
       "opacity"
@@ -148,7 +164,9 @@
     "desktop_flow_height_px": 6,
     "compact_flow_height_px": 5,
     "portrait_easing": "cubic-bezier(.4,0,.2,1)",
-    "landing_sweep_peak_opacity": 0.95
+    "landing_sweep_peak_opacity": 0.95,
+    "sheet_duration_ms": 1080,
+    "sheet_delay_ms": 250
   },
   "photo_filmstrip": {
     "teachers": 33,
@@ -162,7 +180,6 @@
     "click_to_teacher": true,
     "keyboard": true,
     "active_photo_follows_teacher": true,
-    "existing_profile_geometry_unchanged": true,
     "automatic_drift": true,
     "average_drift_px_per_second": 9,
     "edge_fade": true,
@@ -196,5 +213,12 @@
     "sequential_neighbors_after_current_ready": true,
     "save_data_skips_prefetch": true,
     "music_preload": "none"
+  },
+  "controls": {
+    "brand": "Fudan University vector seal and bilingual wordmark",
+    "audio": "header next to autoplay",
+    "navigation": "previous and next with current and total",
+    "motto": "left footer",
+    "card": "four illustrated rows, adaptive inline headings on narrow displays"
   }
 }
