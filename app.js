@@ -571,34 +571,68 @@
       counterFrame = requestAnimationFrame(tick);
       }, 240);
   }
+  // Wrap only text nodes, preserving the source's inline marks and line breaks.
+  // Prepare each story once, before fitting it to its available space.
+  function preparePhrases(pane) {
+    if (pane.querySelector('.story-phrase')) return;
+    pane.querySelectorAll('.story-section-text').forEach(text => {
+      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const node of nodes) {
+        const parts = document.createDocumentFragment();
+        let phrase = '';
+        const append = () => {
+          const span = document.createElement('span');
+          span.className = 'story-phrase';
+          span.textContent = phrase;
+          parts.append(span);
+          phrase = '';
+        };
+        for (const token of node.data.match(/[A-Za-z0-9]+|./gsu) || []) {
+          if (phrase.length >= 10 && !/[，。；：！？、”’）》]/u.test(token)) append();
+          phrase += token;
+          if (phrase.length >= 5 && /[，。；：！？]/u.test(token)) append();
+        }
+        if (phrase) append();
+        node.replaceWith(parts);
+      }
+    });
+  }
+  const inkFades = new Set();
+  function revealPhrases(text, delay) {
+    if (reduceMotion.matches) return;
+    const phrases = text.querySelectorAll('.story-phrase');
+    const reach = Math.min(540, text.textContent.length * 7);
+    // The ink can finish after the portrait lands without locking the controls.
+    // Backwards fill releases each span to its normal appearance automatically.
+    phrases.forEach((phrase, i) => {
+      const fade = phrase.animate([{ opacity: 0 }, { opacity: 1 }], {
+        delay: delay + Math.round(reach * i / Math.max(1, phrases.length - 1)),
+        duration: 1160, easing: 'cubic-bezier(.32,.05,.55,1)', fill: 'backwards',
+      });
+      inkFades.add(fade);
+      const release = () => inkFades.delete(fade);
+      fade.finished.then(release, release);
+    });
+  }
   function enterText(bio, direction, animate, opening = false) {
     const offset = opening ? 50 : 0;
     animate(bio.querySelector('.identity-block'), [
       { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}17px)` },
       { opacity: 1, transform: 'translateY(0)' },
     ], { duration: 650, delay: 120 + offset, easing: entryEase });
-    // Match the portrait's landing. Keep the sheet faint while the old bio exits.
+    // The text stays in its final position throughout the reveal.
     const sheet = bio.querySelector('.full-story');
-    const travel = innerWidth <= 760 ? 26 : 48;
-    animate(sheet, [
-      { opacity: 0, transform: `translate3d(0,${direction * travel}px,0) scale(.968)` },
-      { opacity: .04, offset: .12 },
-      { opacity: 1, transform: `translate3d(0,${-direction * 2}px,0) scale(1.003)`, offset: .86 },
-      { opacity: 1, transform: 'none' },
-    ], { duration: 1600, easing: entryEase });
-    // Each row flows from the portrait side. The last body finishes just
-    // before the 2230 ms photo sweep, even with the opening's extra 50 ms.
+    animate(sheet, [{ opacity: 0 }, { opacity: 1 }], {
+      duration: 640, delay: 210, easing: 'ease-in-out',
+    });
     sheet.querySelectorAll('.full-story-paragraph').forEach((paragraph, index) => {
-      const start = 410 + index * 250 + offset;
-      animate(paragraph, [
-        { opacity: 0, transform: 'translate3d(-1.65em,0,0)' },
-        { opacity: 1, offset: .72 },
-        { opacity: 1, transform: 'none' },
-      ], { duration: 960, delay: start, easing: 'cubic-bezier(.32,.02,.22,1)' });
+      const start = 300 + index * 370;
       const label = paragraph.querySelector('.story-section-label');
       const text = paragraph.querySelector('.story-section-text');
-      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 620, delay: start, easing: entryEase });
-      if (text) animate(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 840, delay: start + 160, easing: 'cubic-bezier(.35,.04,.3,1)' });
+      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: start, easing: 'ease-in-out' });
+      if (text) revealPhrases(text, start + 150);
     });
     animate(bio.querySelector('.career-badge'), [
       { opacity: 0, transform: 'translateY(16px) scale(.86)' },
@@ -645,6 +679,7 @@
   }
   function fitStory(pane) {
     if (!pane || !pane.clientWidth || !pane.clientHeight) return;
+    preparePhrases(pane);
     const maximum = innerWidth <= 760 ? 18 : innerWidth >= 1800 ? 22 : 20;
     const key = `${innerWidth}:${innerHeight}:${pane.clientWidth}:${pane.clientHeight}:${maximum}`;
     if (storyFitCache.get(pane) === key) return;
@@ -653,7 +688,7 @@
     // Search the actual tenths of a pixel we display. A fractional rounding step
     // after the search can change CJK line breaks and clip the last line.
     const apply = tenths => pane.style.setProperty('--story-font', `${tenths / 10}px`);
-    // Entry slides the rows horizontally, so only measure the wrapping height here.
+    // Opacity never affects the measured line breaks.
     const fits = () => pane.scrollHeight <= pane.clientHeight;
     let low = 80, high = maximum * 10;
     apply(high);
@@ -970,6 +1005,7 @@
     if (reduceMotion.matches) {
       setPlaying(false);
       finishCounters();
+      inkFades.forEach(animation => animation.finish());
       liveAnimations.forEach(animation => { if (animation.playState !== 'finished') animation.finish(); });
     }
   });

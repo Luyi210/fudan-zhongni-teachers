@@ -1,4 +1,4 @@
-/* Four sections of one teaching card, on a single sheet of translucent paper. */
+/* Keep the four sections aligned on a soft wash of the campus background. */
 .fudan-logo { mix-blend-mode: normal; }
 .fudan-wordmark { object-fit: contain; }
 .visual::before { mask-image: radial-gradient(ellipse, #000 52%, transparent 73%); }
@@ -20,16 +20,17 @@
 .slide-nav { right: max(10px, calc(3.35vw - 20px)); }
 .connection { right: 55%; }
 .full-story {
+  --story-song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif;
+  font-family: var(--story-song);
   display: flex;
   flex-direction: column;
   position: relative;
   isolation: isolate;
   padding: 0 var(--story-inset);
-  border: 1px solid #739bc54d;
+  border: 1px solid transparent;
   border-radius: clamp(18px, 1.7vw, 29px);
-  background: linear-gradient(112deg, #dfedffb3, #d5e8ff8c 55%, #bed8f880);
-  box-shadow: inset 0 1px 0 #f2f8ff73, 0 14px 36px -26px #365d933d;
-  transform-origin: 10% 40%;
+  background: radial-gradient(ellipse 65% 63% at 51% 49%, #f3f8ff73, #edf5ff45 52%, transparent 82%);
+  box-shadow: none;
 }
 .full-story-paragraph {
   flex: auto;
@@ -42,26 +43,32 @@
   margin: 0;
   padding: .48em 0;
   font-size: var(--story-font);
-  letter-spacing: .008em;
+  letter-spacing: .018em;
+  text-align: justify;
+  text-align-last: start;
   line-height: 1.63;
 }
-.full-story-paragraph + .full-story-paragraph { border-top: 1px solid #7096c046; }
+.full-story-paragraph + .full-story-paragraph {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, #597da72e, #597da721 60%, transparent) 1;
+}
 .story-section-label {
   display: inline-block;
   margin: 0;
   line-height: 1.4;
-  letter-spacing: .035em;
-  font-size: 1.1em;
-  font-weight: 700;
+  font-family: var(--story-song);
+  letter-spacing: .05em;
+  font-size: 1.12em;
+  font-weight: 800;
 }
 .story-section-label::before {
   content: "";
   display: inline-block;
-  vertical-align: -.16em;
-  margin-right: .3em;
-  width: 1.02em;
-  height: 1.02em;
-  background: #315f99;
+  vertical-align: -.08em;
+  margin-right: .32em;
+  width: .89em;
+  height: .89em;
+  background: #456a94;
   -webkit-mask: var(--section-icon) center / contain no-repeat;
   mask: var(--section-icon) center / contain no-repeat;
 }
@@ -70,6 +77,11 @@
 [data-paragraph="03"] { --section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'%3E%3Cpath d='m1.5 8.5 10.5-5 10.5 5L12 13.6 1.5 8.5ZM5.4 10.5v6q6.6 5.7 13.2 0v-6M22 9v6'/%3E%3C/svg%3E"); }
 [data-paragraph="04"] { --section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'%3E%3Cpath d='M21 11a9 9 0 0 1-9.5 9 10 10 0 0 1-4-.8L2.7 21l1.4-4.9A9 9 0 0 1 12 2a9 9 0 0 1 9 9Zm-13 .1 2.8 2.8 5.6-5.6'/%3E%3C/svg%3E"); }
 .story-section-text { min-width: 0; }
+/* At small sizes keep the fine horizontal strokes out of the body copy. */
+@media (max-width: 760px), (max-height: 650px) {
+  .full-story { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  .full-story-paragraph { letter-spacing: .01em; }
+}
 @media (min-width: 761px) and (max-height: 810px) {
   .copy-stage { top: max(14.6dvh, calc(var(--candidate-header-height) - 2px)); bottom: 86px; }
   .identity-block { margin-bottom: 9px; }

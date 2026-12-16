@@ -1,5 +1,5 @@
 {
-  "release": "20261216-card-motion-r22",
+  "release": "20261216-ink-r23",
   "date": "2026-12-16",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "7ba3fd2de0cccfad410066ce14d725b8c3e9abc65338f069b7ed91c5e727d56a",
+  "index_sha256": "3dd1cee813aabf5cab23352675cdd63ecd29bb3903c83915a5892a487151ea4e",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -60,7 +60,7 @@
     "first_delay_seconds": 2.6
   },
   "typography": {
-    "alignment": "start",
+    "alignment": "justify with final line at start",
     "red_highlights_preserved": false,
     "original_paragraphs_preserved": 132,
     "mode": "Fit each complete profile to its available width and height before entry",
@@ -71,47 +71,49 @@
     },
     "observed_33_profile_range_px": {
       "1280x720": [
-        17.2,
-        19.7
+        16.1,
+        19.6
       ],
       "1435x722": [
         17.7,
         20
       ],
       "1440x900": [
-        19.4,
+        18.5,
         20
       ],
       "390x844": [
-        14.3,
-        16.7
+        14,
+        16.8
       ]
     },
     "profile_text_color": "#344b65",
-    "section_heading_weight": 700,
+    "section_heading_weight": 800,
     "section_heading_scale": {
-      "desktop": 1.1,
+      "desktop": 1.12,
       "mobile": 1.12
     },
     "single_ink_profile_text": true,
     "observed_heading_range_px": {
       "1280x720": [
-        18.92,
-        21.67
+        18.032,
+        21.952
       ],
       "1435x722": [
-        19.47,
-        22
+        19.824,
+        22.4
       ],
       "1440x900": [
-        21.34,
-        22
+        20.72,
+        22.4
       ],
       "390x844": [
-        16.016,
-        18.704
+        15.68,
+        18.816
       ]
-    }
+    },
+    "heading_family": "system Chinese Songti",
+    "body_family": "system Chinese Songti on desktop, sans-serif on small screens"
   },
   "fixes": [
     "One-click resume after native/system music pause",
@@ -126,7 +128,6 @@
   "removed_legacy_header_caption": true,
   "preview_card_rotation_degrees": 0,
   "portrait_transition_rotation_degrees": 0,
-  "copy_source_sha256": "61481075e2a19a2b2cf7ca804b42f79068ac84c92c67dc5cfc13123b07d5edfc",
   "copy_revision_policy": "accepted_final_text",
   "copy_section_labels": [
     "育人之问",
@@ -137,7 +138,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261216-teaching-card-r21",
+  "layout_base": "20261216-card-motion-r22",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -149,11 +150,11 @@
     "portrait_rotation_degrees": 0,
     "landing_sweep_delay_ms": 980,
     "landing_sweep_ms": 1250,
-    "first_heading_delay_ms": 410,
-    "heading_stagger_ms": 250,
-    "heading_duration_ms": 620,
-    "first_body_delay_ms": 570,
-    "body_duration_ms": 840,
+    "first_heading_delay_ms": 300,
+    "heading_stagger_ms": 370,
+    "heading_duration_ms": 800,
+    "first_body_delay_ms": 450,
+    "body_duration_ms": 1160,
     "animation_properties": [
       "transform",
       "opacity"
@@ -165,8 +166,11 @@
     "compact_flow_height_px": 5,
     "portrait_easing": "cubic-bezier(.4,0,.2,1)",
     "landing_sweep_peak_opacity": 0.95,
-    "sheet_duration_ms": 1600,
-    "sheet_delay_ms": 0
+    "sheet_duration_ms": 640,
+    "sheet_delay_ms": 210,
+    "body_phrase_spread_max_ms": 540,
+    "body_end_max_ms": 3260,
+    "body_blocks_navigation": false
   },
   "photo_filmstrip": {
     "teachers": 33,
@@ -220,5 +224,9 @@
     "navigation": "previous and next with current and total",
     "motto": "left footer",
     "card": "four illustrated rows, adaptive inline headings on narrow displays"
+  },
+  "copy_source_sha256_by_award": {
+    "distinguished": "e6dbdb42810b54b8b6b6c212db4b2553b77078d925f1726c2c107a3639cf5e34",
+    "excellent": "61481075e2a19a2b2cf7ca804b42f79068ac84c92c67dc5cfc13123b07d5edfc"
   }
 }
