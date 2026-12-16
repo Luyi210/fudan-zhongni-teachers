@@ -1,5 +1,5 @@
 {
-  "release": "20261216-ink-r23",
+  "release": "20261216-inline-r25",
   "date": "2026-12-16",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "3dd1cee813aabf5cab23352675cdd63ecd29bb3903c83915a5892a487151ea4e",
+  "index_sha256": "2b7b79e6adeee1343fbdce9c418cda8ea0be8eafbff170cc896790e72c4b9f13",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -71,49 +71,55 @@
     },
     "observed_33_profile_range_px": {
       "1280x720": [
-        16.1,
-        19.6
+        17.2,
+        19
       ],
       "1435x722": [
         17.7,
-        20
+        19.1
       ],
       "1440x900": [
-        18.5,
+        19.4,
         20
       ],
       "390x844": [
-        14,
-        16.8
+        14.3,
+        15.1
       ]
     },
     "profile_text_color": "#344b65",
-    "section_heading_weight": 800,
+    "section_heading_weight": 600,
     "section_heading_scale": {
-      "desktop": 1.12,
-      "mobile": 1.12
+      "desktop": 1,
+      "mobile": 1
     },
     "single_ink_profile_text": true,
     "observed_heading_range_px": {
       "1280x720": [
-        18.032,
-        21.952
+        17.2,
+        19
       ],
       "1435x722": [
-        19.824,
-        22.4
+        17.7,
+        19.1
       ],
       "1440x900": [
-        20.72,
-        22.4
+        19.4,
+        20
       ],
       "390x844": [
-        15.68,
-        18.816
+        14.3,
+        15.1
       ]
     },
-    "heading_family": "system Chinese Songti",
-    "body_family": "system Chinese Songti on desktop, sans-serif on small screens"
+    "heading_family": "same as body",
+    "body_family": "system Chinese Songti on desktop, sans-serif on small screens",
+    "footer_clearance_px": {
+      "1280x720": 57,
+      "1435x722": 56,
+      "1440x900": 63,
+      "390x844": 38
+    }
   },
   "fixes": [
     "One-click resume after native/system music pause",
@@ -138,7 +144,7 @@
   "body_scrollbars": false,
   "complete_sections_per_teacher": 4,
   "auto_reading_scroll": false,
-  "layout_base": "20261216-card-motion-r22",
+  "layout_base": "20261216-ink-r23",
   "linked_entry_sequence": {
     "duration_ms": 2230,
     "opening_ms": 2230,
@@ -223,10 +229,10 @@
     "audio": "header next to autoplay",
     "navigation": "previous and next with current and total",
     "motto": "left footer",
-    "card": "four illustrated rows, adaptive inline headings on narrow displays"
+    "card": "four inline headings, no icons, full-width text and extra space above footer"
   },
   "copy_source_sha256_by_award": {
-    "distinguished": "e6dbdb42810b54b8b6b6c212db4b2553b77078d925f1726c2c107a3639cf5e34",
-    "excellent": "61481075e2a19a2b2cf7ca804b42f79068ac84c92c67dc5cfc13123b07d5edfc"
+    "distinguished": "26f318d26c2d36876bc81607b9928bd2da836fb4a2f55bcbffd8094c66e591ad",
+    "excellent": "4697f14f134cfc7969ed2cafea5d1aadd3a025c7129b33c4647eea1cb01d1173"
   }
 }
