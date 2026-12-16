@@ -577,24 +577,28 @@
       { opacity: 0, transform: `translateY(${direction < 0 ? '-' : ''}17px)` },
       { opacity: 1, transform: 'translateY(0)' },
     ], { duration: 650, delay: 120 + offset, easing: entryEase });
-    // Let the incoming sheet follow the portrait, then reveal one reading line at a time.
+    // Match the portrait's landing. Keep the sheet faint while the old bio exits.
     const sheet = bio.querySelector('.full-story');
-    const travel = innerWidth <= 760 ? 20 : 36;
+    const travel = innerWidth <= 760 ? 26 : 48;
     animate(sheet, [
       { opacity: 0, transform: `translate3d(0,${direction * travel}px,0) scale(.968)` },
-      { opacity: 1, transform: `translate3d(0,${-direction * 2}px,0) scale(1.003)`, offset: .82 },
+      { opacity: .04, offset: .12 },
+      { opacity: 1, transform: `translate3d(0,${-direction * 2}px,0) scale(1.003)`, offset: .86 },
       { opacity: 1, transform: 'none' },
-    ], { duration: 1080, delay: 250 + offset, easing: entryEase });
+    ], { duration: 1600, easing: entryEase });
+    // Each row flows from the portrait side. The last body finishes just
+    // before the 2230 ms photo sweep, even with the opening's extra 50 ms.
     sheet.querySelectorAll('.full-story-paragraph').forEach((paragraph, index) => {
-      const beat = index * 120 + offset;
+      const start = 410 + index * 250 + offset;
       animate(paragraph, [
-        { opacity: 0, transform: `translate3d(${direction * 22}px,0,0)` },
+        { opacity: 0, transform: 'translate3d(-1.65em,0,0)' },
+        { opacity: 1, offset: .72 },
         { opacity: 1, transform: 'none' },
-      ], { duration: 760, delay: 410 + beat, easing: ease });
+      ], { duration: 960, delay: start, easing: 'cubic-bezier(.32,.02,.22,1)' });
       const label = paragraph.querySelector('.story-section-label');
       const text = paragraph.querySelector('.story-section-text');
-      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 440, delay: 480 + beat, easing: ease });
-      if (text) animate(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 620, delay: 640 + beat, easing: 'ease-in-out' });
+      if (label) animate(label, [{ opacity: 0 }, { opacity: 1 }], { duration: 620, delay: start, easing: entryEase });
+      if (text) animate(text, [{ opacity: 0 }, { opacity: 1 }], { duration: 840, delay: start + 160, easing: 'cubic-bezier(.35,.04,.3,1)' });
     });
     animate(bio.querySelector('.career-badge'), [
       { opacity: 0, transform: 'translateY(16px) scale(.86)' },
