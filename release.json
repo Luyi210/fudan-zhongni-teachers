@@ -1,5 +1,5 @@
 {
-  "release": "20261217-seal-r28",
+  "release": "20261217-lishu-r29",
   "date": "2026-12-17",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "066fcda475ed2df52b532b9319ca6c3b7583fe584e1b28fbe7c1b379903744b6",
+  "index_sha256": "ef9be4ab216ddb857cff37f3d496902d9fa3956f6bb9811ba616ced29e258d13",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -250,6 +250,6 @@
     "wordmark": "复旦仲尼教育奖",
     "wordmark_sha256": "c137e9ccfb94aa20c6bc514ee4bd1b655afc49dac19bd32753144a31beaeb276",
     "year": "二〇二六",
-    "seal": "教学名片 · 敬峰中山王篆"
+    "seal": "教学名片 · 隶书"
   }
 }
