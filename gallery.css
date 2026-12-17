@@ -48,10 +48,22 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .gallery-scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(124deg,#fff 25%,#d8e6f9 61%,#7cabe6 92%);mix-blend-mode:screen}
 .gallery-scenery::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 69% at 64% 90%,#b4d2efbd,transparent 90%)}
 .gallery-birds{pointer-events:none;position:absolute;right:28%;top:9%;width:14%;height:auto;opacity:.46;color:#426fa3}
-.gallery-heading{margin-block:auto;padding-block:calc(1.4 * var(--y)) calc(3.9 * var(--y));position:relative}
+.gallery-heading{width:100%;margin-block:auto;padding-block:calc(1.4 * var(--y)) calc(3.9 * var(--y));position:relative}
 .gallery-heading h1{display:flex;align-items:center;white-space:nowrap;margin:0;
   font:900 min(5.45vw,9.6dvh,115px)/1.22 var(--song);
-  color:#0c397b;letter-spacing:.036em;margin-left:-.055em}
+  color:#0c397b;letter-spacing:.036em}
+/* The PNG includes breathing room above and below its ink. Keep the full
+   width and reserve the brush bounds so loading never moves the subtitle. */
+.award-ink{position:relative;display:block;flex:none;overflow:hidden;
+ width:min(6.18em,calc(100% - .77em));aspect-ratio:2172 / 466;pointer-events:none}
+.award-wordmark,.ink-writing{position:absolute;display:block;top:50%;left:-.95%;width:101.9%;height:auto;
+ transform:translateY(-51%);opacity:0;user-select:none}
+.ink-ready .award-wordmark{opacity:1}
+.ink-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+ opacity:0;font:.79em/1.2 "Kaiti SC","STKaiti",var(--song);letter-spacing:.068em}
+.ink-missing .ink-fallback{opacity:1}
+.award-ink:not(.ink-ready):not(.ink-missing) .ink-fallback{animation:ink-wait .2s 1.4s forwards}
+@keyframes ink-wait{to{opacity:1}}
 .title-seal{display:inline-flex;flex-direction:row-reverse;align-items:center;justify-content:center;
   width:2.47em;height:2.52em;margin-left:.54em;margin-top:.19em;flex:none;transform:rotate(-3deg);
   border:1.5px solid #ac3037;box-shadow:inset 0 0 0 1.3px #fff4eb;background:#ac3037;
@@ -198,6 +210,8 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  #gallery-tools button{min-height:44px;min-width:40px;}
  .gallery-heading{margin-block:auto;padding:4.4vw 0 6vw;}
  .gallery-heading h1{font-size:clamp(36px,9.25vw,69px)}
+ .award-ink{width:min(7.95em,calc(100% - 1em))}
+ .ink-fallback{font-size:.93em}
  .gallery-heading p{font-size:clamp(16px,3.25vw,25px);margin-top:2.6vw;letter-spacing:.24em;}
  .gallery-scenery{inset:4% -6% -3% -15%}
  .gallery-birds{top:19%;right:25%;width:13%}
@@ -254,12 +268,6 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .campus-current{display:block;position:absolute;bottom:-.5%;width:125%;height:30%;left:-17%;
  opacity:.84;pointer-events:none;overflow:visible;z-index:-1}
 .ink-glint{stroke-dasharray:12 88;stroke-dashoffset:13;stroke-linecap:round;opacity:0}
-.gallery-letter{display:inline-block;transform-origin:center 65%}
-.gallery-letter:nth-child(1){--beat:55ms}
-.gallery-letter:nth-child(2){--beat:180ms}
-.gallery-letter:nth-child(3){--beat:305ms}
-.gallery-letter:nth-child(4){--beat:430ms}
-.gallery-letter:nth-child(5){--beat:555ms}
 .title-seal{position:relative;transform-origin:50% 50%}
 .title-seal::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:1px solid #b84b47;opacity:0}
 .gallery-heading p::before{transform-origin:left}
@@ -311,11 +319,9 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 @keyframes sheet-sweep{
  0%{transform:translateX(-42%);opacity:0}40%,60%{opacity:.86}100%{transform:translateX(42%);opacity:0}
 }
-@keyframes ink-letter{
- from{opacity:.03;transform:perspective(490px) translate(-.15em,.43em) rotateX(-34deg) scale(.86);clip-path:inset(0 0 100% 0)}
- 55%{opacity:1;clip-path:inset(-5% -5% 1% -5%)}
- to{opacity:1;transform:none;clip-path:inset(-5%)}
-}
+@keyframes ink-stroke{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@keyframes show-writing{0%,94%{opacity:1}100%{opacity:0}}
+@keyframes show-final-ink{0%,88%{opacity:0}100%{opacity:1}}
 @keyframes impress{
  0%{opacity:0;transform:scale(2.1) rotate(-17deg)}
  55%{opacity:1;transform:scale(.91) rotate(-3deg)}
@@ -380,11 +386,14 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .on-air .tide-far,.on-air .tide-near{transform-origin:50% 52%;animation:current-far 4.4s ease-in-out infinite alternate}
  .on-air .tide-near{animation-name:current-near;animation-duration:4.9s}
  .on-air .ink-glint{animation:course-glint 3.45s infinite ease-in-out}
- .gallery-intro .gallery-letter{animation:ink-letter 1.04s cubic-bezier(.23,.72,.18,1) var(--beat) backwards}
- .gallery-intro .title-seal{animation:impress .68s .95s cubic-bezier(.23,.67,.23,1) backwards}
- .gallery-intro .title-seal::before{animation:seal-echo .86s 1.22s ease-out}
- .gallery-intro .gallery-heading p{animation:caption-in 1.22s .64s var(--ease) backwards}
- .gallery-intro .gallery-heading p::before{animation:draw-rule 1s .68s var(--ease) backwards}
+ .gallery-intro .ink-brush .ink-writing{animation:show-writing 1.88s linear}
+ .gallery-intro .ink-brush .ink-writing path{stroke-dasharray:1.02 1.02;
+  animation:ink-stroke .335s cubic-bezier(.35,.07,.57,1) var(--beat) backwards}
+ .gallery-intro .ink-brush .award-wordmark{animation:show-final-ink 1.88s linear}
+ .gallery-intro .title-seal{animation:impress .68s 1.43s cubic-bezier(.23,.67,.23,1) backwards}
+ .gallery-intro .title-seal::before{animation:seal-echo .86s 1.73s ease-out}
+ .gallery-intro .gallery-heading p{animation:caption-in 1.22s .94s var(--ease) backwards}
+ .gallery-intro .gallery-heading p::before{animation:draw-rule 1s .96s var(--ease) backwards}
  .gallery-intro .gallery-scenery img{animation:campus-dawn 2.25s var(--ease) backwards,sky-breathe 9s 2.25s ease-in-out infinite alternate}
  .gallery-intro .campus-current{transform-origin:0 50%;animation:sweep-in 2.2s .58s var(--ease) backwards}
  .gallery-intro .gallery-section-title{animation:caption-in .94s .21s var(--ease) backwards}
