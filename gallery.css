@@ -55,18 +55,9 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 /* Keep the date centered over 复旦, including when the whole inscription is width-limited. */
 .award-year{position:absolute;display:block;bottom:calc(100% + .04em);height:auto;
  left:calc(var(--ink-width) * .023);width:calc(var(--ink-width) * .244);color:#214979}
-/* The PNG includes breathing room above and below its ink. Keep the full
-   width and reserve the brush bounds so loading never moves the subtitle. */
-.award-ink{position:relative;display:block;flex:none;overflow:hidden;
- width:var(--ink-width);aspect-ratio:2172 / 466;pointer-events:none}
-.award-wordmark,.ink-writing{position:absolute;display:block;top:50%;left:-.95%;width:101.9%;height:auto;
- transform:translateY(-51%);opacity:0;user-select:none}
-.ink-ready .award-wordmark{opacity:1}
-.ink-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
- opacity:0;font:.79em/1.2 "Kaiti SC","STKaiti",var(--song);letter-spacing:.068em}
-.ink-missing .ink-fallback{opacity:1}
-.award-ink:not(.ink-ready):not(.ink-missing) .ink-fallback{animation:ink-wait .2s 1.4s forwards}
-@keyframes ink-wait{to{opacity:1}}
+/* The finished inscription and its intro share one set of stroke outlines. */
+.award-ink{display:block;flex:none;width:var(--ink-width);aspect-ratio:2172 / 466;pointer-events:none}
+.award-script{display:block;width:100%;height:100%}
 .title-seal{display:block;width:.61em;aspect-ratio:1;margin:.04em 0 0 .125em;flex:none;
   transform:rotate(-3deg);border-radius:4% 3% 5% 3%}
 .title-seal svg{display:block;width:100%;height:100%}
@@ -212,7 +203,6 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-heading{margin-block:auto;padding:5.8vw 0 4.6vw;}
  .gallery-heading h1{font-size:clamp(36px,9.25vw,69px);--ink-width:min(7.95em,calc(100% - 1em))}
  .title-seal{width:.79em;margin-left:.15em}
- .ink-fallback{font-size:.93em}
  .gallery-heading p{font-size:clamp(16px,3.25vw,25px);margin-top:2.6vw;letter-spacing:.24em;}
  .gallery-scenery{inset:4% -6% -3% -15%}
  .gallery-birds{top:19%;right:25%;width:13%}
@@ -319,9 +309,11 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 @keyframes sheet-sweep{
  0%{transform:translateX(-42%);opacity:0}40%,60%{opacity:.86}100%{transform:translateX(42%);opacity:0}
 }
-@keyframes ink-stroke{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
-@keyframes show-writing{0%,94%{opacity:1}100%{opacity:0}}
-@keyframes show-final-ink{0%,88%{opacity:0}100%{opacity:1}}
+@keyframes ou-write{
+ from{opacity:0;clip-path:inset(var(--entry))}
+ 27%{opacity:1}
+ to{opacity:1;clip-path:inset(0)}
+}
 @keyframes year-ink{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes impress{
  0%{opacity:0;transform:scale(2.1) rotate(-17deg)}
@@ -387,16 +379,17 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .on-air .tide-far,.on-air .tide-near{transform-origin:50% 52%;animation:current-far 4.4s ease-in-out infinite alternate}
  .on-air .tide-near{animation-name:current-near;animation-duration:4.9s}
  .on-air .ink-glint{animation:course-glint 3.45s infinite ease-in-out}
- .gallery-intro .ink-brush .ink-writing{animation:show-writing 1.88s linear}
- .gallery-intro .ink-brush .ink-writing path{stroke-dasharray:1.02 1.02;
-  animation:ink-stroke .335s cubic-bezier(.35,.07,.57,1) var(--beat) backwards}
- .gallery-intro .ink-brush .award-wordmark{animation:show-final-ink 1.88s linear}
+ .gallery-intro .ou-char path{
+  --entry:0 100% 0 0;
+  animation:ou-write .123s cubic-bezier(.23,.38,.56,.97) var(--beat) backwards}
+ .gallery-intro .ou-char .pen-d{--entry:0 0 100% 0}
+ .gallery-intro .ou-char .pen-l{--entry:0 0 0 100%}
  .gallery-intro .award-year path{animation:year-ink .72s .09s var(--ease) backwards}
  .gallery-intro .award-year path:nth-of-type(2){animation-delay:.19s}
  .gallery-intro .award-year path:nth-of-type(3){animation-delay:.29s}
  .gallery-intro .award-year path:nth-of-type(4){animation-delay:.39s}
- .gallery-intro .title-seal{animation:impress .68s 1.43s cubic-bezier(.23,.67,.23,1) backwards}
- .gallery-intro .title-seal::before{animation:seal-echo .86s 1.73s ease-out}
+ .gallery-intro .title-seal{animation:impress .68s 1.62s cubic-bezier(.23,.67,.23,1) backwards}
+ .gallery-intro .title-seal::before{animation:seal-echo .86s 1.92s ease-out}
  .gallery-intro .gallery-heading p{animation:caption-in 1.22s .94s var(--ease) backwards}
  .gallery-intro .gallery-heading p::before{animation:draw-rule 1s .96s var(--ease) backwards}
  .gallery-intro .gallery-scenery img{animation:campus-dawn 2.25s var(--ease) backwards,sky-breathe 9s 2.25s ease-in-out infinite alternate}

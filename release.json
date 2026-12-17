@@ -1,5 +1,5 @@
 {
-  "release": "20261217-zhuwen-r31",
+  "release": "20261217-oukai-r32",
   "date": "2026-12-17",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "649ca44e7f96269f9bd3c0a27945b60b07fb453a8b7a4ca97212f747c6c649a3",
+  "index_sha256": "0d06197c66c92c4b050d06b0448d914a47e149e5aa1dd7a0fac4b47b14aa2ebc",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -248,8 +248,11 @@
     "pause": true,
     "prefers_reduced_motion": true,
     "wordmark": "复旦仲尼教育奖",
-    "wordmark_sha256": "c137e9ccfb94aa20c6bc514ee4bd1b655afc49dac19bd32753144a31beaeb276",
+    "wordmark_sha256": "2f72d3fe8e6e9d7d7eea0a862538adbbb3aedb164a33a5435d7d27647647e6f1",
     "year": "二〇二六",
-    "seal": "教学名片 · 细线朱文印"
+    "seal": "教学名片 · 细线朱文印",
+    "wordmark_style": "欧体楷书风格 · 逐笔绘制",
+    "wordmark_format": "inline SVG",
+    "wordmark_strokes": 53
   }
 }

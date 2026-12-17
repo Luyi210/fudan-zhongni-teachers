@@ -320,32 +320,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
     if (tile) {if(view()==='gallery')openTile(tile,true);}
     else returnHome();
   }
-  // The brush mask is only used during the opening. Keep a normal image for
-  // the resting state, reduced motion and browsers that can't animate SVG.
-  function setupWordmark() {
-    const ink=sheet.querySelector('.award-ink');
-    const mark=ink.querySelector('.award-wordmark');
-    const reveal=ink.querySelector('image');
-    function failed(){ink.classList.add('ink-missing');}
-    function ready(){
-      if (!mark.naturalWidth) { failed(); return; }
-      if (reduceMotion.matches) { ink.classList.add('ink-ready'); return; }
-      const fallback=setTimeout(()=>ink.classList.add('ink-ready'),280);
-      reveal.addEventListener('load',()=>{
-        clearTimeout(fallback);
-        if (!ink.classList.contains('ink-ready')) ink.classList.add('ink-brush');
-        ink.classList.add('ink-ready');
-      },{once:true});
-      reveal.setAttribute('href',mark.currentSrc || mark.src);
-    }
-    if (mark.complete) ready();
-    else {
-      mark.addEventListener('load',ready,{once:true});
-      mark.addEventListener('error',failed,{once:true});
-    }
-  }
   function init() {
-    setupWordmark();
     buildTiles();
     showTools(true);
     back.addEventListener('click',goBack);
