@@ -1,6 +1,6 @@
 {
-  "release": "20261216-inline-r25",
-  "date": "2026-12-16",
+  "release": "20261217-gallery-r26",
+  "date": "2026-12-17",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
   },
-  "index_sha256": "2b7b79e6adeee1343fbdce9c418cda8ea0be8eafbff170cc896790e72c4b9f13",
+  "index_sha256": "3d0a368e571faf0470de9964334019e432d411305b59be503f1c17465429e375",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -234,5 +234,18 @@
   "copy_source_sha256_by_award": {
     "distinguished": "26f318d26c2d36876bc81607b9928bd2da836fb4a2f55bcbffd8094c66e591ad",
     "excellent": "4697f14f134cfc7969ed2cafea5d1aadd3a025c7129b33c4647eea1cb01d1173"
+  },
+  "gallery": {
+    "version": 2,
+    "groups": {
+      "distinguished": 8,
+      "excellent": 25
+    },
+    "navigation": "gallery to profile and back",
+    "open_ms": 1120,
+    "return_ms": 850,
+    "replay": true,
+    "pause": true,
+    "prefers_reduced_motion": true
   }
 }

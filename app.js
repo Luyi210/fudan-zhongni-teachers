@@ -75,13 +75,13 @@
   }
   function scheduleFilmFlow(delay = 1600) {
     clearTimeout(filmFlowTimer);
-    if (reduceMotion.matches || document.hidden || directory.open || filmFlowPaused || filmFlowHovered || filmFlowFocused || filmFlowTouching || (filmstripCompact.matches && filmstrip.dataset.expanded !== 'true')) return;
+    if (document.body.dataset.view !== 'profile' || reduceMotion.matches || document.hidden || directory.open || filmFlowPaused || filmFlowHovered || filmFlowFocused || filmFlowTouching || (filmstripCompact.matches && filmstrip.dataset.expanded !== 'true')) return;
     filmFlowTimer = setTimeout(startFilmFlow, delay);
   }
   function startFilmFlow() {
     filmFlowTimer = null;
     if (state.busy) { scheduleFilmFlow(650); return; }
-    if (reduceMotion.matches || document.hidden || directory.open || filmFlowPaused || filmFlowHovered || filmFlowFocused || filmFlowTouching || (filmstripCompact.matches && filmstrip.dataset.expanded !== 'true')) return;
+    if (document.body.dataset.view !== 'profile' || reduceMotion.matches || document.hidden || directory.open || filmFlowPaused || filmFlowHovered || filmFlowFocused || filmFlowTouching || (filmstripCompact.matches && filmstrip.dataset.expanded !== 'true')) return;
     const max = filmstripViewport.scrollWidth - filmstripViewport.clientWidth;
     if (max < 2 || !filmstripViewport.clientWidth || filmFlow) return;
     const from = filmstripViewport.scrollLeft;
@@ -332,6 +332,7 @@
     });
   }
   function updateNavigation() {
+    if (document.body.dataset.view === 'profile') gallery.sync();
     count.textContent = String(state.index + 1).padStart(2, '0');
     document.querySelector('.total-count').textContent = String(bios.length).padStart(2, '0');
     const rail = document.querySelector('.slide-nav');
@@ -344,6 +345,7 @@
     updateFilmstrip();
   }
   function flushPendingAward() {
+    if (gallery.pendingBack()) return true;
     if (state.pendingTeacher) {
       const { award, index } = state.pendingTeacher;
       state.pendingTeacher = null;
@@ -459,29 +461,9 @@
     card.parentElement.append(ghost);
     return ghost;
   }
-  async function switchAward(award) {
-    if (!awards[award]) return;
-    state.interacted = true;
-    setPlaying(false);
-    if (state.busy) { state.pendingAward = award; return; }
-    if (award === state.award) return;
-    freezeFilmFlow();
-    state.busy = true;
-    stage.setAttribute('aria-busy', 'true');
-    document.body.classList.add('is-transitioning');
-    const first = allCards.find(card => card.dataset.award === award && Number(card.dataset.card) === state.positions[award]);
-    await waitForPortrait(first?.querySelector('.portrait'));
-    state.positions[state.award] = state.index;
-    finishCounters();
-    const surfaces = [visual, document.querySelector('.copy-stage')];
-    const fadeOut = surfaces.map(el => el.animate([
-      { opacity: 1, transform: 'translateY(0) scale(1)' },
-      { opacity: 0, transform: 'translateY(-12px) scale(.985)' },
-    ], { duration: reduceMotion.matches ? 1 : 300, fill: 'both', easing: entryEase }));
-    liveAnimations = fadeOut;
-    await settleAnimations(fadeOut);
+  function showTeacher(award, index) {
     state.award = award;
-    state.index = state.positions[award];
+    state.index = state.positions[award] = index;
     document.body.dataset.award = award;
     updateDisplayTitle(award);
     stage.setAttribute('aria-label', `${awards[award]}教师介绍展示`);
@@ -513,6 +495,29 @@
     layoutCards();
     updateNavigation();
     decodeNeighbors();
+  }
+  async function switchAward(award) {
+    if (!awards[award]) return;
+    state.interacted = true;
+    setPlaying(false);
+    if (state.busy) { state.pendingAward = award; return; }
+    if (award === state.award) return;
+    freezeFilmFlow();
+    state.busy = true;
+    stage.setAttribute('aria-busy', 'true');
+    document.body.classList.add('is-transitioning');
+    const first = allCards.find(card => card.dataset.award === award && Number(card.dataset.card) === state.positions[award]);
+    await waitForPortrait(first?.querySelector('.portrait'));
+    state.positions[state.award] = state.index;
+    finishCounters();
+    const surfaces = [visual, document.querySelector('.copy-stage')];
+    const fadeOut = surfaces.map(el => el.animate([
+      { opacity: 1, transform: 'translateY(0) scale(1)' },
+      { opacity: 0, transform: 'translateY(-12px) scale(.985)' },
+    ], { duration: reduceMotion.matches ? 1 : 300, fill: 'both', easing: entryEase }));
+    liveAnimations = fadeOut;
+    await settleAnimations(fadeOut);
+    showTeacher(award, state.positions[award]);
     fadeOut.forEach(a => a.cancel());
     const entering = [];
     const animate = (el, frames, options) => {
@@ -728,7 +733,7 @@
 
   function startClock() {
     stopClock();
-    if (!state.playing || document.hidden || state.busy) return;
+    if (document.body.dataset.view !== 'profile' || !state.playing || document.hidden || state.busy) return;
     const pane = readingPanes[state.index];
     const duration = Math.max(22000, Math.min(55000, pane.textContent.trim().length * 120));
     state.progress = progress.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration, easing: 'linear', fill: 'both' });
@@ -940,6 +945,7 @@
   let wheelSum = 0;
   let consumed = false;
   window.addEventListener('wheel', event => {
+    if (document.body.dataset.view !== 'profile') return;
     if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
@@ -957,6 +963,7 @@
   }, { passive: false });
 
   window.addEventListener('keydown', event => {
+    if (document.body.dataset.view !== 'profile') return;
     if (event.key === 'Escape' && !directory.open && filmstrip.dataset.expanded === 'true') {
       event.preventDefault(); setFilmstripOpen(false, true); return;
     }
@@ -971,10 +978,12 @@
 
   let pointerStart = null;
   window.addEventListener('pointerdown', event => {
+    if (document.body.dataset.view !== 'profile') return;
     if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
     if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('button')) pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   });
   window.addEventListener('pointerup', event => {
+    if (document.body.dataset.view !== 'profile') return;
     if (directory.open) { pointerStart = null; return; }
     if (!pointerStart || pointerStart.id !== event.pointerId) return;
     const dx = event.clientX - pointerStart.x;
@@ -1030,7 +1039,7 @@
       applyPointer('0.00px', '0.00px');
     };
     window.addEventListener('pointermove', event => {
-      if (reduceMotion.matches || state.busy || directory.open || document.hidden) return;
+      if (document.body.dataset.view !== 'profile' || reduceMotion.matches || state.busy || directory.open || document.hidden) return;
       point = { x: event.clientX, y: event.clientY };
       if (pointerFrame !== null) return;
       pointerFrame = requestAnimationFrame(() => {
@@ -1045,50 +1054,37 @@
     reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) resetPointer(); });
   }
 
-  async function reveal() {
-    stage.setAttribute('aria-busy', 'true');
-    document.body.classList.add('is-transitioning');
-    // Begin with the embedded preview while the sharp portrait decodes. This
-    // avoids showing the finished text briefly before its entrance starts.
-    decodeNeighbors();
-    if (!reduceMotion.matches) {
-      const opening = [];
-      const animate = (element, frames, options) => {
-        const animation = element.animate(frames, { fill: 'both', easing: ease, ...options });
-        opening.push(animation);
-      };
-      liveAnimations = opening;
-      cards.forEach((card, index) => {
-        const slot = slotFor(index, 0);
-        if (Math.abs(slot) > 1) return;
-        const pose = cardPose(slot);
-        const frames = [
-          { opacity: 0, transform: `translate3d(0,${slot === 0 ? 46 : slot * 28}px,-90px) scale(.94)` },
-          ...(slot === 0 ? [{ opacity: 1, transform: 'translate3d(0,-2px,14px) scale(1.014)', offset: .86 }] : []),
-          { transform: pose.transform, opacity: pose.opacity },
-        ];
-        animate(card, frames, { duration: slot === 0 ? 1600 : 1100, delay: slot === 0 ? 0 : 220, easing: entryEase });
-      });
-      enterText(bios[0], 1, animate, true);
-      animateArrival(cards[0], 1, animate);
-      runCounters(bios[0]);
-      await settleAnimations(opening);
+  // The gallery owns the first view. Both entry points use the same profile deck.
+  const gallery = createGallery({
+    allCards, allBios, state, stage, directory, reduceMotion, announcement,
+    prepare(award, index) {
+      state.interacted = true;
+      state.positions[state.award] = state.index;
+      showTeacher(award, index);
+      layoutReading();
+      return {card: cards[index], bio: bios[index]};
+    },
+    settle() { layoutCards(); layoutReading(); updateNavigation(); },
+    animateProfile(animate) {
+      enterText(bios[state.index], 1, animate, true);
+      animateArrival(cards[state.index], 1, animate);
+      runCounters(bios[state.index]);
+    },
+    reset() {
+      state.pendingAward = state.pendingTeacher = pointerStart = null;
+      setPlaying(false);
+      setFilmstripOpen(false);
       finishCounters();
-      opening.forEach(animation => animation.cancel());
-      liveAnimations = [];
-    }
-    state.busy = false;
-    stage.setAttribute('aria-busy', 'false');
-    document.body.classList.remove('is-transitioning');
-    layoutCards();
-    layoutReading();
-    updateNavigation();
-    if (flushPendingAward()) return;
-    if (!state.interacted) setPlaying(!reduceMotion.matches);
-    else startClock();
-  }
+      inkFades.forEach(animation => animation.cancel());
+      freezeFilmFlow();
+      clearTimeout(filmFlowTimer);
+    },
+    finishSlide() {
+      liveAnimations.forEach(a => { if (a.playState !== 'finished') a.finish(); });
+    },
+  });
+  state.busy = false;
   setFilmstripOpen(false);
-  updateFilmstrip();
   layoutReading();
-  reveal();
+  gallery.init();
 })();

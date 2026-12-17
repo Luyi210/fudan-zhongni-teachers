@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f7fc">
   <meta name="description" content="复旦大学仲尼教育奖教师风采，杰出教育奖8位、优秀教育奖25位。动态卡片呈现课堂与育人事迹。">
-  <title>仲尼杰出教育奖院系提名候选人展示·教学名片</title>
+  <title>仲尼教育奖 · 院系提名候选人展示 | 复旦大学</title>
   <link rel="icon" href="./assets/fudan-seal.svg?v=342bcdb0c3f2" type="image/svg+xml">
   <link rel="preload" href="./assets/fudan-guanghua.png" as="image">
   <link rel="stylesheet" href="./styles.css?v=3ed5a572224a">
@@ -25,10 +25,103 @@
   <link rel="stylesheet" href="./filmstrip.css?v=2ef82ed064ac">
   <link rel="stylesheet" href="./teaching-card.css?v=72a8a6b7763f">
   <link rel="stylesheet" href="./controls.css?v=63295ca7a469">
-  <script src="./app.js?v=58a6911ef0a7" defer></script>
+  <link rel="stylesheet" href="./gallery.css?v=33eb2040677e">
+  <script src="./gallery.js?v=d275645f1478" defer></script>
+  <script src="./app.js?v=c2acf8d431c6" defer></script>
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
 </head>
-<body data-award="distinguished">
+<body data-view="gallery" data-award="distinguished">
+  <main id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-wash" aria-hidden="true"></div>
+    <div class="gallery-spread">
+      <div class="gallery-mast">
+        <div class="gallery-brand" aria-label="复旦大学" role="img">
+          <img src="./assets/fudan-seal.svg" width="52" height="52" alt="">
+          <img src="./assets/fudan-wordmark.svg" width="106" height="51" alt="">
+        </div>
+        <div class="gallery-scenery" aria-hidden="true">
+          <img src="./assets/fudan-guanghua.png" width="599" height="751" alt="">
+        </div>
+        <div class="gallery-heading">
+          <h1 id="gallery-title" aria-label="仲尼教育奖 · 教学名片"><span class="gallery-letter" aria-hidden="true">仲</span><span class="gallery-letter" aria-hidden="true">尼</span><span class="gallery-letter" aria-hidden="true">教</span><span class="gallery-letter" aria-hidden="true">育</span><span class="gallery-letter" aria-hidden="true">奖</span><span class="title-seal" aria-label="教学名片"><span>教<br>学</span><span>名<br>片</span></span></h1>
+          <p>院系提名候选人展示</p>
+        </div>
+        <div class="gallery-birds" aria-hidden="true">
+          <svg viewBox="0 0 124 62" fill="currentColor">
+            <g transform="translate(21 39) rotate(-11) scale(.96)">
+              <path class="wing" d="M0 2 Q-8 -13 -23 -11 Q-9 -9 -2 4Z"/><path class="wing" d="M-2 3 Q4 -15 22 -15 Q10 -12 0 5Z"/>
+            </g>
+            <g transform="translate(60 17) rotate(5) scale(.8)">
+              <path class="wing" d="M0 2 Q-8 -13 -23 -11 Q-9 -9 -2 4Z"/><path class="wing" d="M-2 3 Q4 -15 22 -15 Q10 -12 0 5Z"/>
+            </g>
+            <g transform="translate(99 40) rotate(8) scale(.74)">
+              <path class="wing" d="M0 2 Q-8 -13 -23 -11 Q-9 -9 -2 4Z"/><path class="wing" d="M-2 3 Q4 -15 22 -15 Q10 -12 0 5Z"/>
+            </g>
+          </svg>
+        </div>
+        <svg class="campus-current" viewBox="0 0 700 130" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tide-ink" x1="0" x2="1" y1="0" y2="0">
+              <stop stop-color="#468de0" stop-opacity="0"/><stop offset=".2" stop-color="#508de5" stop-opacity=".31"/>
+              <stop offset=".61" stop-color="#1964c3" stop-opacity=".73"/><stop offset=".85" stop-color="#5894e4" stop-opacity=".49"/>
+              <stop offset="1" stop-color="#71b2fa" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tide-ochre">
+              <stop stop-color="#c69956" stop-opacity="0"/><stop offset=".3" stop-color="#d0a15b"/>
+              <stop offset=".7" stop-color="#e4be7b"/><stop offset="1" stop-color="#d9af73" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tide-white">
+              <stop stop-color="#fffbdf" stop-opacity="0"/><stop offset=".3" stop-color="#fffbdf"/>
+              <stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="tide-far">
+            <path fill="url(#tide-ink)" opacity=".21" d="M0 33 Q140 89 313 78 C480 67 564 14 700 30 C567 20 464 99 312 90 Q170 100 0 33Z"/>
+            <path stroke="url(#tide-ink)" d="M0 32 Q140 89 313 78 C480 67 564 14 700 30"/>
+            <path stroke="url(#tide-ink)" opacity=".64" d="M0 27 Q155 92 313 83 C490 73 559 23 700 27"/>
+          </g>
+          <g class="tide-near">
+            <path fill="url(#tide-ink)" opacity=".29" d="M0 93 C153 -14 340 152 700 27 C357 182 142 -6 0 93Z"/>
+            <path id="ink-course" stroke="url(#tide-ink)" stroke-width="1.7" pathLength="100" d="M0 93 C153 -14 340 152 700 27"/>
+            <path stroke="url(#tide-ink)" opacity=".68" d="M0 103 C145 -13 340 173 700 31"/>
+            <path class="tide-thread" stroke="url(#tide-ochre)" stroke-width="1.6" pathLength="100" d="M0 74 C215 133 342 15 700 72"/>
+            <path class="ink-glint" pathLength="100" stroke="url(#tide-white)" stroke-width="3.4" d="M0 93 C153 -14 340 152 700 27"/>
+          </g>
+        </svg>
+      </div>
+      <div id="gallery-tools" role="group" aria-label="音乐与全屏"></div>
+      <section class="gallery-award gallery-distinguished" aria-labelledby="distinguished-heading">
+        <div class="gallery-section-title">
+          <h2 id="distinguished-heading">杰出教育奖</h2>
+          <span class="group-count"><b>8</b> 位</span>
+        </div>
+        <div class="gallery-grid" data-group="distinguished"></div>
+      </section>
+      <section class="gallery-award gallery-excellent" aria-labelledby="excellent-heading">
+        <div class="gallery-section-title">
+          <h2 id="excellent-heading">优秀教育奖</h2>
+          <span class="group-count"><b>25</b> 位</span>
+        </div>
+        <div class="gallery-grid" data-group="excellent"></div>
+      </section>
+      <div class="gallery-colophon">
+        <p class="gallery-motto">博学而笃志<span>，</span>切问而近思</p>
+        <div class="gallery-rule" aria-hidden="true"></div>
+        <div class="gallery-effects" role="group" aria-label="主页动效">
+          <button type="button" id="gallery-replay" aria-label="重播开场" title="重播开场">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.8 8.8 0 1 1 2.1 8M3.5 4v6h6"/></svg><span>重播开场</span>
+          </button>
+          <button type="button" id="gallery-motion" aria-label="暂停动效" title="暂停动效">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fx-pause" d="M8.5 5.5v13m7-13v13"/><path class="fx-play" d="M7 4.5l12 7.5-12 7.5Z"/></svg>
+            <span>暂停动效</span>
+          </button>
+        </div>
+        <div class="gallery-rule" aria-hidden="true"></div>
+        <p class="gallery-note">候选人展示排名不分先后，为便于查阅，按姓名拼音首字母排序</p>
+      </div>
+    </div>
+  </main>
+  <div id="presentation" inert>
   <div class="ambient" aria-hidden="true">
     <div class="campus-scene" data-scene="0">
       <img class="campus-tower" src="./assets/fudan-guanghua.png" width="599" height="751" alt="" draggable="false">
@@ -57,6 +150,10 @@
       <button type="button" data-award-go="excellent" aria-pressed="false" aria-label="仲尼优秀教育奖，25位教师">优秀教育奖<small>25</small></button>
     </div>
     <div class="header-actions">
+      <button type="button" id="gallery-back" aria-label="返回群像主页" title="返回群像主页">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"/></svg>
+          <span>返回主页</span>
+        </button>
       <button id="directory-toggle" class="directory-toggle" type="button" aria-label="展开教师目录" aria-expanded="false" aria-controls="teacher-directory"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 5h3v3H4zM11 6.5h9M4 11h3v3H4zM11 12.5h9M4 17h3v3H4zM11 18.5h9"/></svg><span class="directory-label">教师目录</span><span class="directory-label-short" aria-hidden="true">目录</span></button>
       <div class="music-player" role="group" aria-label="背景音乐控制">
         <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">
@@ -581,6 +678,7 @@
       </button>
     </nav>
   </footer>
+  </div>
   <dialog id="teacher-directory" class="teacher-directory" aria-labelledby="directory-title">
     <div class="directory-heading"><div><p>复旦大学仲尼教育奖</p><h2 id="directory-title">教师目录</h2></div><button type="button" id="directory-close" aria-label="收起教师目录"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div class="directory-search"><label for="directory-search" class="sr-only">搜索姓名或院系</label><input id="directory-search" type="search" placeholder="搜索姓名或院系" autocomplete="off"><span id="directory-count" aria-live="polite">33位教师</span></div>
