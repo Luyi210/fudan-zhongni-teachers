@@ -1,5 +1,5 @@
 {
-  "release": "20261217-oukai-r32",
+  "release": "20261217-zhuang-r33",
   "date": "2026-12-17",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -10,8 +10,8 @@
     "opacity"
   ],
   "cold_image_wait_max_ms": 320,
-  "web_photo_original_bytes": 26354955,
-  "web_photo_optimized_bytes": 6469032,
+  "web_photo_original_bytes": 26198801,
+  "web_photo_optimized_bytes": 6351396,
   "image_sha256_manifest": {
     "高国希": "3a3fafaa1e5e045557b287b1785d08346dde8bfbd7d26772d890976696744935",
     "葛均波": "30824ea0520a935480309e3797e94f66389297665910ec62258e5e9023dcd0c3",
@@ -45,9 +45,9 @@
     "郁喆隽": "851083798831d50ca94b05cb4c5c339ccb3d8b1be1ddbf0d053488adda8058a5",
     "张奇峰": "a3f8dc8142d7acd5f32392dab06a2f8838b80917c84959cc6c71d3b377bb8932",
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
-    "庄吓海": "a745ac22294f8b915f2a1822d48215a6332a58cc22a02fb0a3d6588cd21ea0cf"
+    "庄吓海": "5cd7cd50f2167cf72899ce01372c5e7b05eeaf5f3575fffb3f64e03fbe3f53d5"
   },
-  "index_sha256": "0d06197c66c92c4b050d06b0448d914a47e149e5aa1dd7a0fac4b47b14aa2ebc",
+  "index_sha256": "40f51e726204b5dae7554a9c17ce3af9ccbd1c4e2507fda07576b0b7fb28c13d",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -213,8 +213,8 @@
     "excellent": "仲尼优秀教育奖院系提名候选人展示·教学名片"
   },
   "photo_delivery": {
-    "original_display_bytes": 6469032,
-    "fast_display_bytes": 2223984,
+    "original_display_bytes": 6351396,
+    "fast_display_bytes": 2144038,
     "preserved_approved_display_assets": 33,
     "embedded_portrait_previews": 33,
     "embedded_directory_avatars": 33,
