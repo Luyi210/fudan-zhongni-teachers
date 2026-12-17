@@ -68,7 +68,7 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .award-ink:not(.ink-ready):not(.ink-missing) .ink-fallback{animation:ink-wait .2s 1.4s forwards}
 @keyframes ink-wait{to{opacity:1}}
 .title-seal{display:block;width:.61em;aspect-ratio:1;margin:.04em 0 0 .125em;flex:none;
-  transform:rotate(-3deg);color:#b02e34;border-radius:15% 12% 14% 12%}
+  transform:rotate(-3deg);border-radius:4% 3% 5% 3%}
 .title-seal svg{display:block;width:100%;height:100%}
 .gallery-heading p{display:flex;align-items:center;gap:1.02em;margin:calc(1.9 * var(--y)) 0 0;
   font:600 min(1.7vw,2.94dvh,35px)/1.45 var(--song);letter-spacing:.29em;color:#345782}
