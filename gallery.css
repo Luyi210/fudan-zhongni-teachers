@@ -397,3 +397,41 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 @media (min-width:941px) and (max-height:690px){
  .gallery-excellent .gallery-section-title{margin-right:clamp(232px,22vw,320px)}
 }
+
+
+/* The sunrise, glint on the gold current and two heading rules share a cycle.
+   Removing .on-air returns the mast to its static artwork. */
+.sun-halo{fill-opacity:0;pointer-events:none}
+.tide-spark{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference) {
+ /* Vary the radius directly. Transforming a nested layer can soften the
+    neighbouring calligraphy on displays with fractional pixel offsets. */
+ .on-air .sun-halo{animation:sun-halo 7.8s .45s ease-in-out infinite}
+ .on-air .tide-spark{
+   offset-path:path('M0 74 C215 133 342 15 700 72');offset-anchor:0 0;
+   animation:tide-spark 7.8s 1.55s linear infinite}
+ .on-air .gallery-section-title::after{
+   background:linear-gradient(90deg,transparent 1%,#dfa75b 38%,#ffdd8f 52%,#edb760 62%,transparent 100%)
+     0 0 / 26% 100% no-repeat,linear-gradient(90deg,#7598c3b0,#9db7d755);
+   animation:gild-rule 7.8s var(--shine-at,4.7s) ease-in-out infinite backwards}
+ .on-air .gallery-excellent{--shine-at:5.12s}
+ .on-air.gallery-intro .gallery-section-title::after{
+   animation:draw-rule 1.7s .5s var(--ease) backwards,
+     gild-rule 7.8s var(--shine-at,4.7s) ease-in-out infinite backwards}
+}
+@keyframes sun-halo{
+ 0%,82%,100%{fill-opacity:0;r:87px}
+ 23%{fill-opacity:.96;r:185px}
+ 48%{fill-opacity:.36;r:199px}
+}
+@keyframes tide-spark{
+ 0%{offset-distance:4%;opacity:0}
+ 10%{opacity:1}
+ 23%{opacity:.75}
+ 33%{opacity:1}
+ 45%,100%{offset-distance:97%;opacity:0}
+}
+@keyframes gild-rule{
+ 0%{background-position:-40% 0,0 0}
+ 25%,100%{background-position:140% 0,0 0}
+}

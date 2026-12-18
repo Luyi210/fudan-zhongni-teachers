@@ -20,39 +20,18 @@
   <link rel="stylesheet" href="./directory.css?v=5dd6a31c5e3c">
   <link rel="stylesheet" href="./smooth-motion.css?v=cecb64735365">
   <link rel="stylesheet" href="./editorial.css?v=19c33f6e863c">
-  <link rel="stylesheet" href="./candidate.css?v=7b95d75631ae">
+  <link rel="stylesheet" href="./candidate.css?v=5441b251490d">
   <link rel="stylesheet" href="./fitted-story.css?v=c52e5fcbe4ed">
   <link rel="stylesheet" href="./filmstrip.css?v=2ef82ed064ac">
   <link rel="stylesheet" href="./teaching-card.css?v=72a8a6b7763f">
-  <link rel="stylesheet" href="./controls.css?v=393975a867e9">
-  <link rel="stylesheet" href="./gallery.css?v=913ed65de373">
+  <link rel="stylesheet" href="./controls.css?v=21ce2b9e1365">
+  <link rel="stylesheet" href="./gallery.css?v=f6bb6386ad91">
   <script src="./gallery.js?v=7ed2697b537b" defer></script>
-  <script src="./profile-ink.js?v=6e91d40b5e00" defer></script>
-  <script src="./app.js?v=0a5807096c76" defer></script>
+  <script src="./profile-ink.js?v=24dd2897f0b0" defer></script>
+  <script src="./app.js?v=a808f63e4dd7" defer></script>
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
 </head>
 <body data-view="gallery" data-award="distinguished">
-  <!-- Recolour the ink in both award headers. Retain the red/white seal and
-       apply the original alpha once, including during the stroke reveal. -->
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
-    <defs>
-      <filter id="award-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feFlood flood-color="var(--award-ink)" result="title"/>
-        <feFlood y="0%" height="29%" flood-color="var(--award-note)" result="note"/>
-        <feColorMatrix in="SourceGraphic" type="matrix" result="seal"
-          values="1 0 0 0 0
-                  0 1 0 0 0
-                  0 0 1 0 0
-                  4 0 0 0 -1.25"/>
-        <feMerge>
-          <feMergeNode in="title"/>
-          <feMergeNode in="note"/>
-          <feMergeNode in="seal"/>
-        </feMerge>
-        <feComposite in2="SourceAlpha" operator="in"/>
-      </filter>
-    </defs>
-  </svg>
   <main id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-wash" aria-hidden="true"></div>
     <div class="gallery-spread">
@@ -68,6 +47,11 @@
           <h1 id="gallery-title" aria-label="复旦仲尼教育奖 · 教学名片 · 二〇二六院系提名候选人">
             <svg class="gallery-inscription" viewBox="0 0 1592 764" aria-hidden="true" focusable="false">
               <defs>
+                <radialGradient id="morning-light">
+                  <stop offset=".32" stop-color="#ffbe4c" stop-opacity=".8"/>
+                  <stop offset=".63" stop-color="#ffcf74" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#ffde98" stop-opacity="0"/>
+                </radialGradient>
                 <linearGradient id="gallery-dawn" x1="68%" y1="3%" x2="39%" y2="100%">
                   <stop stop-color="#ffbd41"/>
                   <stop offset=".58" stop-color="#ffdf9d"/>
@@ -77,6 +61,7 @@
                   <path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
                 </mask>
               </defs>
+              <circle class="sun-halo" cx="522" cy="179" r="165" fill="url(#morning-light)"/>
               <circle class="ink-sun" cx="522" cy="179" r="78" fill="url(#gallery-dawn)"/>
               <g class="ink-title" fill="var(--award-ink)">
                 <g data-glyph="复">
@@ -209,6 +194,10 @@
         </div>
         <svg class="campus-current" viewBox="0 0 700 130" fill="none" preserveAspectRatio="none" aria-hidden="true">
           <defs>
+            <radialGradient id="tide-radiance">
+              <stop stop-color="#ffba49"/><stop offset=".32" stop-color="#ffc453" stop-opacity=".77"/>
+              <stop offset="1" stop-color="#ffcf7e" stop-opacity="0"/>
+            </radialGradient>
             <linearGradient id="tide-ink" x1="0" x2="1" y1="0" y2="0">
               <stop stop-color="#468de0" stop-opacity="0"/><stop offset=".2" stop-color="#508de5" stop-opacity=".31"/>
               <stop offset=".61" stop-color="#1964c3" stop-opacity=".73"/><stop offset=".85" stop-color="#5894e4" stop-opacity=".49"/>
@@ -233,6 +222,11 @@
             <path id="ink-course" stroke="url(#tide-ink)" stroke-width="1.7" pathLength="100" d="M0 93 C153 -14 340 152 700 27"/>
             <path stroke="url(#tide-ink)" opacity=".68" d="M0 103 C145 -13 340 173 700 31"/>
             <path class="tide-thread" stroke="url(#tide-ochre)" stroke-width="1.6" pathLength="100" d="M0 74 C215 133 342 15 700 72"/>
+            <g class="tide-spark">
+              <circle r="24" fill="url(#tide-radiance)"/>
+              <path d="M-16 0Q-2 -1 0 -11Q2 -1 16 0Q2 1 0 11Q-2 1 -16 0Z" fill="#fffce3"/>
+              <circle r="2.8" fill="#fff"/>
+            </g>
             <path class="ink-glint" pathLength="100" stroke="url(#tide-white)" stroke-width="3.4" d="M0 93 C153 -14 340 152 700 27"/>
           </g>
         </svg>
@@ -283,15 +277,76 @@
     <div class="light-ribbon"></div>
     <div class="glow glow-one"></div><div class="glow glow-two"></div><div class="grain"></div>
   </div>
+  <span class="profile-signature" aria-hidden="true">
+    <img src="./assets/fudan-seal.svg?v=342bcdb0c3f2" width="180" height="180" alt="" draggable="false">
+    <img src="./assets/fudan-wordmark.svg?v=5aecc9e2727a" width="320" height="153" alt="" draggable="false">
+  </span>
   <header class="header">
-    <span class="profile-signature" aria-hidden="true">
-      <img src="./assets/fudan-seal.svg?v=342bcdb0c3f2" width="180" height="180" alt="" draggable="false">
-      <img src="./assets/fudan-wordmark.svg?v=5aecc9e2727a" width="320" height="153" alt="" draggable="false">
-    </span>
     <h1 class="brand" id="award-title">
       <span class="profile-lettering">
-        <img data-award="distinguished" src="./assets/title-distinguished.png?v=7c8b4f542a46" width="632" height="123" alt="二〇二六 · 院系提名候选人 复旦·仲尼杰出教育奖 教学名片" draggable="false">
-        <img data-award="excellent" src="./assets/title-excellent.png?v=cadf58bd7a54" width="639" height="131" alt="二〇二六 · 院系提名候选人 复旦·仲尼优秀教育奖 教学名片" draggable="false">
+        <svg class="profile-inscription" viewBox="0 0 1896 369" role="img" focusable="false"
+             aria-label="二〇二六 · 院系提名候选人 复旦·仲尼杰出教育奖 教学名片">
+          <defs>
+            <mask id="profile-nib" maskUnits="userSpaceOnUse" x="-40" y="-40" width="2048" height="1000" mask-type="alpha">
+              <path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/>
+            </mask>
+          </defs>
+          <!-- The two headers share the home page's hand lettering, notes and seal. -->
+          <g class="profile-note" fill="var(--award-note)">
+            <g data-part="year" transform="translate(-908 -482.5) scale(1.063)"></g>
+            <circle cx="486" cy="70" r="5"/>
+            <g data-part="line" transform="translate(-449.5 -602.4) scale(1.073)"></g>
+          </g>
+          <g class="profile-script" fill="var(--award-ink)">
+            <g data-letter="复" transform="translate(1.5 52.5) scale(.65)"></g>
+            <g data-letter="旦" transform="translate(3 52.4) scale(.65)"></g>
+            <g data-glyph="·"><path data-pen="M450 208 Q457 218 462 228" d="M435 215C435 189 474 191 476 217C478 245 433 245 435 215Z"/></g>
+            <g data-letter="仲" transform="translate(101 50) scale(.654)"></g>
+            <g data-letter="尼" transform="translate(101.5 51.4) scale(.654)"></g>
+            <g data-edition="distinguished">
+              <g data-glyph="杰">
+                <path data-pen="M863 181Q877 195 910 180Q950 159 972 163" d="M862 180C882 187 918 161 944 154C955 151 968 150 973 162Q975 168 963 170C936 174 916 195 894 198Q873 201 862 180Z"/>
+                <path data-pen="M916 134Q939 140 935 164L927 219Q925 244 932 252" d="M915 134Q923 125 940 138Q948 143 944 157C942 184 936 228 932 254C923 248 915 231 918 218L926 154C928 145 916 145 915 134Z"/>
+                <path data-pen="M935 178Q922 202 882 231" d="M932 170Q922 192 884 216C875 221 876 238 889 236C899 233 917 207 937 193Z"/>
+                <path data-pen="M938 184Q971 197 952 209L932 223" d="M935 182C955 189 967 188 967 204C967 217 945 226 931 225Q945 214 947 200L933 194Z"/>
+                <path data-pen="M898 247Q882 258 867 272" d="M899 246Q886 260 868 273C859 280 860 255 869 252Q876 257 899 246Z"/>
+                <path data-pen="M899 243Q915 262 932 251" d="M899 242Q915 254 932 250C929 269 901 269 899 242Z"/>
+                <path data-pen="M931 251Q942 261 973 254" d="M928 249C944 256 958 249 977 248L977 264C957 257 938 274 928 249Z"/>
+                <path data-pen="M973 245Q999 257 999 271" d="M973 243C989 244 1005 255 1006 268Q1006 277 991 275C981 274 984 264 963 261Q972 254 973 243Z"/>
+              </g>
+              <g data-glyph="出">
+                <path data-pen="M1041 172Q1061 183 1049 222Q1053 233 1072 219L1116 206" d="M1039 171C1059 179 1067 186 1063 212C1080 209 1097 198 1115 199L1111 221C1091 220 1070 230 1050 237C1038 236 1033 226 1042 212Q1053 182 1039 171Z"/>
+                <path data-pen="M1112 174Q1131 185 1117 204L1100 222" d="M1110 172C1126 174 1141 189 1133 200L1110 222Q1101 228 1096 215Q1122 196 1110 172Z"/>
+                <path data-pen="M1076 136Q1096 144 1088 186L1081 267" d="M1075 136C1080 129 1102 143 1099 156Q1099 199 1091 263L1072 271C1078 220 1083 172 1078 145Z"/>
+                <path data-pen="M1051 230L1045 274Q1046 285 1065 271Q1099 256 1126 257" d="M1049 229C1049 244 1040 257 1034 269C1027 289 1049 298 1060 284Q1094 262 1124 265L1126 248Q1104 246 1058 265C1065 239 1055 235 1049 229Z"/>
+                <path data-pen="M1116 234Q1133 253 1132 278" d="M1115 232Q1146 245 1138 271C1136 286 1127 279 1121 268Q1117 259 1115 232Z"/>
+              </g>
+            </g>
+            <g data-edition="excellent" transform="translate(0 -24)">
+              <g data-glyph="优">
+                <path data-pen="M891 168Q910 183 899 199Q879 228 862 252" d="M890 167C897 180 896 181 886 195C876 208 871 223 859 231Q854 235 860 251Q863 258 871 249C884 237 886 221 910 201Q919 192 911 181Q902 170 890 167Z"/>
+                <path data-pen="M879 229Q890 244 888 258T887 291Q887 302 893 310" d="M876 228Q884 229 895 245C896 257 892 289 894 306Q894 315 886 306Q876 296 879 279C880 256 882 245 875 240Z"/>
+                <path data-pen="M894 245C924 239 958 188 987 215" d="M892 245C924 229 949 199 963 199C976 198 993 207 986 218C982 221 971 218 960 224Q938 236 928 250C918 250 901 248 892 245Z"/>
+                <path data-pen="M930 182Q941 156 949 177C965 206 927 275 912 292" d="M930 183Q934 156 947 167C975 189 937 269 916 291Q911 296 909 288Q907 279 915 269C932 239 944 201 944 178Q943 166 930 183Z"/>
+                <path data-pen="M958 237C954 259 916 300 966 299Q1006 300 991 267" d="M950 242Q957 232 963 240C970 251 949 268 950 285Q951 294 979 290C987 289 991 286 991 266C997 272 994 282 1004 294Q1012 307 976 307C944 309 929 298 938 269Z"/>
+                <path data-pen="M976 176Q993 178 994 194" d="M976 176C981 170 992 176 997 183C1003 193 991 199 983 194Q978 191 976 176Z"/>
+              </g>
+              <g data-glyph="秀">
+                <path data-pen="M1092 148Q1125 160 1090 170L1044 188" d="M1092 148C1108 144 1123 160 1117 170Q1115 173 1103 174C1088 177 1064 191 1044 189C1042 187 1049 184 1054 181Q1092 156 1092 148Z"/>
+                <path data-pen="M1019 216Q1033 223 1074 205Q1113 184 1127 190" d="M1018 216Q1030 215 1069 198C1083 193 1110 176 1120 181Q1126 185 1128 190C1126 196 1116 193 1104 199C1072 211 1035 245 1018 216Z"/>
+                <path data-pen="M1079 178Q1093 180 1091 196L1091 238" d="M1075 176Q1096 169 1101 182C1104 195 1095 214 1100 230L1087 239C1090 218 1079 218 1083 192Q1083 183 1075 176Z"/>
+                <path data-pen="M1091 202Q1074 222 1043 249L1035 262" d="M1077 200Q1070 217 1035 243Q1026 251 1033 262C1038 270 1068 234 1082 224Q1097 213 1094 196Z"/>
+                <path data-pen="M1095 210Q1126 205 1146 219" d="M1094 207C1110 206 1132 203 1144 213Q1151 225 1133 220Q1107 210 1094 211Z"/>
+                <path data-pen="M1058 272Q1081 237 1103 236Q1121 236 1109 260L1106 270Q1146 266 1126 294Q1115 310 1088 320" d="M1057 272C1051 261 1085 238 1089 227C1099 221 1124 228 1125 239Q1125 245 1115 262C1168 279 1134 314 1091 322Q1080 321 1102 306C1132 286 1136 275 1108 275C1092 276 1106 256 1109 242C1099 238 1065 278 1057 272Z"/>
+                <path data-pen="M1100 240Q1080 261 1065 311" d="M1087 242Q1101 221 1109 239C1081 262 1085 298 1067 311Q1062 314 1057 301C1056 294 1076 264 1087 242Z"/>
+              </g>
+            </g>
+            <g data-letter="教" transform="translate(1076 -207.7) scale(.75)"></g>
+            <g data-letter="育" transform="translate(1033 -207.7) scale(.75)"></g>
+            <g data-letter="奖" transform="translate(992 -206) scale(.75)"></g>
+          </g>
+          <g class="profile-seal"><g data-part="seal"></g></g>
+        </svg>
       </span>
     </h1>
     <div class="award-switcher" id="award-switcher" role="group" aria-label="选择奖项">

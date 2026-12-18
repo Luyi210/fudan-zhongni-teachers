@@ -456,6 +456,7 @@
     state.award = award;
     state.index = state.positions[award] = index;
     document.body.dataset.award = award;
+    titleInk?.select(award);
     document.title = displayTitles[award];
     stage.setAttribute('aria-label', `${awards[award]}教师介绍展示`);
     allCards.forEach(el => { el.hidden = el.dataset.award !== award; });
