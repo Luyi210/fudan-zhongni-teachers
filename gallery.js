@@ -39,12 +39,15 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
   const replay=document.getElementById('gallery-replay');
   const toggle=document.getElementById('gallery-motion');
   const mast=sheet.querySelector('.gallery-mast');
+  const homeInk=window.createGalleryInk?.(mast.querySelector('#gallery-title'), reduceMotion);
   let moving=!reduceMotion.matches;
   let pointerFrame=0, focusedFrame=null;
 
   // Start the entrance and the rolling wave on one CSS timeline. The buttons
   // stay fixed in the grid so a moving portrait is always easy to click.
   function runGallery(opening=false) {
+    if (opening && moving) homeInk?.play();
+    else homeInk?.finish();
     const label=moving?'暂停动效':'继续动效';
     toggle.setAttribute('aria-label',label);
     toggle.title=label;
@@ -263,6 +266,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
     const {card,bio}=prepare(tile.dataset.award, Number(tile.dataset.index));
     revealProfile();
     await flip(tile,card,false,sourceRect);
+    homeInk?.finish();
     sheet.classList.remove('gallery-intro','on-air');
     deck.inert=false;
     state.busy=false;

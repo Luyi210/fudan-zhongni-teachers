@@ -1,6 +1,9 @@
 // Stroke guides follow the supplied ink. Each line is a brush diameter, then x,y
 // points on a 632 x 123 sheet. Width varies with the original calligraphic hand.
-window.createProfileInk = function createProfileInk(lettering, motion) {
+window.createProfileInk = (node, motion) => createInkWriter(node, motion, false);
+window.createGalleryInk = (node, motion) => createInkWriter(node, motion, true);
+
+function createInkWriter(lettering, motion, home) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx || !lettering) return null;
@@ -114,25 +117,39 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
 
   // The two scans share a baseline except for 优、秀 and the offset of the seal.
   const edges = [0,71,133,170,229,282,340,385,445,492,554];
+  // Bounds in the two-line homepage scan, followed by the scale and
+  // translation mapping the pen guides to each character.
+  const homepage = [
+    [0, 82, 0, 101, 1.14, 0, -19],
+    [82, 158, 0, 101, 1.14, 0, -19],
+    [158, 224, 0, 101, 1.14, -37, -19],
+    [224, 284, 0, 101, 1.14, -37, -19],
+    [0, 92, 101, 80, 1, -358, 69],
+    [92, 155, 101, 80, 1, -346, 69],
+    [155, 225, 101, 80, 1, -330, 69]
+  ];
   const snapshots = new Map();
   function inscription(award) {
     if (snapshots.has(award)) return snapshots.get(award);
     const excellent = award === 'excellent';
-    const text = excellent ? '复旦·仲尼优秀教育奖' : '复旦·仲尼杰出教育奖';
+    const text = home ? '复旦仲尼教育奖' : excellent ? '复旦·仲尼优秀教育奖' : '复旦·仲尼杰出教育奖';
     let elapsed = 0;
     const letters = Array.from(text, (glyph, index) => {
       const begin = elapsed;
-      const y = excellent && !'优秀'.includes(glyph) ? 8 : 0;
+      const [left, right, top, height, scale, dx, dy] = home ? homepage[index] :
+        [edges[index], edges[index + 1], 36, 85, 1, 0, excellent && !'优秀'.includes(glyph) ? 8 : 0];
       const lines = guides[glyph].map(([width, x, y0, ...points]) => {
         const path = new Path2D();
-        path.moveTo(x, y0 + y);
+        path.moveTo(x * scale + dx, y0 * scale + dy);
         let length = 0;
         for (let i = 0; i < points.length; i += 2) {
           const nx = points[i], ny = points[i + 1];
           length += Math.hypot(nx - x, ny - y0);
-          path.lineTo(nx, ny + y);
+          path.lineTo(nx * scale + dx, ny * scale + dy);
           x = nx; y0 = ny;
         }
+        length *= scale;
+        width *= scale;
         const start = elapsed;
         // Long sweeps carry more momentum than a short dot or a turn.
         const duration = 19 + Math.sqrt(length) * 5.8;
@@ -140,7 +157,7 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
         return {path, width, length, start, duration};
       });
       elapsed += 35;
-      return {begin, end: elapsed, lines, left: edges[index], right: edges[index + 1]};
+      return {begin, end: elapsed, lines, left, right, top, height};
     });
     const result = {letters, duration: elapsed, shift: excellent ? -10 : 0,
       stamp: excellent ? [560, 50] : [554, 35]};
@@ -152,7 +169,7 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
   function brush(letter, time) {
     ctx.save();
     ctx.beginPath();
-    ctx.rect(letter.left, 36, letter.right - letter.left, 85);
+    ctx.rect(letter.left, letter.top, letter.right - letter.left, letter.height);
     ctx.clip();
     for (const line of letter.lines) {
       if (time <= line.start) break;
@@ -164,7 +181,7 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
     }
     // Wet ink spreads into fine gaps within a connected cursive character.
     ctx.globalAlpha = clamp(1 - (letter.end - time) / 42);
-    ctx.fillRect(letter.left, 36, letter.right - letter.left, 85);
+    ctx.fillRect(letter.left, letter.top, letter.right - letter.left, letter.height);
     ctx.restore();
   }
 
@@ -209,6 +226,68 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
     }
   }
 
+  // The original sun and 旦 share pixels. A disc rises behind the first
+  // strokes, then the source art takes over seamlessly as 旦 is completed.
+  function sunrise(t) {
+    const rise = 1 - (1 - clamp((t + .09) / .27)) ** 3;
+    if (!rise) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.globalAlpha = rise;
+    ctx.translate(130.5, 44.8 + 11 * (1 - rise));
+    const gold = ctx.createLinearGradient(6, -19, -3, 19);
+    gold.addColorStop(0, '#f5b94c');
+    gold.addColorStop(.58, '#ffdc93');
+    gold.addColorStop(1, '#fff9e7');
+    ctx.fillStyle = gold;
+    ctx.beginPath();
+    ctx.arc(0, 0, 19.5 * (.72 + .28 * rise), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const year = [225, 251, 272, 295, 322];
+  const caption = [225, 251, 272, 294, 315, 338, 360, 390];
+  function revealLine(edges, y, height, time) {
+    for (let i = 0; i < edges.length - 1; i++) {
+      ctx.globalAlpha = clamp((time - i * .023) / .085);
+      ctx.fillRect(edges[i], y, edges[i + 1] - edges[i], height);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawGallery(image, spec, t) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const time = t * spec.duration;
+    for (const letter of spec.letters) {
+      if (time <= letter.begin) break;
+      if (time < letter.end) {
+        brush(letter, time);
+        break;
+      }
+      ctx.fillRect(letter.left, letter.top, letter.right - letter.left, letter.height);
+    }
+    revealLine(year, 108, 35, t - .84);
+    revealLine(caption, 143, 38, t - .91);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.drawImage(image, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    if (time < spec.letters[1].end) sunrise(t);
+
+    const press = clamp((t - 1.075) / .185);
+    if (press) {
+      ctx.save();
+      const depth = (1 - press) ** 4;
+      const scale = 1 + .38 * depth - .065 * Math.sin(Math.PI * press);
+      ctx.globalAlpha = Math.min(1, press * 3.2);
+      ctx.translate(311.5, 55 - 6 * depth);
+      ctx.rotate(-.105 * depth);
+      ctx.scale(scale, scale);
+      ctx.drawImage(image, 284, 24, 55, 62, -27.5, -31, 55, 62);
+      ctx.restore();
+    }
+  }
+
   let frame = 0, loading, pending;
   function finish() {
     cancelAnimationFrame(frame);
@@ -220,18 +299,19 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
   function start() {
     const {image, award, mode} = pending;
     if (!image.naturalWidth || document.hidden || motion.matches ||
-        document.body.dataset.award !== award) return;
+        (home ? document.body.dataset.view !== 'gallery' : document.body.dataset.award !== award)) return;
     const spec = inscription(award);
     canvas.width = image.naturalWidth;
     canvas.height = image.naturalHeight;
     ctx.lineJoin = ctx.lineCap = 'round';
     const repeat = mode === 'slide';
-    const duration = repeat ? 2250 : 3250;
-    const begin = performance.now() + (mode === 'open' ? 820 : repeat ? 210 : 360);
+    const duration = home ? 2820 : repeat ? 2250 : 3250;
+    const begin = performance.now() + (home ? 245 : mode === 'open' ? 820 : repeat ? 210 : 360);
     function paint(now) {
       const t = (now - begin) / duration;
-      if (t >= 1.125) { finish(); return; }
-      if (t >= -.115 || !frame) draw(image, spec, t, repeat);
+      if (t >= (home ? 1.26 : 1.125)) { finish(); return; }
+      if (home) drawGallery(image, spec, t);
+      else if (t >= -.115 || !frame) draw(image, spec, t, repeat);
       frame = requestAnimationFrame(paint);
     }
     paint(performance.now());
@@ -242,7 +322,7 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
     if (mode === 'slide' && pending?.award === award && frame) return;
     finish();
     if (motion.matches || document.hidden || !window.Path2D) return;
-    const image = lettering.querySelector('img[data-award="' + award + '"]');
+    const image = home ? lettering.querySelector('.gallery-inscription') : lettering.querySelector('img[data-award="' + award + '"]');
     pending = {image, award, mode};
     if (image.complete) start();
     else {
@@ -253,4 +333,4 @@ window.createProfileInk = function createProfileInk(lettering, motion) {
   motion.addEventListener('change', finish);
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
   return {play, finish};
-};
+}

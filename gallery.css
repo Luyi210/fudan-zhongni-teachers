@@ -48,22 +48,22 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .gallery-scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(124deg,#fff 25%,#d8e6f9 61%,#7cabe6 92%);mix-blend-mode:screen}
 .gallery-scenery::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 69% at 64% 90%,#b4d2efbd,transparent 90%)}
 .gallery-birds{pointer-events:none;position:absolute;right:28%;top:9%;width:14%;height:auto;opacity:.46;color:#426fa3}
-.gallery-heading{width:100%;margin-block:auto;padding-block:calc(2.55 * var(--y)) calc(2.75 * var(--y));position:relative}
-.gallery-heading h1{position:relative;display:flex;align-items:center;white-space:nowrap;margin:0;
-  font:900 min(5.45vw,9.6dvh,115px)/1.22 var(--song);
-  color:#0c397b;letter-spacing:.036em;--ink-width:min(6.18em,calc(100% - .77em))}
-/* Keep the date centered over 复旦, including when the whole inscription is width-limited. */
-.award-year{position:absolute;display:block;bottom:calc(100% + .04em);height:auto;
- left:calc(var(--ink-width) * .023);width:calc(var(--ink-width) * .244);color:#214979}
-/* The finished inscription and its intro share one set of stroke outlines. */
-.award-ink{display:block;flex:none;width:var(--ink-width);aspect-ratio:2172 / 466;pointer-events:none}
-.award-script{display:block;width:100%;height:100%}
-.title-seal{display:block;width:.61em;aspect-ratio:1;margin:.04em 0 0 .125em;flex:none;
-  transform:rotate(-3deg);border-radius:4% 3% 5% 3%}
-.title-seal svg{display:block;width:100%;height:100%}
-.gallery-heading p{display:flex;align-items:center;gap:1.02em;margin:calc(1.9 * var(--y)) 0 0;
-  font:600 min(1.7vw,2.94dvh,35px)/1.45 var(--song);letter-spacing:.29em;color:#345782}
-.gallery-heading p::before{content:"";width:2.12em;height:2px;background:var(--red)}
+.gallery-heading{position:relative;width:100%;flex:1;min-height:0;container-type:size}
+#gallery-title{
+ position:absolute;top:42%;left:47%;transform:translate(-50%,-50%);
+ margin:0;width:96%;width:min(100%,194cqh,640px);aspect-ratio:398/191;
+ isolation:isolate;pointer-events:none
+}
+.gallery-inscription,#gallery-title canvas{display:block;width:100%;height:auto}
+#gallery-title canvas{display:none;position:absolute;inset:0}
+@media screen and (prefers-reduced-motion:no-preference){
+ /* The scan may arrive before the deferred scripts. Avoid flashing the
+    complete inscription first, with a static fallback if scripts fail. */
+ @keyframes wait-for-ink{from{opacity:0}to{opacity:1}}
+ #gallery-title .gallery-inscription:only-child{animation:wait-for-ink .2s 2.4s backwards}
+ #gallery-title.is-writing canvas{display:block}
+ #gallery-title.is-writing .gallery-inscription{opacity:0}
+}
 #gallery-tools{grid-column:2;grid-row:1;justify-self:end;align-self:start;
  z-index:4;display:flex;align-items:center;gap:clamp(15px,1.4vw,27px);height:clamp(37px,5dvh,62px)}
 #gallery-tools .music-player{gap:10px}
@@ -194,18 +194,15 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-spread{display:flex;flex-direction:column;width:min(89.5vw,780px);height:auto;min-height:100dvh;
  margin:0 auto;padding-block:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
  .gallery-spread::after{display:none}
- .gallery-mast{min-height:clamp(208px,40vw,315px)}
+ .gallery-mast{height:max(clamp(208px,40vw,315px),calc(min(27.09vw,204px) + 13vw));flex:none}
  .gallery-brand{height:clamp(32px,6.6vw,50px);gap:8px}
  #gallery-tools{position:absolute;right:0;top:max(22px,env(safe-area-inset-top));height:clamp(32px,6.6vw,50px)}
  #gallery-tools .music-player{margin:0}
  #gallery-tools .music-volume{display:none}
  #gallery-tools button{min-height:44px;min-width:40px;}
- .gallery-heading{margin-block:auto;padding:5.8vw 0 4.6vw;}
- .gallery-heading h1{font-size:clamp(36px,9.25vw,69px);--ink-width:min(7.95em,calc(100% - 1em))}
- .title-seal{width:.79em;margin-left:.15em}
- .gallery-heading p{font-size:clamp(16px,3.25vw,25px);margin-top:2.6vw;letter-spacing:.24em;}
+ #gallery-title{top:44%;left:49%;width:min(100%,199cqh,516px)}
  .gallery-scenery{inset:4% -6% -3% -15%}
- .gallery-birds{top:19%;right:25%;width:13%}
+ .gallery-birds{top:17%;right:8%;width:12%}
  .gallery-section-title,.gallery-excellent .gallery-section-title{margin:0 0 3.2vw;min-height:0;}
  .gallery-section-title h2{font-size:clamp(21px,4.8vw,28px)}
  .group-count{font-size:13px}.group-count b{font-size:clamp(20px,4vw,25px)}
@@ -228,15 +225,14 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  #gallery-tools #fullscreen{padding-left:6px}
  #gallery-tools{gap:7px}
  #gallery-tools #fullscreen::after{display:none}
- .gallery-birds{top:25%}
+ .gallery-birds{top:18%;right:6%}
  .gallery-section-title,.gallery-excellent .gallery-section-title{margin-bottom:4vw}
  .gallery-excellent{margin-top:8vw}
  .gallery-award{--row-gap:4.2vw}
 }
 @media(max-width:350px){
- .gallery-heading h1{font-size:33px}
  .gallery-name,.gallery-distinguished .gallery-name{font-size:13px;letter-spacing:.05em}
- .gallery-mast{min-height:180px}
+ .gallery-mast{height:180px}
 }
 
 /* These tiny controls stay separate from the music and the profile autoplay. */
@@ -258,9 +254,6 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .campus-current{display:block;position:absolute;bottom:-.5%;width:125%;height:30%;left:-17%;
  opacity:.84;pointer-events:none;overflow:visible;z-index:-1}
 .ink-glint{stroke-dasharray:12 88;stroke-dashoffset:13;stroke-linecap:round;opacity:0}
-.title-seal{position:relative;transform-origin:50% 50%}
-.title-seal::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:1px solid #b84b47;opacity:0}
-.gallery-heading p::before{transform-origin:left}
 .gallery-section-title::after,.gallery-rule{transform-origin:left}
 .gallery-layer::after{content:"";position:absolute;inset:-1px;opacity:0;
  border-radius:inherit;pointer-events:none;box-shadow:0 13px 22px -7px #153b8873,0 0 0 1px #84b5f9a6,
@@ -309,19 +302,6 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 @keyframes sheet-sweep{
  0%{transform:translateX(-42%);opacity:0}40%,60%{opacity:.86}100%{transform:translateX(42%);opacity:0}
 }
-@keyframes ou-write{
- from{opacity:0;clip-path:inset(var(--entry))}
- 27%{opacity:1}
- to{opacity:1;clip-path:inset(0)}
-}
-@keyframes year-ink{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes impress{
- 0%{opacity:0;transform:scale(2.1) rotate(-17deg)}
- 55%{opacity:1;transform:scale(.91) rotate(-3deg)}
- 76%{transform:scale(1.045) rotate(-3deg)}
- 100%{transform:scale(1) rotate(-3deg)}
-}
-@keyframes seal-echo{0%{opacity:.89;transform:scale(.99)}100%{opacity:0;transform:scale(1.66)}}
 @keyframes draw-rule{from{transform:scaleX(0);opacity:.05}to{transform:scaleX(1);opacity:1}}
 @keyframes caption-in{from{opacity:0;transform:translate3d(-1.1em,0,0)}to{opacity:1;transform:none}}
 @keyframes name-in{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
@@ -379,19 +359,6 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .on-air .tide-far,.on-air .tide-near{transform-origin:50% 52%;animation:current-far 4.4s ease-in-out infinite alternate}
  .on-air .tide-near{animation-name:current-near;animation-duration:4.9s}
  .on-air .ink-glint{animation:course-glint 3.45s infinite ease-in-out}
- .gallery-intro .ou-char path{
-  --entry:0 100% 0 0;
-  animation:ou-write .123s cubic-bezier(.23,.38,.56,.97) var(--beat) backwards}
- .gallery-intro .ou-char .pen-d{--entry:0 0 100% 0}
- .gallery-intro .ou-char .pen-l{--entry:0 0 0 100%}
- .gallery-intro .award-year path{animation:year-ink .72s .09s var(--ease) backwards}
- .gallery-intro .award-year path:nth-of-type(2){animation-delay:.19s}
- .gallery-intro .award-year path:nth-of-type(3){animation-delay:.29s}
- .gallery-intro .award-year path:nth-of-type(4){animation-delay:.39s}
- .gallery-intro .title-seal{animation:impress .68s 1.62s cubic-bezier(.23,.67,.23,1) backwards}
- .gallery-intro .title-seal::before{animation:seal-echo .86s 1.92s ease-out}
- .gallery-intro .gallery-heading p{animation:caption-in 1.22s .94s var(--ease) backwards}
- .gallery-intro .gallery-heading p::before{animation:draw-rule 1s .96s var(--ease) backwards}
  .gallery-intro .gallery-scenery img{animation:campus-dawn 2.25s var(--ease) backwards,sky-breathe 9s 2.25s ease-in-out infinite alternate}
  .gallery-intro .campus-current{transform-origin:0 50%;animation:sweep-in 2.2s .58s var(--ease) backwards}
  .gallery-intro .gallery-section-title{animation:caption-in .94s .21s var(--ease) backwards}
