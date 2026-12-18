@@ -1,5 +1,5 @@
 {
-  "release": "20261218-ink-r37",
+  "release": "20261218-tang-r38",
   "date": "2026-12-18",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "5cd7cd50f2167cf72899ce01372c5e7b05eeaf5f3575fffb3f64e03fbe3f53d5"
   },
-  "index_sha256": "4d0fdce861cb5affaba8c1adb8bcbdba78734c2e2a56cf28ff74f57986eacc25",
+  "index_sha256": "9930f52d10ab9a7d6e1e33e574adf6f06b4f46273517c395234fdf9046b9a2fd",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -266,5 +266,8 @@
     "script_sha256": "6e91d40b5e0069092de6c817394cd2f7981cd5f8dde6b4a2bd373982ae8a3915",
     "preserves_uploaded_titles": true,
     "reduced_motion": true
+  },
+  "copy_source_sha256_by_teacher": {
+    "唐荣堂": "917cacd2a7676aaadff2afb03c9f3f97c8ecf15cd04c93e1a10b404219ecd136"
   }
 }
