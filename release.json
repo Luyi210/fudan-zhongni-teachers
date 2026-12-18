@@ -1,6 +1,6 @@
 {
-  "release": "20261217-zhuang-r33",
-  "date": "2026-12-17",
+  "release": "20261218-titles-r34",
+  "date": "2026-12-18",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "5cd7cd50f2167cf72899ce01372c5e7b05eeaf5f3575fffb3f64e03fbe3f53d5"
   },
-  "index_sha256": "40f51e726204b5dae7554a9c17ce3af9ccbd1c4e2507fda07576b0b7fb28c13d",
+  "index_sha256": "89659c694047054ac844d4c947c6e0099c282722debda16936bb386ff5e8348c",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -209,8 +209,8 @@
     "Scope and deduplicate parallax updates to three visual layers"
   ],
   "candidate_headings": {
-    "distinguished": "仲尼杰出教育奖院系提名候选人展示·教学名片",
-    "excellent": "仲尼优秀教育奖院系提名候选人展示·教学名片"
+    "distinguished": "二〇二六 · 院系提名候选人 复旦·仲尼杰出教育奖 教学名片",
+    "excellent": "二〇二六 · 院系提名候选人 复旦·仲尼优秀教育奖 教学名片"
   },
   "photo_delivery": {
     "original_display_bytes": 6351396,
@@ -225,7 +225,7 @@
     "music_preload": "none"
   },
   "controls": {
-    "brand": "Fudan University vector seal and bilingual wordmark",
+    "brand": "Award-specific 2026 title and seal on teacher profiles",
     "audio": "header next to autoplay",
     "navigation": "previous and next with current and total",
     "motto": "left footer",
@@ -254,5 +254,9 @@
     "wordmark_style": "欧体楷书风格 · 逐笔绘制",
     "wordmark_format": "inline SVG",
     "wordmark_strokes": 53
+  },
+  "profile_title_sha256": {
+    "distinguished": "7c8b4f542a46c9d24456981d95fd55ccb82f3d9f94e2f5842eb73c06576fffd7",
+    "excellent": "cadf58bd7a5401aa0aae46bd3067b9b9b6443fc95d66effa399a9889618c7889"
   }
 }

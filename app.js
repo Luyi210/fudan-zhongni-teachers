@@ -15,16 +15,6 @@
     distinguished: '仲尼杰出教育奖院系提名候选人展示·教学名片',
     excellent: '仲尼优秀教育奖院系提名候选人展示·教学名片',
   };
-  function updateDisplayTitle(award) {
-    const [main, detail] = displayTitles[award].split('·');
-    const title = document.querySelector('#award-title');
-    const mainSpan = document.createElement('span');
-    mainSpan.className = 'candidate-title-main'; mainSpan.textContent = main;
-    const detailSpan = document.createElement('span');
-    detailSpan.className = 'candidate-title-detail'; detailSpan.textContent = '·' + detail;
-    title.replaceChildren(mainSpan, detailSpan);
-    document.title = displayTitles[award];
-  }
   let cards = allCards.filter(el => el.dataset.award === 'distinguished');
   let portraits = cards.map(el => el.querySelector('.portrait'));
   let bios = allBios.filter(el => el.dataset.award === 'distinguished');
@@ -465,7 +455,7 @@
     state.award = award;
     state.index = state.positions[award] = index;
     document.body.dataset.award = award;
-    updateDisplayTitle(award);
+    document.title = displayTitles[award];
     stage.setAttribute('aria-label', `${awards[award]}教师介绍展示`);
     allCards.forEach(el => { el.hidden = el.dataset.award !== award; });
     allDots.forEach(el => { el.hidden = el.dataset.award !== award; });
