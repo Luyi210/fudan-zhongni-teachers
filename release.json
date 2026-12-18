@@ -1,5 +1,5 @@
 {
-  "release": "20261218-home-r36",
+  "release": "20261218-ink-r37",
   "date": "2026-12-18",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
     "庄吓海": "5cd7cd50f2167cf72899ce01372c5e7b05eeaf5f3575fffb3f64e03fbe3f53d5"
   },
-  "index_sha256": "e041a221f6544c89c64223e902d9b64820fb39d0cab1c8fbb3d55c02e938846b",
+  "index_sha256": "4d0fdce861cb5affaba8c1adb8bcbdba78734c2e2a56cf28ff74f57986eacc25",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -248,19 +248,22 @@
     "pause": true,
     "prefers_reduced_motion": true,
     "wordmark": "复旦仲尼教育奖",
-    "wordmark_sha256": "ca7a9c777f24229b37a93527ab7a033401ed9a3c081f8fc1ddc08332cb2be78f",
+    "wordmark_sha256": "080b8cba646122626969ceb9774a644affc9fe4e7391b647dba9f496fb677c45",
     "year": "二〇二六",
     "seal": "教学名片",
-    "wordmark_style": "两行墨书与金色朝日",
-    "wordmark_format": "PNG",
-    "intro": "Sunrise, brush strokes, year and candidate line, seal impression"
+    "wordmark_style": "两行矢量墨书与金色朝日",
+    "wordmark_format": "inline SVG",
+    "intro": "Sunrise, brush strokes, year and candidate line, seal impression",
+    "wordmark_source_sha256": "ca7a9c777f24229b37a93527ab7a033401ed9a3c081f8fc1ddc08332cb2be78f",
+    "writing_ms": 4500,
+    "stroke_count": 55
   },
   "profile_title_sha256": {
     "distinguished": "7c8b4f542a46c9d24456981d95fd55ccb82f3d9f94e2f5842eb73c06576fffd7",
     "excellent": "cadf58bd7a5401aa0aae46bd3067b9b9b6443fc95d66effa399a9889618c7889"
   },
   "profile_ink": {
-    "script_sha256": "94504c3e30a1fc0c5166d6139a9f9f94cbd83675753ed1720d89ffde197c7916",
+    "script_sha256": "6e91d40b5e0069092de6c817394cd2f7981cd5f8dde6b4a2bd373982ae8a3915",
     "preserves_uploaded_titles": true,
     "reduced_motion": true
   }

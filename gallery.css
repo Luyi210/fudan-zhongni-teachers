@@ -54,15 +54,11 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  margin:0;width:96%;width:min(100%,194cqh,640px);aspect-ratio:398/191;
  isolation:isolate;pointer-events:none
 }
-.gallery-inscription,#gallery-title canvas{display:block;width:100%;height:auto}
-#gallery-title canvas{display:none;position:absolute;inset:0}
+.gallery-inscription{display:block;width:100%;height:auto}
 @media screen and (prefers-reduced-motion:no-preference){
- /* The scan may arrive before the deferred scripts. Avoid flashing the
-    complete inscription first, with a static fallback if scripts fail. */
+ /* Keep the full title available if deferred scripts fail to arrive. */
  @keyframes wait-for-ink{from{opacity:0}to{opacity:1}}
- #gallery-title .gallery-inscription:only-child{animation:wait-for-ink .2s 2.4s backwards}
- #gallery-title.is-writing canvas{display:block}
- #gallery-title.is-writing .gallery-inscription{opacity:0}
+ #gallery-title:not(.ink-ready) .gallery-inscription{animation:wait-for-ink .2s 2.4s backwards}
 }
 #gallery-tools{grid-column:2;grid-row:1;justify-self:end;align-self:start;
  z-index:4;display:flex;align-items:center;gap:clamp(15px,1.4vw,27px);height:clamp(37px,5dvh,62px)}
