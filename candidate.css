@@ -1,5 +1,9 @@
 /* Keep the exact candidate title and ordering note readable at every width. */
-:root { --candidate-header-height: 112px; }
+:root {
+  --candidate-header-height: 112px;
+  --award-ink: #164b89;
+  --award-note: #365f8a;
+}
 .header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
@@ -26,6 +30,7 @@
   color: #234a75;
 }
 .profile-lettering {
+  filter: url("#award-ink");
   position: relative;
   flex: none;
   width: min(100%, clamp(410px, 41vw, 540px));

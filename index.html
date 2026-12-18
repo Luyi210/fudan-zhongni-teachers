@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="./directory.css?v=5dd6a31c5e3c">
   <link rel="stylesheet" href="./smooth-motion.css?v=cecb64735365">
   <link rel="stylesheet" href="./editorial.css?v=19c33f6e863c">
-  <link rel="stylesheet" href="./candidate.css?v=b3b81241b595">
+  <link rel="stylesheet" href="./candidate.css?v=7b95d75631ae">
   <link rel="stylesheet" href="./fitted-story.css?v=c52e5fcbe4ed">
   <link rel="stylesheet" href="./filmstrip.css?v=2ef82ed064ac">
   <link rel="stylesheet" href="./teaching-card.css?v=72a8a6b7763f">
@@ -32,6 +32,27 @@
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
 </head>
 <body data-view="gallery" data-award="distinguished">
+  <!-- Recolour the ink in both award headers. Retain the red/white seal and
+       apply the original alpha once, including during the stroke reveal. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="award-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feFlood flood-color="var(--award-ink)" result="title"/>
+        <feFlood y="0%" height="29%" flood-color="var(--award-note)" result="note"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" result="seal"
+          values="1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                  4 0 0 0 -1.25"/>
+        <feMerge>
+          <feMergeNode in="title"/>
+          <feMergeNode in="note"/>
+          <feMergeNode in="seal"/>
+        </feMerge>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
   <main id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-wash" aria-hidden="true"></div>
     <div class="gallery-spread">
@@ -57,7 +78,7 @@
                 </mask>
               </defs>
               <circle class="ink-sun" cx="522" cy="179" r="78" fill="url(#gallery-dawn)"/>
-              <g class="ink-title" fill="#2e2623">
+              <g class="ink-title" fill="var(--award-ink)">
                 <g data-glyph="复">
                   <path data-pen="M161 122Q216 144 142 196" d="M158 122C180 122 201 136 201 153C201 166 155 195 142 205Q131 187 140 171C155 159 172 143 167 134Z"/>
                   <path data-pen="M137 186Q178 166 235 154L266 154" d="M138 176C170 158 199 154 226 142C246 133 263 138 269 152C273 163 252 169 232 172C192 179 165 188 141 205Z"/>
@@ -128,13 +149,13 @@
                   <path data-pen="M778 614Q815 625 827 661" d="M776 612Q833 618 832 663C816 676 796 641 776 612Z"/>
                 </g>
               </g>
-              <g class="ink-note" fill="#4c4433" aria-label="二〇二六">
+              <g class="ink-note" fill="var(--award-note)" aria-label="二〇二六">
                 <path d="M936 502Q937 498 942 499Q955 501 971 500Q977 500 977 503Q977 507 972 507Q957 505 942 507Q934 510 936 502ZM924 529C938 524 953 525 969 525Q982 526 992 525C992 533 984 537 977 533C961 526 936 529 927 535Q922 538 922 534Q922 531 924 529Z"/>
-                <circle cx="1045.5" cy="514.5" r="31.4" fill="none" stroke="#4c4433" stroke-width="5.6"/>
+                <circle cx="1045.5" cy="514.5" r="31.4" fill="none" stroke="var(--award-note)" stroke-width="5.6"/>
                 <path d="M1112 502Q1113 498 1118 499Q1132 501 1146 500Q1153 500 1153 503Q1153 507 1149 507Q1133 505 1118 507Q1110 510 1112 502ZM1102 529C1113 525 1132 524 1146 525Q1159 526 1168 525C1167 534 1160 536 1153 533C1138 526 1115 529 1104 535Q1099 538 1099 534Q1099 531 1102 529Z"/>
                 <path d="M1215 495C1213 490 1223 490 1223 497L1222 509L1257 508C1255 514 1250 517 1244 515Q1219 510 1192 518C1187 520 1186 515 1191 512Q1196 509 1216 509Q1217 501 1215 495ZM1210 521Q1215 517 1215 522Q1206 539 1199 543Q1193 545 1194 540Q1194 538 1198 535Q1205 530 1210 521ZM1227 522Q1227 518 1232 522Q1240 532 1250 536C1246 542 1241 543 1237 537Z"/>
               </g>
-              <g class="ink-note" fill="#4c4433" aria-label="院系提名候选人">
+              <g class="ink-note" fill="var(--award-note)" aria-label="院系提名候选人">
                 <path d="M928 601Q928 596 933 599L943 600Q949 601 946 606L939 618C951 623 945 631 933 635L932 648Q930 652 928 648ZM933 603L933 631Q948 625 936 620Q934 619 935 616L941 604ZM963 598Q963 595 967 597Q970 598 969 604L982 604Q987 604 986 610L985 617Q983 620 981 617L980 608Q967 606 954 609Q951 617 948 617Q944 617 947 612L951 604Q952 602 955 605L964 604ZM957 615Q960 611 976 613Q980 616 976 617L958 618Q955 618 957 615ZM952 625Q953 622 961 622L978 622Q983 622 980 626L973 626L973 638Q975 645 992 644C990 652 984 653 978 650L970 644Q967 642 968 637L968 626L964 626C962 638 955 647 944 649Q939 650 940 646Q940 644 945 643Q956 641 959 627L954 628Q951 628 952 625Z" fill-rule="evenodd"/>
                 <path d="M1021 604Q1050 598 1077 600Q1074 608 1067 606C1056 603 1037 605 1024 610Q1017 612 1021 604ZM1046 605Q1051 603 1049 608L1038 615L1050 614L1058 609Q1062 607 1062 612L1039 627Q1047 627 1059 625Q1054 618 1059 619L1068 628Q1069 632 1064 631L1061 628L1049 630L1048 649Q1047 652 1045 651Q1043 650 1043 645L1044 630L1031 632Q1026 631 1030 626L1045 618L1033 620Q1028 619 1032 615L1046 605ZM1032 637C1037 634 1039 637 1035 640L1024 648Q1017 651 1016 645Q1026 641 1032 637ZM1058 636Q1059 634 1063 637Q1068 641 1077 644C1074 650 1069 650 1066 647L1058 639Z"/>
                 <path d="M1112 601Q1118 596 1119 603L1118 609Q1129 608 1126 613L1118 614L1118 622Q1123 619 1127 621Q1128 623 1118 626L1117 639Q1117 646 1106 651Q1098 653 1098 647Q1111 644 1112 638L1112 628Q1099 634 1100 628Q1100 624 1112 623L1112 615L1102 616Q1099 615 1102 611Q1105 609 1112 610ZM1131 603Q1131 599 1137 601L1153 600Q1159 600 1157 606L1155 619Q1154 622 1150 620L1136 620Q1131 623 1131 618ZM1136 604L1136 609L1151 608L1152 604ZM1136 612L1136 617L1150 616L1151 612ZM1126 625Q1127 623 1132 623L1159 623Q1162 624 1159 627L1147 627L1147 631L1155 631Q1158 632 1155 635L1147 635L1147 639Q1157 645 1169 644Q1166 655 1157 650C1145 641 1137 638 1129 641Q1120 645 1119 641L1129 635L1130 630Q1134 627 1135 631L1134 636L1142 637L1142 627L1126 628Z" fill-rule="evenodd"/>
