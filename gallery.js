@@ -135,6 +135,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
       const photo = card.querySelector('img');
       const img = new Image(800,1000);
       img.alt = ''; img.draggable = false; img.decoding = 'async';
+      if (photo.style.objectPosition) img.style.objectPosition = photo.style.objectPosition;
       img.src = photo.src;
       if (photo.dataset.fullSrc) {
         const sharp = new Image();
@@ -196,6 +197,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
     const img = (photo.naturalWidth >= source.naturalWidth ? photo : source).cloneNode();
     img.removeAttribute('style'); img.className = '';
     const ratio = 1.25;
+    const photoTop = parseFloat(photo.style.objectPosition.split(' ')[1]) / 100;
     const dx=small.left-large.left, dy=small.top-large.top;
     const lift=Math.min(42,innerHeight*.05,Math.hypot(dx,dy)*.105);
     Object.assign(clone.style,{left:large.left+'px',top:large.top+'px',width:large.width+'px',height:large.height+'px'});
@@ -208,7 +210,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
       const sx=width/large.width, sy=height/large.height;
       const contentWidth = Math.max(width,height/ratio);
       const offsetX=(width-contentWidth)*.5/sx;
-      const offsetY=(height-contentWidth*ratio)*(.14+.1*t)/sy;
+      const offsetY=(height-contentWidth*ratio)*(Number.isFinite(photoTop) ? photoTop : .14+.1*t)/sy;
       const radius=12*(1-t)+(innerWidth<=760?22:36)*t;
       const arc=4*t*(1-t);
       outer.push({transform:'translate3d('+dx*(1-t)+'px,'+(dy*(1-t)-arc*lift)+'px,0) scale('+sx+','+sy+')',

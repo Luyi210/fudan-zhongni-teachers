@@ -690,7 +690,7 @@
     const fits = () => pane.scrollHeight <= pane.clientHeight;
     let low = 80, high = maximum * 10;
     apply(high);
-    if (!fits()) {
+    if (!pane.hasAttribute("data-reviewed") && !fits()) {
       while (low + 1 < high) {
         const middle = Math.floor((low + high) / 2);
         apply(middle);
@@ -699,6 +699,23 @@
       apply(low);
     }
     pane.scrollTop = 0;
+    // Content that fits except for blank trailing padding should still allow slide navigation.
+    if (pane.hasAttribute('data-reviewed')) {
+      const last = pane.lastElementChild;
+      last.style.removeProperty('padding-bottom');
+      const excess = pane.scrollHeight - pane.clientHeight;
+      if (excess > 1 && excess <= Math.ceil(parseFloat(getComputedStyle(last).paddingBottom))) {
+        last.style.paddingBottom = '0px';
+      }
+    }
+    // Keep the existing text bounds and allow longer copy to be read at full size.
+    if (pane.scrollHeight > pane.clientHeight + 1) {
+      pane.setAttribute('tabindex', '0');
+      pane.setAttribute('data-scrollable', '');
+    } else {
+      pane.removeAttribute('tabindex');
+      pane.removeAttribute('data-scrollable');
+    }
     storyFitCache.set(pane, key);
   }
   function layoutReading() {
@@ -940,7 +957,7 @@
   let consumed = false;
   window.addEventListener('wheel', event => {
     if (document.body.dataset.view !== 'profile') return;
-    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip, .full-story[data-scrollable]')) return;
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
     const now = performance.now();
@@ -963,6 +980,7 @@
     }
     if (directory.open || event.target.closest('.music-player, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (event.target.closest('.full-story[data-scrollable]') && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
     if (event.key === ' ' && event.target.closest('button')) return;
     if (['ArrowDown', 'PageDown', ' ', 'ArrowRight'].includes(event.key)) { event.preventDefault(); changeSlide(1); }
     if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(event.key)) { event.preventDefault(); changeSlide(-1); }
@@ -973,7 +991,7 @@
   let pointerStart = null;
   window.addEventListener('pointerdown', event => {
     if (document.body.dataset.view !== 'profile') return;
-    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip, .full-story[data-scrollable]')) return;
     if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('button')) pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   });
   window.addEventListener('pointerup', event => {

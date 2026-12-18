@@ -108,3 +108,10 @@
   .slide-nav { top: 110px; max-height: calc(100dvh - 165px); }
   .slide-status { left: 6%; right: auto; top: auto; bottom: 54px; }
 }
+
+/* Longer submissions scroll inside the existing text bounds. */
+.full-story[data-scrollable] {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
+}

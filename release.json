@@ -1,5 +1,5 @@
 {
-  "release": "20261218-brush-r40",
+  "release": "20261218-review-r41",
   "date": "2026-12-18",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -13,41 +13,41 @@
   "web_photo_original_bytes": 26198801,
   "web_photo_optimized_bytes": 6351396,
   "image_sha256_manifest": {
-    "高国希": "3a3fafaa1e5e045557b287b1785d08346dde8bfbd7d26772d890976696744935",
-    "葛均波": "30824ea0520a935480309e3797e94f66389297665910ec62258e5e9023dcd0c3",
-    "蒋最敏": "7288766d63e1d444a6326321189001093bd9a7342540861b0f0d8505e26a7446",
-    "刘志刚": "a34aa2ee8467b8a165ed47e90e3327a9f81739cf79cabbd20e2a8995198def2c",
-    "楼红卫": "e35a5c6933855bf49cfafb86b36ef8eef0a8f8d99361c783724d1d60347f88d1",
-    "卢大儒": "4da87a427707d7a02daaa361aefd43fc5a6d77546d6601bb9c60793f771810a4",
-    "吴晓明": "622a572606d914e5edb9e52b5bdcf58aa8f5a1c50d6d91809cf7be598c91748c",
-    "周行涛": "0c0b5f3d8ad16ab72133d940cd64797d1fd410ec0b6f0cb68d951dbba2aa7a28",
-    "陈雁": "02dd5a6d1013ba746be069391c9f695c43291294c6db7fff88dc2fe3d3784002",
-    "陈玉聃": "e1a3c7fe96158998d867c87cfbbe0b3fef0f2140636e0dbacf3629160daee96c",
-    "邓伟": "21ee2398aca73ce24a5ec1c4a5c7b3121a8d948100a90b710fbcf0bbfc694ae4",
-    "董宁宁": "2feb3f62f7aaeff1b62f5a006f14aaeedf9e78360d06c3afda80c5cf70c14f2a",
-    "高帆": "981bea9fdb35aa721b13b3418a567358d4a0c2ee06fb044ee21606b4b600b3b1",
-    "黄霞芸": "d3d6f1bd0c230e3e61bef132db4b8e8d940ee0a4b047453d8881a85267d4837e",
-    "金理": "a3cd992487c2ab8462ceb0a28fc9260f6d8052de03d6402165953f7e6905846f",
-    "金莉萍": "8c3173b4a34e558f0a5624ebb1add7915a504c1336b6acb8678eac416bce61e1",
-    "阚海斌": "9a8bb180f211024295b28983ba89940ced4afa6a2f452f5718c3657658e88150",
-    "刘琼": "c52e4bbe6193e461e431c25009d1115250ec28367d71de4a9fc5f8d7faa52ddd",
-    "戚建平": "e636fc252c39f657a76e3b272b65adb75df7ff0bc0d1dbca8176fd57bf2f2254",
-    "邵鼎煜": "38e092e558ec385738bfb28b3974e3b135d9fa3331d9b8a908baee51146b9094",
-    "舒易来": "6a1e9f9b0e9bb6be60da13e29df2bfb9249ae9c0ac6c1ffcac87d027dd75e715",
-    "孙默": "ef6d61a140b2daeb5138a255ebe5348839cb563513d4555a4945d83897082bae",
-    "唐荣堂": "92edce689c87e16421467d35abf7473699efb75fc7e9c5a3dc4a5a9157fe905a",
-    "万江波": "b2b8796b7a0c72881c861a2845f67692cb37008aafdfe8b272ab1350cb523b3f",
-    "王俊": "62d9fd3747dd2b8e6f5cccd415afca5fb904d91d3011b94e813aec365bf75d03",
-    "吴燕华": "af701708ca639637194f09a8011c975759b5ff26521f3ac0a7b46541dd768ac1",
-    "谢启鸿": "bbe3b5e5bf1e3fef04da123e938e375ffcb1ad08cadce02cffd926cf74f9d14d",
-    "薛磊": "629e19d524f477096a6075557339d4c271da0d42edb4d580dddae03623af4ef5",
-    "虞嘉怡": "106cd0d8b12b6afae6cbea2465c6ab1a672ce3f7ca0734930b7b00cef72bd261",
-    "郁喆隽": "851083798831d50ca94b05cb4c5c339ccb3d8b1be1ddbf0d053488adda8058a5",
-    "张奇峰": "a3f8dc8142d7acd5f32392dab06a2f8838b80917c84959cc6c71d3b377bb8932",
-    "郑耿锋": "87c31d079f0f3b3825f0d0ddc3cd0a5a7d65a2a0a9632561b1a50bde053faec9",
-    "庄吓海": "5cd7cd50f2167cf72899ce01372c5e7b05eeaf5f3575fffb3f64e03fbe3f53d5"
+    "高国希": "18cfebd1f4706bac85f49b1222358e951c3622303d8a58614235430f5b974ba2",
+    "葛均波": "362853a7770542e2ee14afa63712d64de7bfc08bb06dc80a28321045f8e3e721",
+    "蒋最敏": "6005ceb0403a12e1f0202c924558a20702fc5f73dae0746e88f5c45e01cf7a17",
+    "刘志刚": "310a708e6f017933912a51c5cdeb88d4bc6c43d185e8ea8f3dea85a230e1ffcb",
+    "楼红卫": "2ed0bea2d08312f5f11da5e123569627399b070d7e221307f41ee24674173b01",
+    "卢大儒": "6c352d84beb8b543667aaef9b78572140a54dc15039e18ebb70970604fbc0b14",
+    "吴晓明": "d247f048081b08fe14e9b0510ea8ef6b1c43d390fa5df884f4c4d96c79d5436e",
+    "周行涛": "af3970ab9d547b822ee4a257fc924d907d22c5271e18abc396d43c951272f20e",
+    "陈雁": "b94851440a787df63059726d681233ee107e2e8f6713de02855eb1d531465c59",
+    "陈玉聃": "9822b5205c3eea346f2c99469bf2fd7b481a3398c616cca781b63c3eeaadade2",
+    "邓伟": "dfe5aa6407ace4758c779fb95a2662a856039f2b887985493b87e6a321ad8d9a",
+    "董宁宁": "1e1795fb14f05e8c593a360a3018704cc6ee78cdf12855b2fe93f98d760ed011",
+    "高帆": "1bd7bf5bc2834369a54ee0e0466fd59f2ed5a3687c67a5690a6c36f097d0f819",
+    "黄霞芸": "0863301017554aed7a78c4c913cf79e3ea273a2ad65a0c9c5aa5cdf076327c52",
+    "金理": "e038baf065b58ee33cae3f2f4160298cd030ee0a51d2d62becbb48065d34a771",
+    "金莉萍": "d02c670e7d0f968566937918eee123dcfd75a923509f4f1b1ce323673774e008",
+    "阚海斌": "1a4617564b281d408f9056f90d0e4cfec37559c6b12304fcaae081c019e95964",
+    "刘琼": "c4a3957e51ad6204950d7e5514702233e85660e15c4cea66cea057b0acf0f8be",
+    "戚建平": "0e9695742b31770527549773d965f167e7920d8e8d1e384a4b7a5cfc29327006",
+    "邵鼎煜": "4219a965ed410d2f0ae86f90e6255fba4ce4f894bbb6db5291f6b72bd56ea5d0",
+    "舒易来": "750b795dc0f1dfef6db68542aa9cff113aee4b77a6ac418f43065932ad933994",
+    "孙默": "2779a803b07205c53b5ff43e2a3a752743a8535b4021916972b2440249b187f3",
+    "唐荣堂": "42330207daa2f61378b32e3c6baf16ec053ecffdaf7496b2f2c15231f9df5dab",
+    "万江波": "13030b8f12aebf9fa2aeb9e5c6018c42d27ba0ac1dc57cb83f2321f4035cbc15",
+    "王俊": "09fbb4c1ed7ea7d363d3926754b230447a1a23d23588a07abc7b185e81c26c44",
+    "吴燕华": "1d0c6030b4979d9c37ab51bd99f17a5bc46ab9131eb72492598f60dabc42e8f8",
+    "谢启鸿": "befe6386540ae73712ef3b2edd25e0a2b118cb8d4d4e3868575ef03f9be3ab2e",
+    "薛磊": "0d0c3a49faf36a8e43e13dceef3d5275890de053f53dbf0c808c7fca6d21f754",
+    "虞嘉怡": "6f98ca437e60889991c0b956ce4a35c6d68e54e53a7ef4d539f15c8bed5b9837",
+    "郁喆隽": "01303657a02261ce8c6d4702a0122ae7237661d261d0e2726d4f110fd3229a78",
+    "张奇峰": "c7cf9234029e48f6cedda2b674966803e54976653304984dca0d558095828bae",
+    "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
+    "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "e98726e6f3380e3aeffa1a32217fda1fcd146f12d692deb59ca0642a23150695",
+  "index_sha256": "76f4f614d081cb70095c0b9a317303a8fb189cf95eae0e2520596fa8b5a4fc12",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -63,29 +63,11 @@
     "alignment": "justify with final line at start",
     "red_highlights_preserved": false,
     "original_paragraphs_preserved": 132,
-    "mode": "Fit each complete profile to its available width and height before entry",
+    "mode": "Updated paragraphs use the standard body size and scroll within the existing story area if needed. Other profiles keep their prior sizing.",
     "maximum_body_px": {
       "desktop": 20,
       "large_screen": 22,
       "mobile": 18
-    },
-    "observed_33_profile_range_px": {
-      "1280x720": [
-        17.2,
-        19
-      ],
-      "1435x722": [
-        17.7,
-        19.1
-      ],
-      "1440x900": [
-        19.4,
-        20
-      ],
-      "390x844": [
-        14.3,
-        15.1
-      ]
     },
     "profile_text_color": "#344b65",
     "section_heading_weight": 600,
@@ -94,32 +76,37 @@
       "mobile": 1
     },
     "single_ink_profile_text": true,
-    "observed_heading_range_px": {
-      "1280x720": [
-        17.2,
-        19
-      ],
-      "1435x722": [
-        17.7,
-        19.1
-      ],
-      "1440x900": [
-        19.4,
-        20
-      ],
-      "390x844": [
-        14.3,
-        15.1
-      ]
-    },
     "heading_family": "same as body",
     "body_family": "system Chinese Songti on desktop, sans-serif on small screens",
-    "footer_clearance_px": {
-      "1280x720": 57,
-      "1435x722": 56,
-      "1440x900": 63,
-      "390x844": 38
-    }
+    "revised_bodies": [
+      "卢大儒",
+      "周行涛",
+      "陈雁",
+      "陈玉聃",
+      "邓伟",
+      "董宁宁",
+      "黄霞芸",
+      "金理",
+      "阚海斌",
+      "戚建平",
+      "舒易来",
+      "唐荣堂",
+      "万江波",
+      "吴燕华",
+      "谢启鸿",
+      "薛磊",
+      "虞嘉怡",
+      "郑耿锋",
+      "庄吓海",
+      "吴晓明",
+      "郁喆隽",
+      "刘琼",
+      "金莉萍",
+      "刘志刚",
+      "王俊",
+      "蒋最敏",
+      "邵鼎煜"
+    ]
   },
   "fixes": [
     "One-click resume after native/system music pause",
@@ -214,15 +201,31 @@
   },
   "photo_delivery": {
     "original_display_bytes": 6351396,
-    "fast_display_bytes": 2144038,
-    "preserved_approved_display_assets": 33,
+    "fast_display_bytes": 2229478,
+    "preserved_approved_display_assets": 23,
     "embedded_portrait_previews": 33,
     "embedded_directory_avatars": 33,
     "retry_failed_visible_photos_once": true,
     "online_retries_current_photo": true,
     "sequential_neighbors_after_current_ready": true,
     "save_data_skips_prefetch": true,
-    "music_preload": "none"
+    "music_preload": "none",
+    "revised_portraits": [
+      "邓伟",
+      "舒易来",
+      "孙默",
+      "吴燕华",
+      "虞嘉怡",
+      "郑耿锋",
+      "吴晓明",
+      "刘琼",
+      "刘志刚",
+      "邵鼎煜"
+    ],
+    "reused_identical_submission": [
+      "庄吓海"
+    ],
+    "image_sha256_scope": "Served WebP assets in assets/teachers/fast"
   },
   "controls": {
     "brand": "Award-specific animated inscription with a Fudan University watermark",
@@ -269,7 +272,34 @@
     "reduced_motion": true
   },
   "copy_source_sha256_by_teacher": {
-    "唐荣堂": "917cacd2a7676aaadff2afb03c9f3f97c8ecf15cd04c93e1a10b404219ecd136"
+    "楼红卫": "31c67f6fa9f67a96fed0d419f0084ce0a6c7b8a8583b8969ae29a907240a2a50",
+    "卢大儒": "388e87dc17fcff3d117ab467bcae5447930c9197e136bb7274c10865ca9ecd7f",
+    "周行涛": "f6445997ff07ed343b96fd11b952f6fa1ebd43b9f507d030a2a6a0e7b80c3491",
+    "陈雁": "4f33b7ffd8ed7576d0b8aaf2f231f5281afca4dab2524c2f2ae60b8b83e4bd4f",
+    "陈玉聃": "c2c54b07dcc69767e28a96da88755488a5953c4a5d380546946be8ca27ea210f",
+    "邓伟": "849f93cdb9726e35910037b52fade2d8f45f5fc68a7905b4d553a7c2f2772d83",
+    "董宁宁": "f329584b9cc5f25ed1cc2e18cc711e90f4c1566c26e90ddb83b1aa4b25e1232c",
+    "黄霞芸": "5ba34471c4ef03ae4e1f2e87e20ba8f5413c12856bc8e4dba551bf533060dfa7",
+    "金理": "69db1fa88e1d5139bbbfc2f5c16f87f436dd79bbdd72b8530746bd3d24a1da32",
+    "阚海斌": "ec8e18688c1cd3130474106e14403e904c37af57eedbaee99e4897c6a535f694",
+    "戚建平": "f60634aa5def3147bad1952751fce51d7ce8214e87bc185bb486943626b99447",
+    "舒易来": "dc71ff4be30e95b90286a381730fe26d170e69fd7e7680eca350d3d33dc14dcb",
+    "唐荣堂": "53966ab52243eb5d888d4bb9f6709486ac940b8e8182a23c1008b3d5f26807b8",
+    "万江波": "36c21a813d9bb1aecdb1f1fc09e25f6c915748edc77dfe6848cb017437b408db",
+    "吴燕华": "c8a4585c2a65261a9d2eaf6b3e79f0d97abc04f9838a9c5e907dfb5ff42b7b5f",
+    "谢启鸿": "d667e47255a0732725e83b0bb20c0109764fa06890b5ff1b51c49d646cd977db",
+    "薛磊": "99de8ab712c1a098d317fec0778ddc57c21a7b7fa3ecdce1b0bcb7d853d6b643",
+    "虞嘉怡": "d71e023fd6af4ce3b217a7bcf8c1e787d60a486d3f20948c7e3fd20a8485ad52",
+    "郑耿锋": "d574514c3ed77e369566370e42c1b8d8abf558a56620014504e4d31277d39506",
+    "庄吓海": "b8a43fbaf84f168c8464fca3f3495dff628a8369ee511e7787993a82779c2525",
+    "吴晓明": "7b0dd7b871ba0722c844357c162adcee65fefa2d04d227a2b6e384a742b665be",
+    "郁喆隽": "50599f6fd6078f258b8704b95d2fad774d03fb0c2558fba60e8f40aa642bfc73",
+    "刘琼": "0fee14e0a77197fbde541a1d359817f93a0b32dce1d5eaf371406c692b90f7d8",
+    "金莉萍": "679a1f36b17db337ea99c4fd7cfa811931ab4b1d35a1b20e0041b73879ab84f0",
+    "刘志刚": "df07aed8f4082d0e5b73cecb1fdbe5f136d4dbcf7eb19cf376609453db5e3b86",
+    "王俊": "1ccea07e34bfb535344d4f0fca7e84226595b22134274e93e323c599b11840a0",
+    "蒋最敏": "a5b178059cd8e76b03f970aebe561e419efeea4be192eb29b58375f4b2777910",
+    "邵鼎煜": "78d38b2194273107c0301d9fac0dfad309b33c0cf047a5afce9daf3cfe630716"
   },
   "award_lettering": {
     "main": "#164b89",
@@ -279,5 +309,6 @@
   "profile_title_source_sha256": {
     "distinguished": "7c8b4f542a46c9d24456981d95fd55ccb82f3d9f94e2f5842eb73c06576fffd7",
     "excellent": "cadf58bd7a5401aa0aae46bd3067b9b9b6443fc95d66effa399a9889618c7889"
-  }
+  },
+  "story_overflow": "Scroll inside the text area when content exceeds the viewport."
 }
