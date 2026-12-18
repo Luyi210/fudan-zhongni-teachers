@@ -337,6 +337,6 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
     bindMotion();
     fromAddress();
   }
-  return {init,sync,pendingBack};
+  return {init,sync,pendingBack,get motionEnabled() { return moving; }};
 }
 window.createGallery = createGallery;

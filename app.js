@@ -27,6 +27,7 @@
   const allReadingPanes = [...document.querySelectorAll('.full-story')];
   let readingPanes = bios.map(el => el.querySelector('.full-story'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const titleInk = window.createProfileInk?.(document.querySelector('.profile-lettering'), reduceMotion);
   let teacherNames = bios.map(bio => bio.dataset.name);
   const mottoHalves = [...document.querySelectorAll('.motto-half')];
   document.querySelector('.total-count').textContent = String(bios.length).padStart(2, '0');
@@ -508,6 +509,7 @@
     liveAnimations = fadeOut;
     await settleAnimations(fadeOut);
     showTeacher(award, state.positions[award]);
+    if (gallery.motionEnabled) titleInk?.play(award, 'award');
     fadeOut.forEach(a => a.cancel());
     const entering = [];
     const animate = (el, frames, options) => {
@@ -777,6 +779,7 @@
       if (previewGhost) ghosts.push(previewGhost);
       // Change geometry once, then move independent portrait surfaces using transforms.
       layoutCards(target);
+      if (gallery.motionEnabled) titleInk?.play(state.award, 'slide');
       const scale = Math.min(geometry.thumb / geometry.width, .4) * .95;
       const previewY = slot => slot < 0 ? -(geometry.preview + geometry.gap) : geometry.height + geometry.gap;
       cards[target].style.transformOrigin = '0 0';
@@ -1056,11 +1059,13 @@
     },
     settle() { layoutCards(); layoutReading(); updateNavigation(); },
     animateProfile(animate) {
+      titleInk?.play(state.award, 'open');
       enterText(bios[state.index], 1, animate, true);
       animateArrival(cards[state.index], 1, animate);
       runCounters(bios[state.index]);
     },
     reset() {
+      titleInk?.finish();
       state.pendingAward = state.pendingTeacher = pointerStart = null;
       setPlaying(false);
       setFilmstripOpen(false);
