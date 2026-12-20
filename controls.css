@@ -154,7 +154,7 @@
   .teacher-pager { gap: 0; }
   .teacher-pager .teacher-step { font-size: 13px; padding: 0 4px; }
 }
-@media (max-width: 760px) and (max-height: 650px) {
+@media (max-width: 760px) and (max-height: 710px) {
   .header { padding-block: 1px; }
   .header .brand { height: 42px; }
   .profile-lettering { width: min(100%, 224px); }
@@ -179,7 +179,7 @@
   .header .music-volume input { height: 36px; }
   .header .award-switcher { justify-self: end; }
 }
-@media (max-width: 760px) and (min-height: 651px) {
+@media (max-width: 760px) and (min-height: 711px) {
   .profile-lettering { top: -1.5px; }
 }
 /* Leave space for both neighboring portraits between the header and photo ribbon. */

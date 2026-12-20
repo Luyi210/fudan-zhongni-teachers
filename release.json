@@ -1,5 +1,5 @@
 {
-  "release": "20261220-profiles-r44",
+  "release": "20261220-profiles-r45",
   "date": "2026-12-20",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "395b7cd65fb80eb056232b0433b55ff9c59c56ed2079e5983be1ffec2b7992b4",
+  "index_sha256": "1f872e4f861a13636d9f35256fee10e4d247a2f82ddb6e5920715779ed035a9c",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -63,14 +63,14 @@
     "alignment": "justify with final line at start",
     "red_highlights_preserved": false,
     "original_paragraphs_preserved": 132,
-    "mode": "Updated paragraphs use the standard body size and scroll within the existing story area if needed. Other profiles keep their prior sizing.",
+    "mode": "All four sections use a single body size across the 33 profiles for each viewport.",
     "maximum_body_px": {
       "desktop": 20,
       "large_screen": 22,
       "mobile": 18
     },
     "profile_text_color": "#344b65",
-    "section_heading_weight": 600,
+    "section_heading_weight": 800,
     "section_heading_scale": {
       "desktop": 1,
       "mobile": 1
@@ -108,7 +108,8 @@
       "邵鼎煜",
       "高帆",
       "高国希"
-    ]
+    ],
+    "section_heading_stroke_em": 0.025
   },
   "fixes": [
     "One-click resume after native/system music pause",
@@ -228,7 +229,8 @@
     "reused_identical_submission": [
       "庄吓海"
     ],
-    "image_sha256_scope": "Served WebP assets in assets/teachers/fast"
+    "image_sha256_scope": "Served WebP assets in assets/teachers/fast",
+    "served_portrait_files": 33
   },
   "controls": {
     "brand": "Award-specific animated inscription with a Fudan University watermark",
@@ -323,5 +325,13 @@
     "distinguished": "7c8b4f542a46c9d24456981d95fd55ccb82f3d9f94e2f5842eb73c06576fffd7",
     "excellent": "cadf58bd7a5401aa0aae46bd3067b9b9b6443fc95d66effa399a9889618c7889"
   },
-  "story_overflow": "Scroll inside the text area when content exceeds the viewport."
+  "story_overflow": "One screen with a shared size for both awards, measured on resize and after fonts load.",
+  "copyedits": [
+    "蒋最敏",
+    "刘志刚",
+    "刘琼",
+    "舒易来",
+    "吴燕华",
+    "郑耿锋"
+  ]
 }

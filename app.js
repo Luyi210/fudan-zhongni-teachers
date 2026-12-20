@@ -250,7 +250,6 @@
     scheduleFilmFlow(1800);
   });
   reduceMotion.addEventListener('change', () => { freezeFilmFlow(); filmstripMotion.disabled = reduceMotion.matches; scheduleFilmFlow(1800); });
-  let storyFitCache = new WeakMap();
   const visual = document.querySelector('.visual');
   let geometry;
   let liveAnimations = [];
@@ -474,8 +473,7 @@
     dots = allDots.filter(el => !el.hidden);
     readingPanes = bios.map(el => el.querySelector('.full-story'));
     teacherNames = bios.map(el => el.dataset.name);
-    fitStory(readingPanes[state.index]);
-    readingPanes[state.index].scrollTop = 0;
+    layoutReading();
     portraits.forEach((el, i) => el.classList.toggle('is-current', i === state.index));
     dots.forEach((el, i) => {
       el.classList.toggle('is-current', i === state.index);
@@ -666,73 +664,64 @@
   }
   layoutCards();
   new ResizeObserver(() => { if (!state.busy) layoutCards(); }).observe(document.querySelector('.visual'));
-  function updateReading(pane) {
-    const bio = pane.closest('.bio');
-    const maximum = Math.max(0, pane.scrollHeight - pane.clientHeight);
-    const fraction = maximum > 1 ? Math.min(pane.scrollTop / maximum, 1) : 1;
-    bio.dataset.overflow = String(maximum > 1);
-    bio.querySelector('.reading-note').textContent = maximum > 1 ? (fraction >= .99 ? '已到末尾' : '向下阅读 ↓') : '全文已显示';
-    bio.querySelector('.reading-progress').setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
-    bio.querySelector('.reading-progress i').style.transform = `scaleX(${fraction})`;
-  }
-  function fitStory(pane) {
-    if (!pane || !pane.clientWidth || !pane.clientHeight) return;
-    preparePhrases(pane);
-    const maximum = innerWidth <= 760 ? 18 : innerWidth >= 1800 ? 22 : 20;
-    const key = `${innerWidth}:${innerHeight}:${pane.clientWidth}:${pane.clientHeight}:${maximum}`;
-    if (storyFitCache.get(pane) === key) return;
-    // Measure at the final layout size before text entry animations begin.
-    // Cache each slide so animation frames never run the sizing search.
-    // Search the actual tenths of a pixel we display. A fractional rounding step
-    // after the search can change CJK line breaks and clip the last line.
-    const apply = tenths => pane.style.setProperty('--story-font', `${tenths / 10}px`);
-    // Opacity never affects the measured line breaks.
-    const fits = () => pane.scrollHeight <= pane.clientHeight;
-    let low = 80, high = maximum * 10;
-    apply(high);
-    if (!pane.hasAttribute("data-reviewed") && !fits()) {
-      while (low + 1 < high) {
-        const middle = Math.floor((low + high) / 2);
-        apply(middle);
-        if (fits()) low = middle; else high = middle;
-      }
-      apply(low);
-    }
-    pane.scrollTop = 0;
-    // Content that fits except for blank trailing padding should still allow slide navigation.
-    if (pane.hasAttribute('data-reviewed')) {
-      const last = pane.lastElementChild;
-      last.style.removeProperty('padding-bottom');
-      const excess = pane.scrollHeight - pane.clientHeight;
-      if (excess > 1 && excess <= Math.ceil(parseFloat(getComputedStyle(last).paddingBottom))) {
-        last.style.paddingBottom = '0px';
-      }
-    }
-    // Keep the existing text bounds and allow longer copy to be read at full size.
-    if (pane.scrollHeight > pane.clientHeight + 1) {
-      pane.setAttribute('tabindex', '0');
-      pane.setAttribute('data-scrollable', '');
-    } else {
-      pane.removeAttribute('tabindex');
-      pane.removeAttribute('data-scrollable');
-    }
-    storyFitCache.set(pane, key);
-  }
+  // All profiles share a single size. Measure both awards before the first reveal,
+  // including the hidden group, using the actual typeface and line breaks.
+  const copyStage = document.querySelector('.copy-stage');
+  allReadingPanes.forEach(preparePhrases);
+  let lastLayout = '';
   function layoutReading() {
-    fitStory(readingPanes[state.index]);
-    updateReading(readingPanes[state.index]);
+    const { clientWidth, clientHeight } = copyStage;
+    const key = [innerWidth, innerHeight, clientWidth, clientHeight, devicePixelRatio].join('/');
+    if (lastLayout === key || !clientWidth || !clientHeight) return;
+    // Tenths of a CSS pixel avoid losing a whole line to rounding.
+    const ceiling = innerWidth <= 760 ? 180 : innerWidth >= 1800 ? 220 : 200;
+    const apply = (el, size) => el.style.setProperty('--story-font', (size / 10) + 'px');
+    const excess = pane => Math.max(pane.scrollHeight - pane.clientHeight, pane.scrollWidth - pane.clientWidth);
+    const hidden = allBios.filter(bio => bio.hidden);
+    try {
+      // The articles occupy the same grid cell. Restore hidden before the next paint.
+      hidden.forEach(bio => { bio.hidden = false; });
+      let common = ceiling;
+      apply(copyStage, common);
+      copyStage.classList.remove('compact-copy');
+      if (allReadingPanes.some(pane => excess(pane) > 0)) copyStage.classList.add('compact-copy');
+      // Only search on the tightest card. Rechecking all 33 after each candidate
+      // also covers shorter texts with long words or a wrapping department name.
+      while (common > 1) {
+        let worst, largest = 0;
+        for (const pane of allReadingPanes) {
+          const overflow = excess(pane);
+          if (overflow > largest) { largest = overflow; worst = pane; }
+        }
+        if (!worst) break;
+        let low = 1, high = common;
+        while (high - low > 1) {
+          const trial = (low + high) >> 1;
+          apply(worst, trial);
+          if (excess(worst) > 0) high = trial; else low = trial;
+        }
+        worst.style.removeProperty('--story-font');
+        common = low;
+        apply(copyStage, common);
+      }
+      lastLayout = key;
+    } finally {
+      hidden.forEach(bio => { bio.hidden = true; });
+    }
   }
-  new ResizeObserver(layoutReading).observe(document.querySelector('.copy-stage'));
+  new ResizeObserver(layoutReading).observe(copyStage);
   window.addEventListener('resize', layoutReading, { passive: true });
   window.visualViewport?.addEventListener('resize', layoutReading, { passive: true });
-  document.fonts?.ready.then(() => { storyFitCache = new WeakMap(); layoutReading(); });
-  allReadingPanes.forEach(pane => {
-    pane.addEventListener('scroll', () => updateReading(pane), { passive: true });
-    const pauseReading = () => { state.interacted = true; setPlaying(false); };
-    pane.addEventListener('wheel', pauseReading, { passive: true });
-    pane.addEventListener('pointerdown', pauseReading, { passive: true });
-    pane.addEventListener('focusin', pauseReading);
-  });
+  function fontLayout() {
+    lastLayout = '';
+    layoutReading();
+  }
+  document.fonts?.ready.then(fontLayout);
+  document.fonts?.addEventListener('loadingdone', fontLayout);
+  copyStage.addEventListener('pointerdown', () => {
+    state.interacted = true;
+    setPlaying(false);
+  }, { passive: true });
 
   function stopClock() {
     clearTimeout(state.timer);
@@ -828,8 +817,7 @@
       });
       inBio.style.visibility = 'visible';
       inBio.inert = true;
-      fitStory(readingPanes[target]);
-      readingPanes[target].scrollTop = 0;
+      layoutReading();
       stage.dataset.teacher = String(target);
       document.querySelector('.campus-scene').dataset.scene = String(target % 2);
       mottoHalves.forEach((half, i) => half.classList.toggle('is-emphasized', i === target % mottoHalves.length));
@@ -957,7 +945,7 @@
   let consumed = false;
   window.addEventListener('wheel', event => {
     if (document.body.dataset.view !== 'profile') return;
-    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip, .full-story[data-scrollable]')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     event.preventDefault();
     const now = performance.now();
@@ -980,7 +968,6 @@
     }
     if (directory.open || event.target.closest('.music-player, .award-switcher, .teacher-filmstrip')) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, [contenteditable]')) return;
-    if (event.target.closest('.full-story[data-scrollable]') && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
     if (event.key === ' ' && event.target.closest('button')) return;
     if (['ArrowDown', 'PageDown', ' ', 'ArrowRight'].includes(event.key)) { event.preventDefault(); changeSlide(1); }
     if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(event.key)) { event.preventDefault(); changeSlide(-1); }
@@ -991,7 +978,7 @@
   let pointerStart = null;
   window.addEventListener('pointerdown', event => {
     if (document.body.dataset.view !== 'profile') return;
-    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip, .full-story[data-scrollable]')) return;
+    if (directory.open || event.target.closest('.music-player, .slide-nav, .award-switcher, .teacher-filmstrip')) return;
     if ((event.pointerType === 'touch' || event.pointerType === 'pen') && !event.target.closest('button')) pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   });
   window.addEventListener('pointerup', event => {
