@@ -1,5 +1,5 @@
 {
-  "release": "20261220-gate-r42",
+  "release": "20261220-tang-r43",
   "date": "2026-12-20",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "9697474ad58c911079c94697d6d6700feb9cc278f42d24a5986c91a568e6a8b0",
+  "index_sha256": "62ee6297f4c2f11ad8bad3c92e8945e8586b09922714a1dfa4ce257e87479537",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -292,7 +292,7 @@
     "阚海斌": "ec8e18688c1cd3130474106e14403e904c37af57eedbaee99e4897c6a535f694",
     "戚建平": "f60634aa5def3147bad1952751fce51d7ce8214e87bc185bb486943626b99447",
     "舒易来": "dc71ff4be30e95b90286a381730fe26d170e69fd7e7680eca350d3d33dc14dcb",
-    "唐荣堂": "53966ab52243eb5d888d4bb9f6709486ac940b8e8182a23c1008b3d5f26807b8",
+    "唐荣堂": "976b50bf97cf02574d186e446adaf68da7ae81708354fbd1a2ce5f8ba8041c42",
     "万江波": "36c21a813d9bb1aecdb1f1fc09e25f6c915748edc77dfe6848cb017437b408db",
     "吴燕华": "c8a4585c2a65261a9d2eaf6b3e79f0d97abc04f9838a9c5e907dfb5ff42b7b5f",
     "谢启鸿": "d667e47255a0732725e83b0bb20c0109764fa06890b5ff1b51c49d646cd977db",
