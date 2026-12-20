@@ -1,6 +1,6 @@
 {
-  "release": "20261218-review-r41",
-  "date": "2026-12-18",
+  "release": "20261220-gate-r42",
+  "date": "2026-12-20",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "76f4f614d081cb70095c0b9a317303a8fb189cf95eae0e2520596fa8b5a4fc12",
+  "index_sha256": "9697474ad58c911079c94697d6d6700feb9cc278f42d24a5986c91a568e6a8b0",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -239,7 +239,7 @@
     "excellent": "4697f14f134cfc7969ed2cafea5d1aadd3a025c7129b33c4647eea1cb01d1173"
   },
   "gallery": {
-    "version": 3,
+    "version": 5,
     "groups": {
       "distinguished": 8,
       "excellent": 25
@@ -260,7 +260,15 @@
     "wordmark_source_sha256": "ca7a9c777f24229b37a93527ab7a033401ed9a3c081f8fc1ddc08332cb2be78f",
     "writing_ms": 4500,
     "stroke_count": 55,
-    "light_cycle_ms": 7800
+    "light_cycle_ms": 7800,
+    "ambient_motion": "Blue and gold waves, moving glints and a central light trail",
+    "gate_watermark": {
+      "asset": "assets/fudan-handan-gate.jpg",
+      "sha256": "9d743b81cdfbbf3413252395af3d36b29d73adc305d26e1a47b1b518bc197b8e",
+      "source": "https://commons.wikimedia.org/wiki/File:FuDanUni.jpg",
+      "photographer": "Richy",
+      "license": "CC BY-SA 3.0"
+    }
   },
   "profile_ink": {
     "script_sha256": "24dd2897f0b0c764bc3d13042f71d218da90b517e36c214347fda761564b69ca",

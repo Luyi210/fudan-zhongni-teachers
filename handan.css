@@ -1,0 +1,82 @@
+/* Richy, FuDanUni.jpg (CC BY-SA 3.0). The source photograph is unmodified.
+   One shared resource. Only the decorative layer is tinted and faded. */
+:root { --handan-photo:url("./assets/fudan-handan-gate.jpg"); }
+.gate-palette { position:absolute; pointer-events:none; overflow:hidden; }
+.gallery-brand { padding:0; position:relative; z-index:2; }
+#gate-credit {
+  display:none; position:fixed; margin:0; inset:clamp(66px,11dvh,125px) auto auto max(5.5vw,16px);
+  text-align:left; width:min(290px,88vw); background:#f8fbff; color:#244570;
+  border:1px solid #cbdcf1; border-radius:14px; padding:15px 19px;
+  box-shadow:0 8px 38px #234d8529; font:14px/1.65 "PingFang SC",sans-serif;
+}
+#gate-credit:popover-open {display:grid;gap:3px}
+#gate-credit a {color:#185797;text-underline-offset:3px}
+#gate-credit span {font-size:12px;color:#4e6783}
+.gallery-wash {background:
+  radial-gradient(ellipse 78% 58% at 17% 16%,#fdfefe 4%,#f6faffaa 47%,transparent 81%),
+  radial-gradient(ellipse 56% 89% at 77% 55%,#ffffffd9 4%,#f9fcffab 59%,transparent 98%),
+  linear-gradient(138deg,#deedff,#e9f3ff 37%,#f5faff 52%,#d5e7fc 93%)}
+.gallery-scenery {opacity:.47}
+#gallery-title::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  top:53.2%; left:-4.5%; width:104%; aspect-ratio:4/3;
+  transform:translateY(-40%) rotate(-3.8deg);transform-origin:50% 40%;
+  background:var(--handan-photo) center / contain no-repeat;
+  filter:url(#handan-blue);opacity:.263;
+  mask-image:linear-gradient(180deg,transparent 18%,#0003 26%,#000 36%,#000 52%,#0006 64%,transparent 79%),
+    linear-gradient(90deg,transparent 0%,#000 24%,#000 78%,transparent 100%);
+  mask-composite:intersect;
+}
+@keyframes gate-daybreak { from {opacity:0;transform:translateY(-37%) rotate(-3.8deg)} }
+@media(prefers-reduced-motion:no-preference){
+  .gallery-intro #gallery-title::before {animation:gate-daybreak 2.8s var(--ease) backwards}
+}
+.ambient { background:
+  radial-gradient(ellipse 49% 71% at 8% 47%,#d6e7fb 0%,#edf6ff 55%,transparent 92%),
+  linear-gradient(117deg,#f3f8ff 0%,#fff 39%,#f6faff 72%,#e9f2ff 100%) }
+.campus-scene {mask-image:linear-gradient(90deg,transparent,#000 21%)}
+/* The left edge of the gate spans the margin and the card. The nameplate
+   fits in the open sky beside each face. Cover-crop can narrow that space. */
+.visual {
+  container-type:size;
+  --side:.214;
+  --left-sky:max(0px,50cqw - max(100cqw,80cqh)*(.5 - var(--side)));
+  --right-sky:max(0px,50cqw - max(100cqw,80cqh)*.342);
+  --gate-size:min(83cqw,86cqh,max(55cqw,var(--left-sky)*3.78));
+  --gate-top:calc(33cqh - var(--gate-size)*.3);
+  --gate-left:calc(min(var(--gate-size)*.13,var(--left-sky)*.49) - var(--gate-size)*.5);
+  --sky-height:linear-gradient(180deg,transparent calc(33cqh - var(--gate-size)*.155),
+      #000 calc(33cqh - var(--gate-size)*.039),#000 calc(33cqh + var(--gate-size)*.098),
+      transparent min(60cqh,33cqh + var(--gate-size)*.36));
+}
+/* The three widest portraits leave less clear room beside the hair. */
+.visual:has(.portrait-card[data-slot="0"]:not([hidden],.transition-ghost):is([data-name="金莉萍"],[data-name="阚海斌"],[data-name="邓伟"])) {--side:.176}
+.cards::after,.portrait-card[data-slot="0"]::before {
+  content:""; pointer-events:none; position:absolute;
+  background-image:var(--handan-photo);
+  background-repeat:no-repeat;
+  background-size:var(--gate-size) auto;
+  filter:url(#handan-blue);
+  mask-composite:intersect;
+}
+.cards::after {
+  z-index:-1; inset:0 0 0 -35%;
+  background-position:left calc(35cqw + var(--gate-left)) top var(--gate-top);
+  opacity:.265;
+  mask-image:linear-gradient(90deg,transparent 3%,#000 18%,#000 44%,transparent 72%),var(--sky-height);
+}
+.portrait-card[data-slot="0"]::before {
+  z-index:2; inset:0; opacity:.295;
+  background-image:var(--handan-photo),var(--handan-photo);
+  background-position:left calc(var(--gate-left) - 1px) top calc(var(--gate-top) - 1px),
+    right -1cqw top calc(var(--gate-top) + var(--gate-size)*.135);
+  mask-image:linear-gradient(90deg,#000 0%,#000 calc(var(--left-sky)*.8),transparent var(--left-sky),
+    transparent calc(100% - var(--right-sky)),#0009 98%,#0009),var(--sky-height);
+}
+@media(max-width:940px),(max-height:579px) {
+  #gallery-title::before {opacity:.232;top:53%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .portrait-card[data-slot="0"]:not(.transition-ghost)::before {animation:gate-expose 1.05s ease-out backwards}
+}
+@keyframes gate-expose {from{opacity:0}}

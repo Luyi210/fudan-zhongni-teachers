@@ -39,6 +39,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
   const replay=document.getElementById('gallery-replay');
   const toggle=document.getElementById('gallery-motion');
   const mast=sheet.querySelector('.gallery-mast');
+  const currents=createGalleryCurrents(sheet, mast, reduceMotion);
   const homeInk=window.createGalleryInk?.(mast.querySelector('#gallery-title'), reduceMotion);
   let moving=!reduceMotion.matches;
   let pointerFrame=0, focusedFrame=null;
@@ -46,6 +47,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
   // Start the entrance and the rolling wave on one CSS timeline. The buttons
   // stay fixed in the grid so a moving portrait is always easy to click.
   function runGallery(opening=false) {
+    currents?.(moving,opening);
     if (opening && moving) homeInk?.play();
     else homeInk?.finish();
     const label=moving?'暂停动效':'继续动效';
@@ -261,6 +263,7 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
     resetAim();
     sheet.inert=true;
     if (!fromHistory) historyWrite('pushState',{fromGallery:true},fragment(tile));
+    currents?.(false);
     document.body.dataset.view='opening';
     showTools(false);
     state.busy=true;
@@ -302,8 +305,8 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
     showTools(true);
     await flip(tile,card,true);
     document.title=galleryTitle;
-    runGallery();
     document.body.dataset.view='gallery';
+    runGallery();
     sheet.inert=false;
     if (tile) {
       tile.classList.add('returning');
@@ -346,3 +349,166 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
   return {init,sync,pendingBack,get motionEnabled() { return moving; }};
 }
 window.createGallery = createGallery;
+
+// Small, transparent canvases keep the moving linework clear of the cards.
+// Positions are relative to each strip, so the drawing adapts to the mast
+// and to the two outer corners without measuring portrait positions.
+function createGalleryCurrents(sheet, mast, reduceMotion) {
+  const wash=sheet.querySelector('.gallery-wash');
+  const layers=['west','east','river'].map(place=>{
+    const canvas=document.createElement('canvas');
+    canvas.setAttribute('aria-hidden','true');
+    canvas.className='gallery-current current-'+place;
+    const context=canvas.getContext('2d');
+    return {place, canvas, context, river:place==='river', w:0, h:0};
+  });
+  if (!wash || !mast || !layers.every(l=>l.context) || !window.ResizeObserver) return;
+  for (const l of layers) (l.river ? mast : wash).append(l.canvas);
+
+  const {sin,cos,PI}=Math;
+  const tau=2*PI;
+  // A cubic and its neighbours form a fan of fine blue lines. Changing
+  // the two inner control points independently folds them over each other.
+  function line(ctx,p) {
+    ctx.beginPath();
+    ctx.moveTo(p[0],p[1]);
+    ctx.bezierCurveTo(p[2],p[3],p[4],p[5],p[6],p[7]);
+  }
+  function point(p,t) {
+    const s=1-t, a=s*s*s, b=3*s*s*t, c=3*t*t*s, d=t*t*t;
+    return [a*p[0]+b*p[2]+c*p[4]+d*p[6],a*p[1]+b*p[3]+c*p[5]+d*p[7]];
+  }
+  function gradient(ctx,x0,y0,x1,y1,colors) {
+    const g=ctx.createLinearGradient(x0,y0,x1,y1);
+    for(const [stop,color] of colors) g.addColorStop(stop,color);
+    return g;
+  }
+  function ribbon(c,from,to,steps,ink,tint,weight) {
+    c.beginPath();
+    c.moveTo(from[0],from[1]);
+    c.bezierCurveTo(...from.slice(2));
+    c.lineTo(to[6],to[7]);
+    c.bezierCurveTo(to[4],to[5],to[2],to[3],to[0],to[1]);
+    c.closePath();
+    c.fillStyle=tint;
+    c.fill();
+    c.strokeStyle=ink;
+    for (let i=0;i<=steps;i++) {
+      const f=i/steps;
+      const p=from.map((x,k)=>x+(to[k]-x)*f);
+      line(c,p);
+      c.lineWidth=weight*(i===0 || i===steps ? 1.16 : .64);
+      c.globalAlpha=i===0 || i===steps ? .84 : .31+.22*cos(PI*f);
+      c.stroke();
+    }
+    c.globalAlpha=1;
+  }
+  // A tapered bright section and a tiny flaring tip travel on the same
+  // curve. The tip never jumps visibly between the ends of the line.
+  function glint(c,p,t,gold,scale) {
+    if (t<=0 || t>=1) return;
+    const [x,y]=point(p,t), start=Math.max(0,t-.21);
+    const [ax,ay]=point(p,start);
+    const [bx,by]=point(p,t+.002);
+    const color=gold?'236,162,49':'70,155,234';
+    c.globalAlpha=Math.min(1,t*9,(1-t)*8);
+    c.strokeStyle=gradient(c,ax,ay,x,y,[[0,'rgba('+color+',0)'],[.72,'rgba('+color+',.9)'],[1,'#fffdf2']]);
+    c.lineWidth=2.2*scale;
+    c.beginPath(); c.moveTo(ax,ay);
+    for (let i=1;i<=22;i++) c.lineTo(...point(p,start+(t-start)*i/22));
+    c.stroke();
+    c.save();
+    c.translate(x,y); c.rotate(Math.atan2(by-y,bx-x)); c.scale(scale,scale);
+    const halo=c.createRadialGradient(0,0,0,0,0,21);
+    halo.addColorStop(0,'rgba(255,255,255,1)');
+    halo.addColorStop(.19,'rgba('+color+',.65)');
+    halo.addColorStop(1,'rgba('+color+',0)');
+    c.fillStyle=halo;
+    c.fillRect(-21,-21,42,42);
+    c.fillStyle='#fffef4';
+    c.beginPath();
+    c.moveTo(-16,0);
+    c.quadraticCurveTo(-1.5,-1,0,-7);
+    c.quadraticCurveTo(1.5,-1,13,0);
+    c.quadraticCurveTo(1.5,1,0,7);
+    c.quadraticCurveTo(-1.5,1,-16,0);
+    c.fill();
+    c.restore(); c.globalAlpha=1;
+  }
+
+  function draw(l,t){
+    const {context:c,w,h,river}=l;
+    if (!w || !h) return;
+    c.clearRect(0,0,w,h);
+    const scale=Math.max(.68,Math.min(1.25,w/640));
+    const phase=t*tau/7.8+(l.place==='east'?2.25:0);
+    const a=sin(phase), b=cos(phase), d=sin(phase*.5);
+    const path=(x0,y0,x1,y1,x2,y2,x3,y3)=>[w*x0,h*y0,w*x1,h*y1,w*x2,h*y2,w*x3,h*y3];
+    let far,back,near,front,thread,light;
+    if (river) {
+      far=path(-.06,.12+.11*a,.26,1.17+.20*b,.62,.74+.28*a,1.04,.12-.10*b);
+      back=path(-.06,.36+.13*b,.32,.86+.15*a,.58,1.13-.22*b,1.04,.20+.1*a);
+      near=path(-.06,.94-.14*b,.26,-.11+.32*a,.67,1.21-.29*b,1.04,.2+.06*b);
+      front=path(-.06,.91+.14*a,.30,.38-.22*b,.64,.79+.25*a,1.04,.24-.1*a);
+      thread=path(-.06,.52+.18*b,.33,1.29-.18*a,.58,.07-.13*b,1.04,.53+.06*d);
+      light=(t+6.55)%7.8/3.84;
+    } else {
+      far=path(-.105,-.12,.255+.07*a,.53-.08*b,-.52+.055*b,1.12+.065*a,1.07,.99);
+      back=path(-.12,.1,.18+.055*b,.54+.13*a,-.30+.08*a,1.075-.07*b,1.06,1.055);
+      near=path(-.12,.2,.28-.06*b,.82+.08*a,-.34+.06*d,.92+.06*b,1.08,1.08);
+      front=path(-.13,.08,.05+.06*a,.95-.11*b,-.13+.08*b,1.015+.07*d,1.08,1.015);
+      thread=path(-.12,.045,.245+.052*b,.7+.07*a,-.41+.063*a,1.10-.043*b,1.09,1.03);
+      light=(t+(l.place==='east'?3.85:1.6))%7.8/6.9;
+    }
+    ribbon(c,far,back,river?8:14,l.blue,l.wash,scale);
+    ribbon(c,near,front,river?6:10,l.teal,l.mist,scale);
+    line(c,thread); c.strokeStyle=l.gold; c.lineWidth=scale*1.45; c.stroke();
+    glint(c,thread,light,true,scale);
+    glint(c,far,((t+(river?1.9:l.place==='east'?1.1:5.1))%7.8)/6.2,false,scale*.78);
+  }
+
+  let id=0, elapsed=0, previous=0, running=false;
+  function size(l,width,height){
+    if (!width || !height) { l.w=l.h=0; return; }
+    const c=l.context, w=width, h=height;
+    const ratio=Math.min(devicePixelRatio||1,l.river?2:1.5);
+    l.canvas.width=Math.round(w*ratio); l.canvas.height=Math.round(h*ratio);
+    c.setTransform(l.canvas.width/w,0,0,l.canvas.height/h,0,0);
+    l.w=w; l.h=h;
+    const ramp=stops=>gradient(c,0,0,w,l.river?0:h,stops);
+    l.blue=ramp([[0,'#448de424'],[.23,'#427ed486'],[.7,'#568feeb0'],[1,'#437be23b']]);
+    l.teal=ramp([[0,'#64c0e930'],[.3,'#649eee88'],[.75,'#4d9ddadb'],[1,'#76b8ee23']]);
+    l.wash=ramp([[0,'#508cca02'],[.48,'#70a8ed39'],[1,'#5e9ad610']]);
+    l.mist=ramp([[0,'#6aa9ff05'],[.42,'#6cb2f435'],[1,'#82c8ee1a']]);
+    l.gold=ramp([[0,'#deb46925'],[.3,'#db9b42e3'],[.72,'#efb956'],[1,'#c9883140']]);
+    draw(l,elapsed);
+  }
+  const observer=new ResizeObserver(entries=>{
+    for(const entry of entries){
+      const l=layers.find(layer=>layer.canvas===entry.target);
+      size(l,entry.contentRect.width,entry.contentRect.height);
+    }
+  });
+  for(const l of layers) observer.observe(l.canvas);
+  sheet.classList.add('currents-ready');
+  function tick(now){
+    if (!previous || now-previous>=1000/30-1.5) {
+      if(previous) elapsed+=(now-previous)/1000;
+      previous=now;
+      for (const l of layers) draw(l,elapsed);
+    }
+    id=requestAnimationFrame(tick);
+  }
+  function sync(){
+    cancelAnimationFrame(id);
+    previous=0;
+    if(running && !document.hidden && !reduceMotion.matches && document.body.dataset.view==='gallery')
+      id=requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange',sync);
+  return (on,replay=false)=>{
+    running=on;
+    if (replay) elapsed=0;
+    sync();
+  };
+}

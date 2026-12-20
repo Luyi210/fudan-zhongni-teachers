@@ -435,3 +435,54 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  0%{background-position:-40% 0,0 0}
  25%,100%{background-position:140% 0,0 0}
 }
+
+/* The mast flows into the centre fold. Confine the outer waves to the
+   page margins; none of these layers can intercept pointer events. */
+.gallery-current { position:absolute; display:block; pointer-events:none; }
+.current-west,.current-east {
+  width:min(41vw,790px); height:min(46dvh,630px); opacity:.86;
+  mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 50%,transparent 99%),
+    linear-gradient(90deg,#000 7%,#0002 13%,#0001 38%,transparent 80%),
+    linear-gradient(0deg,#000 2%,#0002 6%,transparent 13%);
+  mask-composite:intersect,add;
+}
+.current-west { bottom:0; left:0; }
+.current-east { top:0; right:0; transform:rotate(180deg); }
+.current-river {
+  width:125%; height:31%; left:-17%; bottom:-.5%; opacity:.96; z-index:-1;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 86%,transparent 100%);
+  transform:translate(var(--sky-x,0px),var(--sky-y,0px));
+  transition:transform 1.6s cubic-bezier(.16,.68,.25,1);
+}
+.currents-ready .campus-current {display:none}
+@keyframes turn-the-leaf {
+  from {clip-path:inset(0 100% 0 0);opacity:0}
+  to {clip-path:inset(0);opacity:.96}
+}
+@keyframes page-dawn {from {opacity:0}}
+@keyframes fold-light {
+  0% {transform:translateY(0);opacity:0}
+  9% {opacity:1}
+  39%,100% {transform:translateY(440%);opacity:0}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gallery-intro .current-river {animation:turn-the-leaf 2.3s .3s var(--ease) backwards}
+  .gallery-intro :is(.current-west,.current-east) {animation:page-dawn 1.65s ease-out backwards}
+  .gallery-intro .current-east {animation-delay:.38s}
+  .on-air .gallery-spread::before {
+    content:""; position:absolute; z-index:0; pointer-events:none;
+    left:calc(45.3% - 12px); width:25px; top:30%; height:11.7%; opacity:0;
+    background:radial-gradient(ellipse 10px 12px at 50% 78%,#fff 3%,#f2bc58 16%,#ffdf9559 40%,transparent 100%),
+      linear-gradient(transparent,#79a6e692 29%,#ecb655 73%,#f0b96f22 91%,transparent) center / 1.6px 100% no-repeat;
+    animation:fold-light 7.8s 4.57s ease-in-out infinite;
+  }
+}
+@media (max-width:940px),(max-height:579px) {
+  .current-river {width:115%;left:-10%;bottom:0;height:23%}
+  .current-west,.current-east {width:min(50vw,415px);height:min(33dvh,320px);opacity:.60}
+  .on-air .gallery-spread::before {display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .gallery-current { display:none }
+  .currents-ready .campus-current { display:block }
+}

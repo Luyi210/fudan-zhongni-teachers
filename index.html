@@ -25,20 +25,34 @@
   <link rel="stylesheet" href="./filmstrip.css?v=2ef82ed064ac">
   <link rel="stylesheet" href="./teaching-card.css?v=72a8a6b7763f">
   <link rel="stylesheet" href="./controls.css?v=21ce2b9e1365">
-  <link rel="stylesheet" href="./gallery.css?v=f6bb6386ad91">
-  <script src="./gallery.js?v=c5471eed20ec" defer></script>
+  <link rel="stylesheet" href="./gallery.css?v=0d88d6d7b8ff">
+  <link rel="stylesheet" href="./handan.css?v=d26642add319">
+  <script src="./gallery.js?v=ab072a075a5e" defer></script>
   <script src="./profile-ink.js?v=24dd2897f0b0" defer></script>
   <script src="./app.js?v=9d5a60944841" defer></script>
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
 </head>
 <body data-view="gallery" data-award="distinguished">
+  <!-- Richy, FuDanUni.jpg (2004), https://commons.wikimedia.org/wiki/File:FuDanUni.jpg
+       CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+       Photo unchanged. Watermark presentation uses CSS cropping, blue tint and opacity. -->
+  <svg class="gate-palette" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs><filter id="handan-blue" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 .045  0 0 0 0 .25  0 0 0 0 .55  -.24 -.76 -.08 1 0"/>
+    </filter></defs>
+  </svg>
   <main id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-wash" aria-hidden="true"></div>
     <div class="gallery-spread">
       <div class="gallery-mast">
-        <div class="gallery-brand" aria-label="复旦大学" role="img">
+        <button type="button" class="gallery-brand" aria-label="复旦大学，查看校门照片来源" title="校门照片来源" popovertarget="gate-credit">
           <img src="./assets/fudan-seal.svg" width="52" height="52" alt="">
           <img src="./assets/fudan-wordmark.svg" width="106" height="51" alt="">
+        </button>
+        <div id="gate-credit" popover aria-label="校门照片来源">
+          <strong>复旦大学校门</strong>
+          <a href="https://commons.wikimedia.org/wiki/File:FuDanUni.jpg" target="_blank" rel="noopener noreferrer">FuDanUni.jpg · Richy，2004</a>
+          <span>蓝色水印采用局部取景和透明叠加，原照与水印均按 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> 许可使用。</span>
         </div>
         <div class="gallery-scenery" aria-hidden="true">
           <img src="./assets/fudan-guanghua.png" width="599" height="751" alt="">
