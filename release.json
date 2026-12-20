@@ -1,5 +1,5 @@
 {
-  "release": "20261220-tang-r43",
+  "release": "20261220-profiles-r44",
   "date": "2026-12-20",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -28,7 +28,7 @@
     "高帆": "1bd7bf5bc2834369a54ee0e0466fd59f2ed5a3687c67a5690a6c36f097d0f819",
     "黄霞芸": "0863301017554aed7a78c4c913cf79e3ea273a2ad65a0c9c5aa5cdf076327c52",
     "金理": "e038baf065b58ee33cae3f2f4160298cd030ee0a51d2d62becbb48065d34a771",
-    "金莉萍": "d02c670e7d0f968566937918eee123dcfd75a923509f4f1b1ce323673774e008",
+    "金莉萍": "d5543f72e3aa54d75e1c43517dff7fc295088ec2f70b1d047974212b997c5ad8",
     "阚海斌": "1a4617564b281d408f9056f90d0e4cfec37559c6b12304fcaae081c019e95964",
     "刘琼": "c4a3957e51ad6204950d7e5514702233e85660e15c4cea66cea057b0acf0f8be",
     "戚建平": "0e9695742b31770527549773d965f167e7920d8e8d1e384a4b7a5cfc29327006",
@@ -47,7 +47,7 @@
     "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "62ee6297f4c2f11ad8bad3c92e8945e8586b09922714a1dfa4ce257e87479537",
+  "index_sha256": "395b7cd65fb80eb056232b0433b55ff9c59c56ed2079e5983be1ffec2b7992b4",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -105,7 +105,9 @@
       "刘志刚",
       "王俊",
       "蒋最敏",
-      "邵鼎煜"
+      "邵鼎煜",
+      "高帆",
+      "高国希"
     ]
   },
   "fixes": [
@@ -201,8 +203,8 @@
   },
   "photo_delivery": {
     "original_display_bytes": 6351396,
-    "fast_display_bytes": 2229478,
-    "preserved_approved_display_assets": 23,
+    "fast_display_bytes": 2206248,
+    "preserved_approved_display_assets": 22,
     "embedded_portrait_previews": 33,
     "embedded_directory_avatars": 33,
     "retry_failed_visible_photos_once": true,
@@ -220,7 +222,8 @@
       "吴晓明",
       "刘琼",
       "刘志刚",
-      "邵鼎煜"
+      "邵鼎煜",
+      "金莉萍"
     ],
     "reused_identical_submission": [
       "庄吓海"
@@ -291,7 +294,7 @@
     "金理": "69db1fa88e1d5139bbbfc2f5c16f87f436dd79bbdd72b8530746bd3d24a1da32",
     "阚海斌": "ec8e18688c1cd3130474106e14403e904c37af57eedbaee99e4897c6a535f694",
     "戚建平": "f60634aa5def3147bad1952751fce51d7ce8214e87bc185bb486943626b99447",
-    "舒易来": "dc71ff4be30e95b90286a381730fe26d170e69fd7e7680eca350d3d33dc14dcb",
+    "舒易来": "83c29a711e14f3b3e522cca38801d321fa3064de1b85b18d250d0221da8acaef",
     "唐荣堂": "976b50bf97cf02574d186e446adaf68da7ae81708354fbd1a2ce5f8ba8041c42",
     "万江波": "36c21a813d9bb1aecdb1f1fc09e25f6c915748edc77dfe6848cb017437b408db",
     "吴燕华": "c8a4585c2a65261a9d2eaf6b3e79f0d97abc04f9838a9c5e907dfb5ff42b7b5f",
@@ -307,7 +310,9 @@
     "刘志刚": "df07aed8f4082d0e5b73cecb1fdbe5f136d4dbcf7eb19cf376609453db5e3b86",
     "王俊": "1ccea07e34bfb535344d4f0fca7e84226595b22134274e93e323c599b11840a0",
     "蒋最敏": "a5b178059cd8e76b03f970aebe561e419efeea4be192eb29b58375f4b2777910",
-    "邵鼎煜": "78d38b2194273107c0301d9fac0dfad309b33c0cf047a5afce9daf3cfe630716"
+    "邵鼎煜": "78d38b2194273107c0301d9fac0dfad309b33c0cf047a5afce9daf3cfe630716",
+    "高帆": "893c5184277f10b9d6b806baf49b9af43b9fd2fed02e5de6874ad10535256398",
+    "高国希": "65da17c537026d30cf31ec027b88e67ef583d9b418693a10c6ba4fb364fe7677"
   },
   "award_lettering": {
     "main": "#164b89",
