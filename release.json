@@ -1,5 +1,5 @@
 {
-  "release": "20261221-profiles-r46",
+  "release": "20261221-morning-piano-r49",
   "date": "2026-12-21",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -14,7 +14,7 @@
   "web_photo_optimized_bytes": 6351396,
   "image_sha256_manifest": {
     "高国希": "18cfebd1f4706bac85f49b1222358e951c3622303d8a58614235430f5b974ba2",
-    "葛均波": "362853a7770542e2ee14afa63712d64de7bfc08bb06dc80a28321045f8e3e721",
+    "葛均波": "4fca9f5acc31c91545b9cf657bd1c63b9c41930fbb2e79335b75963ea11f3255",
     "蒋最敏": "6005ceb0403a12e1f0202c924558a20702fc5f73dae0746e88f5c45e01cf7a17",
     "刘志刚": "310a708e6f017933912a51c5cdeb88d4bc6c43d185e8ea8f3dea85a230e1ffcb",
     "楼红卫": "2ed0bea2d08312f5f11da5e123569627399b070d7e221307f41ee24674173b01",
@@ -47,7 +47,7 @@
     "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "9fd140d29d586193e3b9020dc58cdd769bf1acc21f1966b2f3fabb19d30549d3",
+  "index_sha256": "e28d2bf21ff0e839982fa19a42cf14931974df3b97a6d7f870f92a3adcfd031b",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -204,8 +204,8 @@
   },
   "photo_delivery": {
     "original_display_bytes": 6351396,
-    "fast_display_bytes": 2206248,
-    "preserved_approved_display_assets": 22,
+    "fast_display_bytes": 2281308,
+    "preserved_approved_display_assets": 21,
     "embedded_portrait_previews": 33,
     "embedded_directory_avatars": 33,
     "retry_failed_visible_photos_once": true,
@@ -224,7 +224,8 @@
       "刘琼",
       "刘志刚",
       "邵鼎煜",
-      "金莉萍"
+      "金莉萍",
+      "葛均波"
     ],
     "reused_identical_submission": [
       "庄吓海"
@@ -336,14 +337,15 @@
     "郑耿锋"
   ],
   "music": {
-    "title": "在好奇中启程·钢琴律动版",
-    "duration_seconds": 98,
+    "title": "晨光钢琴轻音乐",
+    "duration_seconds": 174,
     "shared_between_gallery_and_profiles": true,
     "loop": true,
     "playback_rate": 1,
+    "style_direction": "Original gentle new-age piano instrumental with flowing arpeggios and subtle strings; no melody copied from a reference recording.",
+    "processing": "Generated instrumental source; loudness normalized to -18 LUFS and encoded as 128 kbps MP3.",
     "files": {
-      "assets/music/curiosity-piano.mp3": "9c481afef564821941816b4879135750d8476484c80de4ffbbb31f0145af86f4",
-      "assets/music/curiosity-piano.ogg": "b7a2740646ef47e520184e281e0ad6d3d3a860838a5ae4d720a95f9b9e317a64"
+      "assets/music/morning-warm-piano.mp3": "ae68268a7f8a25507c785d8f8642ac369dfeecd90e1731743727471a220e8be4"
     }
   }
 }
