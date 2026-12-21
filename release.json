@@ -1,6 +1,6 @@
 {
-  "release": "20261220-profiles-r45",
-  "date": "2026-12-20",
+  "release": "20261221-profiles-r46",
+  "date": "2026-12-21",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "1f872e4f861a13636d9f35256fee10e4d247a2f82ddb6e5920715779ed035a9c",
+  "index_sha256": "9fd140d29d586193e3b9020dc58cdd769bf1acc21f1966b2f3fabb19d30549d3",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -244,7 +244,7 @@
     "excellent": "4697f14f134cfc7969ed2cafea5d1aadd3a025c7129b33c4647eea1cb01d1173"
   },
   "gallery": {
-    "version": 5,
+    "version": 6,
     "groups": {
       "distinguished": 8,
       "excellent": 25
@@ -266,14 +266,15 @@
     "writing_ms": 4500,
     "stroke_count": 55,
     "light_cycle_ms": 7800,
-    "ambient_motion": "Blue and gold waves, moving glints and a central light trail",
+    "ambient_motion": "Blue and gold currents under the inscription and in the footer, moving glints and a central light trail",
     "gate_watermark": {
       "asset": "assets/fudan-handan-gate.jpg",
       "sha256": "9d743b81cdfbbf3413252395af3d36b29d73adc305d26e1a47b1b518bc197b8e",
       "source": "https://commons.wikimedia.org/wiki/File:FuDanUni.jpg",
       "photographer": "Richy",
       "license": "CC BY-SA 3.0"
-    }
+    },
+    "order_note": "Under the home page inscription"
   },
   "profile_ink": {
     "script_sha256": "24dd2897f0b0c764bc3d13042f71d218da90b517e36c214347fda761564b69ca",
@@ -333,5 +334,16 @@
     "舒易来",
     "吴燕华",
     "郑耿锋"
-  ]
+  ],
+  "music": {
+    "title": "在好奇中启程·钢琴律动版",
+    "duration_seconds": 98,
+    "shared_between_gallery_and_profiles": true,
+    "loop": true,
+    "playback_rate": 1,
+    "files": {
+      "assets/music/curiosity-piano.mp3": "9c481afef564821941816b4879135750d8476484c80de4ffbbb31f0145af86f4",
+      "assets/music/curiosity-piano.ogg": "b7a2740646ef47e520184e281e0ad6d3d3a860838a5ae4d720a95f9b9e317a64"
+    }
+  }
 }

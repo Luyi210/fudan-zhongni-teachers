@@ -35,7 +35,7 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 }
 .gallery-spread::after{content:"";position:absolute;left:45.3%;width:1px;top:6%;bottom:9%;
   background:linear-gradient(transparent,#a4bed980 18%,#a4bed990 78%,transparent);pointer-events:none}
-.gallery-mast{grid-area:mast;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start}
+.gallery-mast{--wave-height:clamp(18px,25% - 44px,18%);grid-area:mast;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start}
 .gallery-brand{display:flex;align-items:center;gap:calc(1.3 * var(--y));height:clamp(35px,5.45dvh,66px)}
 .gallery-brand img{width:auto;height:100%;display:block}
 .gallery-scenery{position:absolute;pointer-events:none;inset:-11% -8% -6% -22%;z-index:-1;overflow:hidden;
@@ -48,10 +48,13 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .gallery-scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(124deg,#fff 25%,#d8e6f9 61%,#7cabe6 92%);mix-blend-mode:screen}
 .gallery-scenery::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 69% at 64% 90%,#b4d2efbd,transparent 90%)}
 .gallery-birds{pointer-events:none;position:absolute;right:28%;top:9%;width:14%;height:auto;opacity:.46;color:#426fa3}
-.gallery-heading{position:relative;width:100%;flex:1;min-height:0;container-type:size}
+.gallery-heading{
+ position:relative;width:100%;flex:1;min-height:0;container-type:size;
+ --title-width:min(100cqw,194cqh,640px);--title-center:40%;
+}
 #gallery-title{
- position:absolute;top:42%;left:47%;transform:translate(-50%,-50%);
- margin:0;width:96%;width:min(100%,194cqh,640px);aspect-ratio:398/191;
+ position:absolute;top:var(--title-center);left:47%;transform:translate(-50%,-50%);
+ margin:0;width:96%;width:var(--title-width);aspect-ratio:398/191;
  isolation:isolate;pointer-events:none
 }
 .gallery-inscription{display:block;width:100%;height:auto}
@@ -125,8 +128,22 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .gallery-motto{font:600 clamp(14px,min(1.22vw,2.16dvh),23px)/1.5 var(--song);letter-spacing:.17em;color:#284e7e}
 .gallery-motto span{color:#a6343d}
 .gallery-rule{height:1px;flex:1;background:linear-gradient(90deg,#7397bba1,#a0b7d766)}
-.gallery-note{font:400 clamp(12px,min(.95vw,1.56dvh),18px)/1.65 "PingFang SC","Microsoft YaHei",sans-serif;
- letter-spacing:.035em;color:#556d8a}
+/* The last row of ink ends 18% of the SVG width below its centre.
+   Keep the note in the clear space between that baseline and the water. */
+.gallery-note{
+ position:absolute;margin:0;inset-inline:0;text-align:center;
+ top:calc(var(--title-center) + .18 * var(--title-width) + clamp(5px,2.5cqh,13px));
+ font:400 clamp(12px,min(1.03vw,1.64dvh),18px)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
+ letter-spacing:.035em;color:#36597f;text-shadow:0 1px 4px #fff,0 0 9px #f5faff;
+}
+.gallery-coda{
+ position:relative;flex:none;width:clamp(348px,min(27.5vw,45.2dvh),522px);height:100%;
+ pointer-events:none;
+}
+.gallery-coda::before{
+ content:"";position:absolute;inset:50% 0 auto;height:1px;
+ background:linear-gradient(90deg,transparent,#80aee4,#e7b262,#80aee4,transparent)
+}
 .gallery-flight{position:fixed;overflow:hidden;z-index:80;pointer-events:none;transform-origin:0 0;background:#dce7f3;
  box-shadow:0 12px 39px -16px #1c406244;will-change:transform}
 .gallery-flight img{display:block;width:100%;height:100%;transform-origin:0 0;}
@@ -190,13 +207,17 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-spread{display:flex;flex-direction:column;width:min(89.5vw,780px);height:auto;min-height:100dvh;
  margin:0 auto;padding-block:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
  .gallery-spread::after{display:none}
- .gallery-mast{height:max(clamp(208px,40vw,315px),calc(min(27.09vw,204px) + 13vw));flex:none}
+ .gallery-mast{
+  --caption-room:32px;--wave-height:36px;
+  height:calc(max(clamp(208px,40vw,315px),min(27.09vw,204px) + 13vw) + var(--caption-room));flex:none
+ }
  .gallery-brand{height:clamp(32px,6.6vw,50px);gap:8px}
  #gallery-tools{position:absolute;right:0;top:max(22px,env(safe-area-inset-top));height:clamp(32px,6.6vw,50px)}
  #gallery-tools .music-player{margin:0}
  #gallery-tools .music-volume{display:none}
  #gallery-tools button{min-height:44px;min-width:40px;}
- #gallery-title{top:44%;left:49%;width:min(100%,199cqh,516px)}
+ .gallery-heading{--title-center:44%;--title-width:min(100cqw,199cqh,516px);margin-bottom:var(--caption-room)}
+ #gallery-title{left:49%}
  .gallery-scenery{inset:4% -6% -3% -15%}
  .gallery-birds{top:17%;right:8%;width:12%}
  .gallery-section-title,.gallery-excellent .gallery-section-title{margin:0 0 3.2vw;min-height:0;}
@@ -210,7 +231,9 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-excellent{margin-top:6vw}
  .gallery-colophon{flex-direction:column;align-items:center;gap:11px;margin:6vw 0 0;border-top:1px solid #92abca6b;
  padding-top:5vw;height:auto;text-align:center}
- .gallery-motto{font-size:17px}.gallery-note{font-size:12px;text-wrap:balance}
+ .gallery-motto{font-size:17px}
+ .gallery-note{font-size:clamp(13px,2.2vw,15px);letter-spacing:.025em}
+ .gallery-coda{width:min(100%,540px);height:42px}
  .gallery-rule{display:none}
 }
 @media(max-width:600px){
@@ -226,9 +249,13 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-excellent{margin-top:8vw}
  .gallery-award{--row-gap:4.2vw}
 }
+@media(max-width:435px){
+ .gallery-mast{--caption-room:52px}
+ .gallery-note span{display:block}
+}
 @media(max-width:350px){
  .gallery-name,.gallery-distinguished .gallery-name{font-size:13px;letter-spacing:.05em}
- .gallery-mast{height:180px}
+ .gallery-mast{height:calc(180px + var(--caption-room))}
 }
 
 /* These tiny controls stay separate from the music and the profile autoplay. */
@@ -247,7 +274,7 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .gallery-birds svg{width:100%;display:block;overflow:visible}
 .gallery-scenery{transition:transform 1.6s cubic-bezier(.16,.68,.25,1);transform:translate(var(--sky-x,0px),var(--sky-y,0px))}
 .gallery-scenery img{transform-origin:60% 86%}
-.campus-current{display:block;position:absolute;bottom:-.5%;width:125%;height:30%;left:-17%;
+.campus-current{display:block;position:absolute;bottom:0;width:125%;height:var(--wave-height);left:-17%;
  opacity:.84;pointer-events:none;overflow:visible;z-index:-1}
 .ink-glint{stroke-dasharray:12 88;stroke-dashoffset:13;stroke-linecap:round;opacity:0}
 .gallery-section-title::after,.gallery-rule{transform-origin:left}
@@ -268,7 +295,7 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-effects button{min-width:42px}
  .gallery-effects svg{width:17px;height:17px}
  .gallery-effects span{display:none}
- .campus-current{width:115%;left:-10%;bottom:0;height:25%}
+ .campus-current{width:115%;left:-10%;}
 }
 @media(max-width:600px){
  .gallery-effects{right:129px}
@@ -360,7 +387,8 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
  .gallery-intro .gallery-section-title{animation:caption-in .94s .21s var(--ease) backwards}
  .gallery-intro .gallery-section-title::after{animation:draw-rule 1.7s .5s var(--ease) backwards}
  .gallery-intro .gallery-rule{animation:draw-rule 1.84s 1s var(--ease) backwards}
- .gallery-intro :is(.gallery-motto,.gallery-note){animation:name-in 1.08s 1s var(--ease) backwards}
+ .gallery-intro .gallery-motto{animation:name-in 1.08s 1s var(--ease) backwards}
+ .gallery-intro .gallery-note{animation:name-in 1.24s 2.55s var(--ease) backwards}
  .gallery-intro .gallery-name{animation:name-in .76s calc(.41s + var(--entrance)) var(--ease) backwards}
  .on-air .gallery-person{--when:calc(var(--lead) + var(--pass))}
  .on-air .gallery-layer{animation:lift-in-turn var(--period) ease-in-out var(--when) infinite}
@@ -449,12 +477,16 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 .current-west { bottom:0; left:0; }
 .current-east { top:0; right:0; transform:rotate(180deg); }
 .current-river {
-  width:125%; height:31%; left:-17%; bottom:-.5%; opacity:.96; z-index:-1;
+  width:125%; height:var(--wave-height); left:-17%; bottom:0; opacity:.96; z-index:-1;
   mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 86%,transparent 100%);
   transform:translate(var(--sky-x,0px),var(--sky-y,0px));
   transition:transform 1.6s cubic-bezier(.16,.68,.25,1);
 }
-.currents-ready .campus-current {display:none}
+.current-coda {
+  width:106%;left:-6%;bottom:0;height:100%;
+  mask-image:linear-gradient(90deg,transparent,#000 20%,#000 83%,transparent);
+}
+.currents-ready .campus-current,.currents-ready .gallery-coda::before {display:none}
 @keyframes turn-the-leaf {
   from {clip-path:inset(0 100% 0 0);opacity:0}
   to {clip-path:inset(0);opacity:.96}
@@ -467,6 +499,7 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
 }
 @media (prefers-reduced-motion:no-preference) {
   .gallery-intro .current-river {animation:turn-the-leaf 2.3s .3s var(--ease) backwards}
+  .gallery-intro .current-coda {animation:turn-the-leaf 2.45s .88s var(--ease) backwards}
   .gallery-intro :is(.current-west,.current-east) {animation:page-dawn 1.65s ease-out backwards}
   .gallery-intro .current-east {animation-delay:.38s}
   .on-air .gallery-spread::before {
@@ -478,11 +511,12 @@ body[data-view="opening"] .ambient,body[data-view="closing"] .ambient{visibility
   }
 }
 @media (max-width:940px),(max-height:579px) {
-  .current-river {width:115%;left:-10%;bottom:0;height:23%}
+  .current-river {width:115%;left:-10%;}
+  .current-coda {width:100%;left:0}
   .current-west,.current-east {width:min(50vw,415px);height:min(33dvh,320px);opacity:.60}
   .on-air .gallery-spread::before {display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .gallery-current { display:none }
-  .currents-ready .campus-current { display:block }
+  .currents-ready .campus-current,.currents-ready .gallery-coda::before { display:block }
 }

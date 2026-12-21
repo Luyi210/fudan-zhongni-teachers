@@ -352,18 +352,20 @@ window.createGallery = createGallery;
 
 // Small, transparent canvases keep the moving linework clear of the cards.
 // Positions are relative to each strip, so the drawing adapts to the mast
-// and to the two outer corners without measuring portrait positions.
+// and the footer without measuring portrait positions.
 function createGalleryCurrents(sheet, mast, reduceMotion) {
   const wash=sheet.querySelector('.gallery-wash');
-  const layers=['west','east','river'].map(place=>{
+  const coda=sheet.querySelector('.gallery-coda');
+  const parents={west:wash,east:wash,river:mast,coda};
+  const layers=Object.entries(parents).map(([place,parent])=>{
     const canvas=document.createElement('canvas');
     canvas.setAttribute('aria-hidden','true');
     canvas.className='gallery-current current-'+place;
     const context=canvas.getContext('2d');
-    return {place, canvas, context, river:place==='river', w:0, h:0};
+    return {place, parent, canvas, context, river:place==='river'||place==='coda', w:0, h:0};
   });
-  if (!wash || !mast || !layers.every(l=>l.context) || !window.ResizeObserver) return;
-  for (const l of layers) (l.river ? mast : wash).append(l.canvas);
+  if (!layers.every(l=>l.parent && l.context) || !window.ResizeObserver) return;
+  for (const l of layers) l.parent.append(l.canvas);
 
   const {sin,cos,PI}=Math;
   const tau=2*PI;
@@ -440,12 +442,20 @@ function createGalleryCurrents(sheet, mast, reduceMotion) {
     const {context:c,w,h,river}=l;
     if (!w || !h) return;
     c.clearRect(0,0,w,h);
-    const scale=Math.max(.68,Math.min(1.25,w/640));
+    const scale=Math.max(.68,Math.min(1.25,w/640,river?h/47:1.25));
     const phase=t*tau/7.8+(l.place==='east'?2.25:0);
     const a=sin(phase), b=cos(phase), d=sin(phase*.5);
     const path=(x0,y0,x1,y1,x2,y2,x3,y3)=>[w*x0,h*y0,w*x1,h*y1,w*x2,h*y2,w*x3,h*y3];
     let far,back,near,front,thread,light;
-    if (river) {
+    if (l.place==='coda') {
+      // Carry the hairline after the replay controls into two crossing waves.
+      far=path(0,.50,.32,.46+.23*b,.66,-.16+.26*a,1.04,.66-.18*b);
+      back=path(0,.50,.32,.42-.12*a,.64,1.27+.19*b,1.04,.37+.08*a);
+      near=path(0,.50,.26,.96+.21*b,.65,.07-.22*b,1.04,.56-.1*a);
+      front=path(0,.50,.42,.18+.18*a,.70,.94-.28*a,1.04,.42+.11*d);
+      thread=path(0,.50,.34,.11-.17*b,.62,1.09+.21*b,1.04,.30+.12*a);
+      light=(t+1.4)%7.8/5.9;
+    } else if (river) {
       far=path(-.06,.12+.11*a,.26,1.17+.20*b,.62,.74+.28*a,1.04,.12-.10*b);
       back=path(-.06,.36+.13*b,.32,.86+.15*a,.58,1.13-.22*b,1.04,.20+.1*a);
       near=path(-.06,.94-.14*b,.26,-.11+.32*a,.67,1.21-.29*b,1.04,.2+.06*b);
@@ -464,7 +474,7 @@ function createGalleryCurrents(sheet, mast, reduceMotion) {
     ribbon(c,near,front,river?6:10,l.teal,l.mist,scale);
     line(c,thread); c.strokeStyle=l.gold; c.lineWidth=scale*1.45; c.stroke();
     glint(c,thread,light,true,scale);
-    glint(c,far,((t+(river?1.9:l.place==='east'?1.1:5.1))%7.8)/6.2,false,scale*.78);
+    glint(c,far,((t+(l.place==='coda'?4.3:river?1.9:l.place==='east'?1.1:5.1))%7.8)/6.2,false,scale*.78);
   }
 
   let id=0, elapsed=0, previous=0, running=false;
