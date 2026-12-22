@@ -1,5 +1,5 @@
 {
-  "release": "20261222-profiles-r51",
+  "release": "20261222-course-quotes-r53",
   "date": "2026-12-22",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "a6d221250ffaad1c7be0d81414e35e71235f5ee98d10e1313117afbfdb67397f",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "126f8b44d64df3588ec54082d78936a700b89947d679f9560e0b5287173b9eb6",
+  "index_sha256": "3a8b3d168010c262544deea6ede40e76dfd1d062601df3f1c2511cbd27a08940",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -332,9 +332,14 @@
   "copyedits": [
     "蒋最敏",
     "刘志刚",
+    "楼红卫",
+    "黄霞芸",
+    "金莉萍",
     "刘琼",
+    "邵鼎煜",
     "舒易来",
-    "吴燕华"
+    "吴燕华",
+    "虞嘉怡"
   ],
   "music": {
     "title": "晨光钢琴轻音乐",
