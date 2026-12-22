@@ -1,6 +1,6 @@
 {
-  "release": "20261221-morning-piano-r49",
-  "date": "2026-12-21",
+  "release": "20261222-profiles-r51",
+  "date": "2026-12-22",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -43,11 +43,11 @@
     "薛磊": "0d0c3a49faf36a8e43e13dceef3d5275890de053f53dbf0c808c7fca6d21f754",
     "虞嘉怡": "6f98ca437e60889991c0b956ce4a35c6d68e54e53a7ef4d539f15c8bed5b9837",
     "郁喆隽": "01303657a02261ce8c6d4702a0122ae7237661d261d0e2726d4f110fd3229a78",
-    "张奇峰": "c7cf9234029e48f6cedda2b674966803e54976653304984dca0d558095828bae",
-    "郑耿锋": "d5b4e184fb7430dd418ff89df3a7919eb7b8630983fca783fb8e21c0993713f1",
+    "张奇峰": "c5d2e58f744d7a85af4b6c7caf8d06c44b52cb150dd38d8292cfde7aa13b0f05",
+    "郑耿锋": "a6d221250ffaad1c7be0d81414e35e71235f5ee98d10e1313117afbfdb67397f",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "e28d2bf21ff0e839982fa19a42cf14931974df3b97a6d7f870f92a3adcfd031b",
+  "index_sha256": "126f8b44d64df3588ec54082d78936a700b89947d679f9560e0b5287173b9eb6",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -204,8 +204,8 @@
   },
   "photo_delivery": {
     "original_display_bytes": 6351396,
-    "fast_display_bytes": 2281308,
-    "preserved_approved_display_assets": 21,
+    "fast_display_bytes": 2269352,
+    "preserved_approved_display_assets": 20,
     "embedded_portrait_previews": 33,
     "embedded_directory_avatars": 33,
     "retry_failed_visible_photos_once": true,
@@ -225,7 +225,8 @@
       "刘志刚",
       "邵鼎煜",
       "金莉萍",
-      "葛均波"
+      "葛均波",
+      "张奇峰"
     ],
     "reused_identical_submission": [
       "庄吓海"
@@ -333,8 +334,7 @@
     "刘志刚",
     "刘琼",
     "舒易来",
-    "吴燕华",
-    "郑耿锋"
+    "吴燕华"
   ],
   "music": {
     "title": "晨光钢琴轻音乐",
