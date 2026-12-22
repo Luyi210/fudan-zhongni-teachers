@@ -1,5 +1,5 @@
 {
-  "release": "20261222-course-quotes-r53",
+  "release": "20261222-history-route-r54",
   "date": "2026-12-22",
   "teacher_count": 33,
   "directory_avatars": 33,
@@ -47,7 +47,7 @@
     "郑耿锋": "a6d221250ffaad1c7be0d81414e35e71235f5ee98d10e1313117afbfdb67397f",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "3a8b3d168010c262544deea6ede40e76dfd1d062601df3f1c2511cbd27a08940",
+  "index_sha256": "89134a80272e9f65fd83bdb9fedbb2c733875ccdb6e2d6710550e86694b31d20",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -286,6 +286,12 @@
     "retrace_ms": 4500,
     "watermark": "lower right",
     "reduced_motion": true
+  },
+  "history_routing": {
+    "profile_hash_changes": true,
+    "same_award_transition": true,
+    "cross_award_transition": true,
+    "browser_back_forward": true
   },
   "copy_source_sha256_by_teacher": {
     "楼红卫": "31c67f6fa9f67a96fed0d419f0084ce0a6c7b8a8583b8969ae29a907240a2a50",

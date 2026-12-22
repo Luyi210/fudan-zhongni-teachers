@@ -2,7 +2,7 @@
 
 // A portrait and its name always come from the same approved slide.
 function createGallery({allCards, allBios, state, stage, directory, reduceMotion,
-                        prepare, settle, animateProfile, reset, finishSlide, announcement}) {
+                        prepare, settle, animateProfile, reset, finishSlide, routeTeacher, announcement}) {
   const sheet = document.getElementById('gallery');
   const deck = document.getElementById('presentation');
   const back = document.getElementById('gallery-back');
@@ -326,8 +326,18 @@ function createGallery({allCards, allBios, state, stage, directory, reduceMotion
   }
   function fromAddress() {
     const tile=keys.get(location.hash.replace(/^#teacher-/,''));
-    if (tile) {if(view()==='gallery')openTile(tile,true);}
-    else returnHome();
+    if (!tile) {
+      returnHome();
+      return;
+    }
+    if (view()==='gallery') {
+      openTile(tile,true);
+      return;
+    }
+    // Browser history and manual hash edits can arrive while the profile deck is open.
+    if (view()==='profile' && active() !== tile) {
+      routeTeacher?.(tile.dataset.award, Number(tile.dataset.index));
+    }
   }
   function init() {
     buildTiles();

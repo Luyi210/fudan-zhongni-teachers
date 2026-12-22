@@ -1083,6 +1083,13 @@
     finishSlide() {
       liveAnimations.forEach(a => { if (a.playState !== 'finished') a.finish(); });
     },
+    routeTeacher(award, index) {
+      state.interacted = true;
+      setPlaying(false);
+      state.pendingTeacher = { award, index };
+      state.pendingAward = null;
+      if (!state.busy) flushPendingAward();
+    },
   });
   state.busy = false;
   setFilmstripOpen(false);
