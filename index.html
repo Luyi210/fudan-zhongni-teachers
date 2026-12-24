@@ -27,10 +27,12 @@
   <link rel="stylesheet" href="./controls.css?v=7c62152e98e0">
   <link rel="stylesheet" href="./gallery.css?v=2a1133759218">
   <link rel="stylesheet" href="./handan.css?v=d26642add319">
+  <link rel="stylesheet" href="./pdf-export.css?v=22de3e56d035">
   <script src="./gallery.js?v=4bcf9f7cc401" defer></script>
   <script src="./profile-ink.js?v=24dd2897f0b0" defer></script>
-  <script src="./app.js?v=2ea3c3153c21" defer></script>
+  <script src="./app.js?v=0fd2ccbe3858" defer></script>
   <script src="./music.js?v=71a4b2f1de9b" defer></script>
+  <script src="./pdf-export.js?v=fd19ceee68b6" defer></script>
 </head>
 <body data-view="gallery" data-award="distinguished">
   <!-- Richy, FuDanUni.jpg (2004), https://commons.wikimedia.org/wiki/File:FuDanUni.jpg
@@ -375,6 +377,10 @@
           <span>返回主页</span>
         </button>
       <button id="directory-toggle" class="directory-toggle" type="button" aria-label="展开教师目录" aria-expanded="false" aria-controls="teacher-directory"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 5h3v3H4zM11 6.5h9M4 11h3v3H4zM11 12.5h9M4 17h3v3H4zM11 18.5h9"/></svg><span class="directory-label">教师目录</span><span class="directory-label-short" aria-hidden="true">目录</span></button>
+      <button id="pdf-export" class="pdf-export-control" type="button" aria-label="导出当前教师 PDF 名片" title="导出 PDF 名片">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+        <span class="pdf-export-label">导出PDF</span>
+      </button>
       <div class="music-player" role="group" aria-label="背景音乐控制">
         <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">
           <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg>

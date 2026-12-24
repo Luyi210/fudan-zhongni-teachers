@@ -1,0 +1,32 @@
+/* 教师已有 PDF 名片下载入口。 */
+
+#pdf-export {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+body[data-view="profile"] #pdf-export {
+  display: inline-flex;
+}
+
+#pdf-export svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+#pdf-export:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 1020px) {
+  #pdf-export .pdf-export-label { display: none; }
+}

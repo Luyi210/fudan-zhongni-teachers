@@ -460,8 +460,11 @@
     stage.setAttribute('aria-label', `${awards[award]}教师介绍展示`);
     allCards.forEach(el => { el.hidden = el.dataset.award !== award; });
     allDots.forEach(el => { el.hidden = el.dataset.award !== award; });
+    const activeBio = allBios
+      .filter(el => el.dataset.award === award)
+      [state.index];
     allBios.forEach(el => {
-      const active = el.dataset.award === award && Number(el.dataset.bio) === state.index;
+      const active = el === activeBio;
       el.hidden = el.dataset.award !== award;
       el.classList.toggle('is-current', active);
       el.setAttribute('aria-hidden', String(!active));

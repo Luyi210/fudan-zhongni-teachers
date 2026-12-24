@@ -1,6 +1,6 @@
 {
-  "release": "20261222-history-route-r54",
-  "date": "2026-12-22",
+  "release": "20261224-teacher-pdf-r55",
+  "date": "2026-12-24",
   "teacher_count": 33,
   "directory_avatars": 33,
   "body_paragraphs": 132,
@@ -47,7 +47,7 @@
     "郑耿锋": "a6d221250ffaad1c7be0d81414e35e71235f5ee98d10e1313117afbfdb67397f",
     "庄吓海": "b7d87739780787f0091ab4298bd37d9bcc584acf968b5400a21381956caf5279"
   },
-  "index_sha256": "89134a80272e9f65fd83bdb9fedbb2c733875ccdb6e2d6710550e86694b31d20",
+  "index_sha256": "30b75eb7e417c72dac7a2c66d0548b782a381d7631b07c490332e56777b12bbd",
   "portrait_light": {
     "cycle_seconds": 8.8,
     "sweep_seconds": 2.46,
@@ -291,7 +291,8 @@
     "profile_hash_changes": true,
     "same_award_transition": true,
     "cross_award_transition": true,
-    "browser_back_forward": true
+    "browser_back_forward": true,
+    "excellent_initial_deep_link_active_bio": true
   },
   "copy_source_sha256_by_teacher": {
     "楼红卫": "31c67f6fa9f67a96fed0d419f0084ce0a6c7b8a8583b8969ae29a907240a2a50",
@@ -358,5 +359,180 @@
     "files": {
       "assets/music/morning-warm-piano.mp3": "ae68268a7f8a25507c785d8f8642ac369dfeecd90e1731743727471a220e8be4"
     }
+  },
+  "teacher_pdf_download": {
+    "enabled": true,
+    "approved_source": "output/pdf/仲尼教育奖教学名片_纯净版_37份",
+    "count": 33,
+    "path_pattern": "assets/teacher-pdf/{award}-{awardLocalTwoDigit}.pdf",
+    "download_filename_pattern": "{twoDigit}_{teacher}_{awardTitle}_教学名片.pdf",
+    "browser_generated_layout": false,
+    "files": [
+      {
+        "file": "assets/teacher-pdf/distinguished-01.pdf",
+        "bytes": 1210874,
+        "sha256": "73d830b95f05ffa293ed33520f0a39014e5d7090c0ffc28af459b48be75ea99c"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-02.pdf",
+        "bytes": 1658544,
+        "sha256": "980d8d68b50fb56029bfb2f6ab8a1c6e43a5113a6cb189399ace0a361ff35c54"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-03.pdf",
+        "bytes": 1317576,
+        "sha256": "d7c4df5e3de2bcac978fd92a4f4f8c5357cc62f7860e2fb77f887409582893d0"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-04.pdf",
+        "bytes": 1399585,
+        "sha256": "18ad77326971ad14f564d335bc1b0c9d95ef4a8981219e904d4c7f407592840b"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-05.pdf",
+        "bytes": 1431535,
+        "sha256": "a03137407fe24bffde8bcc45eedd8d86b15311cb9d2c4288781aed7ee772ae47"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-06.pdf",
+        "bytes": 1428851,
+        "sha256": "a6f85739c85e3d8e309efec8f3f88a4a38f0688e9ff80386c89899f5bd62f60d"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-07.pdf",
+        "bytes": 1563789,
+        "sha256": "d669a9ffbf5c44d119d4464ec5bf150b17695d0cb5e5df06bb55b866ee29b470"
+      },
+      {
+        "file": "assets/teacher-pdf/distinguished-08.pdf",
+        "bytes": 1266993,
+        "sha256": "ab721ab8a5f23cb4fcc78da68b8f54ce753fa5bd0e8cea3a828a4fa6d481441b"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-01.pdf",
+        "bytes": 1292973,
+        "sha256": "a615e9843e9bd02ad77f373b9b0de852d2f1715e76229b912b72c9f826c355f0"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-02.pdf",
+        "bytes": 1150936,
+        "sha256": "93bee24632b7379642e6a41213528e616101668c51d9998c9cd7f99d754bf80e"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-03.pdf",
+        "bytes": 1428978,
+        "sha256": "e44fed68dbceb0a000c6ff0f28ed200fbef56d50d0e3770d467109d4030f1fec"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-04.pdf",
+        "bytes": 1420708,
+        "sha256": "0bb89223840d0995062364ae1b13941d0a20984e320c90ba24f89b0507b09720"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-05.pdf",
+        "bytes": 1231017,
+        "sha256": "27372f73c17796ae4acc7cb6bfbc80967eb0bd3faabdd1fdb5c5f9e0eca920fc"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-06.pdf",
+        "bytes": 1728546,
+        "sha256": "76d4a33059cd1502a3cf3fb8c9938a8531bfe41038713e5649e86f6b47556f70"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-07.pdf",
+        "bytes": 1194309,
+        "sha256": "fd860e91a519420c25633418952dc72762d280f8fc6edbaf6e080262396f4790"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-08.pdf",
+        "bytes": 1102655,
+        "sha256": "5a36484200d9c34e45ac7c715224d3b8744c6d9da041ded911fa36f96e283c2a"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-09.pdf",
+        "bytes": 1436588,
+        "sha256": "8a7c496c0d5a6c992dada953a07cf2fe7e8f77f18169ed4adea130a6c6b43943"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-10.pdf",
+        "bytes": 1087205,
+        "sha256": "e3f6496d0fea5cbaffe56a29075ac0f4ef4fc856f8b9c57639971bb27fdb4242"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-11.pdf",
+        "bytes": 960677,
+        "sha256": "81b35accb0990e1c597703feb9d2d29a98385bd01233c8881662f1cfe69c89f0"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-12.pdf",
+        "bytes": 1321835,
+        "sha256": "d9b7a52b23e651ffa112102798d86516d20a8f0ae117ba44d09a2782172bb92d"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-13.pdf",
+        "bytes": 1220895,
+        "sha256": "52666a992da270b5a99b012019073cc04361be73eee630f30d67423b534f22c9"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-14.pdf",
+        "bytes": 1548791,
+        "sha256": "144ed60b7f1d297e3388c273c74975494b652c3d8621a6dc47b4a680121e571d"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-15.pdf",
+        "bytes": 1184760,
+        "sha256": "42a2a05abf04537c454f825ff2d558ce062434d425f700674cb242e5ad34c7be"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-16.pdf",
+        "bytes": 1384535,
+        "sha256": "c3f0937d3ae2929c0285f0c49359610599074395d7f783a64895d47d94bc2ba3"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-17.pdf",
+        "bytes": 1156997,
+        "sha256": "ff42957be2961f31ded96625bd89328608fe8e7883cac9b806770a8584bd84b6"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-18.pdf",
+        "bytes": 1081756,
+        "sha256": "7af320aef40474bc19f1dac7fca70ff4de8d446fa1d09a94c7cee0476fca4d8d"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-19.pdf",
+        "bytes": 1337719,
+        "sha256": "3df7ad9d80933244f941f6d7da45ca33ddc240e395078e66e0c1d3c2536bb460"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-20.pdf",
+        "bytes": 1416070,
+        "sha256": "0743b93d8f34e29dd25447d2e553208c20b80c68a254b630dd115d012484ac29"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-21.pdf",
+        "bytes": 1274751,
+        "sha256": "ee3f94d0bec7c9d475724de19fce9708df670d48624c8a9388205c3f0646c4f7"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-22.pdf",
+        "bytes": 1309233,
+        "sha256": "a11118ace30678f0854af4c678d741eb9a7898185814e21d9f0b10a643b81532"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-23.pdf",
+        "bytes": 1170748,
+        "sha256": "584575e0182ba2a74c34d82b57905cb519dad7c64237f2a61dd31341137f4fa7"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-24.pdf",
+        "bytes": 1246875,
+        "sha256": "d0263ddc853bf8667f994277bc9235bec9adb53520db95e2f3b40d7adb250920"
+      },
+      {
+        "file": "assets/teacher-pdf/excellent-25.pdf",
+        "bytes": 1129468,
+        "sha256": "aede0cf0f64a2ced9c7eafef1fbd31ea133fb7a641aa64499e0ed65dc7cb8925"
+      }
+    ]
   }
 }
